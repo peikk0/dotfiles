@@ -30,6 +30,12 @@ local mocha = {
     crust = '#11111B',
 }
 
+-- Convert a '#RRGGBB' colour to an 'rgba(r,g,b,a)' string
+local function with_alpha(hex, alpha)
+    local r, g, b = hex:match('#(%x%x)(%x%x)(%x%x)')
+    return string.format('rgba(%d,%d,%d,%s)', tonumber(r, 16), tonumber(g, 16), tonumber(b, 16), alpha)
+end
+
 -- Fonts
 local monaspace_ligatures = {
     'calt', -- texture healing
@@ -93,16 +99,13 @@ end)
 
 -- Tab titles styled like the tmux catppuccin "rounded" window status
 -- https://github.com/catppuccin/tmux
-wezterm.on('format-tab-title', function(tab, _, _, _, _, max_width)
-    local bar_bg = mocha.base
-    local number_fg = mocha.crust
+wezterm.on('format-tab-title', function(tab, _, _, config, _, max_width)
+    local tab_bar = config.colors.tab_bar
+    local bar_bg = tab_bar.background
+    local number_colors = tab.is_active and tab_bar.active_tab or tab_bar.inactive_tab
+    local number_bg, number_fg = number_colors.bg_color, number_colors.fg_color
     local text_fg = mocha.text
-    local number_bg, text_bg
-    if tab.is_active then
-        number_bg, text_bg = mocha.mauve, mocha.surface1
-    else
-        number_bg, text_bg = mocha.overlay2, mocha.surface0
-    end
+    local text_bg = tab.is_active and mocha.surface1 or mocha.surface0
 
     -- Zoomed pane: highlight the number and show how many panes are hidden
     local zoom_suffix = ''
@@ -209,7 +212,11 @@ config.colors = {
     quick_select_match_bg = { Color = mocha.surface1 },
     quick_select_match_fg = { Color = mocha.text },
     tab_bar = {
-        background = mocha.base,
+        -- Number block colours, read by the format-tab-title handler
+        active_tab = { bg_color = mocha.mauve, fg_color = mocha.crust },
+        inactive_tab = { bg_color = mocha.overlay2, fg_color = mocha.crust },
+        -- Same translucency as the window, the tabs themselves stay opaque
+        background = with_alpha(mocha.base, config.window_background_opacity),
     },
 }
 
