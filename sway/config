@@ -87,6 +87,31 @@ gaps inner 8
 gaps outer 0
 smart_gaps off
 
+# swayfx - https://github.com/wlrfx/swayfx
+blur enable
+blur_xray disable
+blur_radius 4
+blur_passes 2
+blur_noise 0
+corner_radius 8
+shadows enable
+
+# fuzzel
+layer_effects "launcher" {
+    blur enable
+    blur_xray disable
+    blur_ignore_transparent true
+    shadows enable
+}
+
+# waybar
+layer_effects "waybar" {
+    blur enable
+    blur_xray enable
+    blur_ignore_transparent true
+    shadows enable
+}
+
 # Disable window titlebar
 default_border pixel 0
 default_floating_border normal
