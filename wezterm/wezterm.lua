@@ -170,6 +170,7 @@ config.term = 'wezterm'
 -- Window
 config.adjust_window_size_when_changing_font_size = false
 config.macos_window_background_blur = 25
+config.wayland_window_background_blur = true
 config.window_background_opacity = 0.85
 config.window_decorations = 'RESIZE'
 config.window_frame = {
@@ -232,7 +233,7 @@ config.font_size = font_size
 config.hide_tab_bar_if_only_one_tab = false
 config.show_new_tab_button_in_tab_bar = false
 config.switch_to_last_active_tab_when_closing_tab = true
-config.tab_bar_at_bottom = true
+config.tab_bar_at_bottom = false
 config.tab_max_width = 48
 config.use_fancy_tab_bar = false
 
