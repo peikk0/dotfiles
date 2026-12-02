@@ -2,6 +2,11 @@
 
 return {
     'folke/lazydev.nvim',
+    dependencies = { 'DrKJeff16/wezterm-types' },
     ft = 'lua',
-    opts = {},
+    opts = {
+        library = {
+            { path = 'wezterm-types', mods = { 'wezterm' } },
+        },
+    },
 }
