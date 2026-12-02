@@ -1,5 +1,8 @@
 local wezterm = require('wezterm')
 
+local presentation = wezterm.plugin.require('https://gitlab.com/xarvex/presentation.wez')
+local tabline = wezterm.plugin.require('https://github.com/michaelbrusegard/tabline.wez')
+
 -- Catppuccin Mocha palette
 local mocha = {
     rosewater = '#F5E0DC',
@@ -97,9 +100,25 @@ wezterm.on('gui-startup', function(cmd)
     window:gui_window():maximize()
 end)
 
+-- Windows currently in presentation mode, keyed by window id
+local presenting = {}
+
+wezterm.on('xarvex.presentation.activate', function(window)
+    presenting[window:window_id()] = true
+end)
+
+wezterm.on('xarvex.presentation.deactivate', function(window)
+    presenting[window:window_id()] = nil
+end)
+
 -- Tab titles styled like the tmux catppuccin "rounded" window status
 -- https://github.com/catppuccin/tmux
-wezterm.on('format-tab-title', function(tab, _, _, config, _, max_width)
+wezterm.on('format-tab-title', function(tab, _, _, config, hover, max_width)
+    -- Hide the tabs while presenting (the status bars stay)
+    if presenting[tab.window_id] then
+        return {}
+    end
+
     local tab_bar = config.colors.tab_bar
     local bar_bg = tab_bar.background
     local number_colors = tab.is_active and tab_bar.active_tab or tab_bar.inactive_tab
@@ -107,15 +126,18 @@ wezterm.on('format-tab-title', function(tab, _, _, config, _, max_width)
     local text_fg = mocha.text
     local text_bg = tab.is_active and mocha.surface1 or mocha.surface0
 
-    -- Zoomed pane: highlight the number and show how many panes are hidden
+    -- Hovered inactive tab
+    if hover and not tab.is_active then
+        text_fg = mocha.pink
+        text_bg = mocha.surface1
+    end
+
+    -- Zoomed pane: highlight the number and show the zoom icon after the title
+    local zoom_icon = wezterm.nerdfonts.oct_zoom_in
     local zoom_suffix = ''
     if tab.active_pane.is_zoomed then
         number_bg = mocha.peach
-        local mux_tab = wezterm.mux.get_tab(tab.tab_id)
-        local hidden = mux_tab and (#mux_tab:panes() - 1) or 0
-        if hidden > 0 then
-            zoom_suffix = ' +' .. hidden
-        end
+        zoom_suffix = ' ' .. zoom_icon .. ' '
     end
 
     local title = tab.tab_title
@@ -125,10 +147,14 @@ wezterm.on('format-tab-title', function(tab, _, _, config, _, max_width)
     -- Columns used by everything except the title, so the title can be truncated to fit max_width:
     --   6 for the pill: left cap, number, space after number, space before title, right cap, gap to next tab
     --   1 for the left padding before the first tab
-    --   the length of the zoom suffix (e.g. ' +2'), if any
+    --   the width of the zoom suffix (space + icon + space), only when the pane is zoomed
     local first = tab.tab_index == 0
-    local chrome = (first and 7 or 6) + #zoom_suffix
-    title = wezterm.truncate_right(title, math.max(max_width - chrome, 1)) .. zoom_suffix
+    local chrome = (first and 7 or 6) + wezterm.column_width(zoom_suffix)
+    local width = math.max(max_width - chrome, 1)
+    if wezterm.column_width(title) > width then
+        title = wezterm.truncate_right(title, width - 1) .. '…'
+    end
+    title = title .. zoom_suffix
 
     local items = {}
     if first then
@@ -140,7 +166,7 @@ wezterm.on('format-tab-title', function(tab, _, _, config, _, max_width)
     for _, item in ipairs({
         { Background = { Color = bar_bg } },
         { Foreground = { Color = number_bg } },
-        { Text = '' },
+        { Text = wezterm.nerdfonts.ple_left_half_circle_thick },
         { Background = { Color = number_bg } },
         { Foreground = { Color = number_fg } },
         { Text = tostring(tab.tab_index + 1) .. ' ' },
@@ -149,7 +175,7 @@ wezterm.on('format-tab-title', function(tab, _, _, config, _, max_width)
         { Text = ' ' .. title },
         { Background = { Color = bar_bg } },
         { Foreground = { Color = text_bg } },
-        { Text = '' },
+        { Text = wezterm.nerdfonts.ple_right_half_circle_thick },
         { Background = { Color = bar_bg } },
         { Text = ' ' },
     }) do
@@ -193,6 +219,12 @@ config.window_frame = {
     border_right_color = mocha.base,
     border_bottom_color = mocha.base,
     border_top_color = mocha.base,
+}
+config.window_padding = {
+    left = '0.5cell',
+    right = '0.5cell',
+    top = '0.5cell',
+    bottom = '0.5cell',
 }
 
 -- Colours
@@ -241,7 +273,7 @@ config.hide_tab_bar_if_only_one_tab = false
 config.show_new_tab_button_in_tab_bar = false
 config.switch_to_last_active_tab_when_closing_tab = true
 config.tab_bar_at_bottom = false
-config.tab_max_width = 48
+config.tab_max_width = 32
 config.use_fancy_tab_bar = false
 
 -- Command palette
@@ -278,6 +310,15 @@ config.keys = (function()
         { key = 'p', mods = 'LEADER', action = act.ActivateTabRelative(-1) },
         { key = 'x', mods = 'LEADER', action = act.CloseCurrentPane({ confirm = true }) },
         { key = 'z', mods = 'LEADER', action = act.TogglePaneZoomState },
+        {
+            key = 'u',
+            mods = 'LEADER',
+            action = wezterm.action_callback(function(window)
+                wezterm.plugin.update_all()
+                window:toast_notification('wezterm', 'Plugins updated', nil, 3000)
+                wezterm.reload_configuration()
+            end),
+        },
     }
     for i = 1, 9 do
         table.insert(keys, { key = tostring(i), mods = 'LEADER', action = act.ActivateTab(i - 1) })
@@ -323,5 +364,41 @@ config.hyperlink_rules = (function()
     end
     return rules
 end)()
+
+-- Presentation plugin
+presentation.apply_to_config(config, {
+    font_size_multiplier = 2.0,
+    font_weight = 'DemiBold',
+})
+
+-- Tabline plugin
+tabline.setup({
+    extensions = { 'presentation' },
+    options = {
+        components_separators = {
+            left = wezterm.nerdfonts.ple_right_half_circle_thin,
+            right = wezterm.nerdfonts.ple_left_half_circle_thin,
+        },
+        section_separators = {
+            left = wezterm.nerdfonts.ple_right_half_circle_thick,
+            right = wezterm.nerdfonts.ple_left_half_circle_thick,
+        },
+        tabs_enabled = false,
+        theme = config.color_scheme,
+        theme_overrides = {
+            copy_mode = { c = { bg = config.colors.tab_bar.background } },
+            normal_mode = { c = { bg = config.colors.tab_bar.background } },
+            search_mode = { c = { bg = config.colors.tab_bar.background } },
+        },
+    },
+    sections = {
+        tabline_a = { 'mode' },
+        tabline_b = { 'workspace' },
+        tabline_c = {},
+        tabline_x = {},
+        tabline_y = { 'hostname' },
+        tabline_z = { 'domain' },
+    },
+})
 
 return config
