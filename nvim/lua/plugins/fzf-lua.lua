@@ -82,7 +82,7 @@ return {
             desc = 'Select filetype',
         },
         {
-            '<Leader>dd',
+            '<Leader>fd',
             function()
                 require('fzf-lua').diagnostics_document()
             end,
