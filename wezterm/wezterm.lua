@@ -71,7 +71,6 @@ local font_size = 11.0
 local fonts = {
     regular = 'MonaspiceAr NF',
     fallback = 'Monaspice Argon',
-    italic = 'MonaspiceRn NF',
     emoji = { 'Apple Color Emoji', 'Noto Color Emoji' },
 }
 
@@ -263,7 +262,7 @@ config.font_rules = {
     },
     {
         italic = true,
-        font = font_with_fallbacks(fonts.italic, 'Regular', true),
+        font = font_with_fallbacks(fonts.regular, 'Regular', true),
     },
 }
 config.font_size = font_size
