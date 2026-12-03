@@ -310,6 +310,17 @@ config.keys = (function()
         { key = 'p', mods = 'LEADER', action = act.ActivateTabRelative(-1) },
         { key = 'x', mods = 'LEADER', action = act.CloseCurrentPane({ confirm = true }) },
         { key = 'z', mods = 'LEADER', action = act.TogglePaneZoomState },
+        { key = '{', mods = 'LEADER|SHIFT', action = act.RotatePanes('CounterClockwise') },
+        { key = '}', mods = 'LEADER|SHIFT', action = act.RotatePanes('Clockwise') },
+        { key = 'w', mods = 'LEADER', action = act.PaneSelect({ mode = 'SwapWithActive' }) },
+        {
+            key = '!',
+            mods = 'LEADER|SHIFT',
+            action = wezterm.action_callback(function(_, pane)
+                local tab = pane:move_to_new_tab()
+                tab:activate()
+            end),
+        },
         {
             key = 'u',
             mods = 'LEADER',
