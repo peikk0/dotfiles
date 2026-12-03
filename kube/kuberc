@@ -1,0 +1,14 @@
+apiVersion: kubectl.config.k8s.io/v1beta1
+kind: Preference
+aliases: null
+defaults:
+  - command: apply
+    options:
+      - default: "true"
+        name: server-side
+  - command: delete
+    options:
+      - default: "true"
+        name: interactive
+
+# vim:ft=yaml:

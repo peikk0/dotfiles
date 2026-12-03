@@ -144,6 +144,7 @@ set -gx USE_GKE_GCLOUD_AUTH_PLUGIN True # For kubectl with GKE
 
 set -gx KUBECACHEDIR $XDG_CACHE_HOME/kube
 set -gx KUBECONFIG $XDG_CONFIG_HOME/kube/config
+set -gx KUBERC $XDG_CONFIG_HOME/kube/kuberc
 
 # lima
 
