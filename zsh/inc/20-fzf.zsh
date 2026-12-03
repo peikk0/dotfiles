@@ -27,7 +27,7 @@ edit-dotfiles() {
 
   dotfile="$(
     yadm ls-files |
-      fzf --tmux center,75%,75% --ansi --border-label 'Edit dotfiles' \
+      fzf --popup center,75%,75% --ansi --border-label 'Edit dotfiles' \
           --preview-window 'right:60%' --preview "bat --color=always --style=plain ${(q)yadm_workdir}/{}"
   )"
 
