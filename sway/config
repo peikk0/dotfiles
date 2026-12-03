@@ -96,6 +96,15 @@ blur_noise 0
 corner_radius 8
 shadows enable
 
+# dunst
+layer_effects "notifications" {
+    blur enable
+    blur_xray disable
+    blur_ignore_transparent true
+    # shadows broken with multiple notifications at once
+    shadows disable
+}
+
 # fuzzel
 layer_effects "launcher" {
     blur enable
