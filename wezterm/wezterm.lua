@@ -321,6 +321,34 @@ config.keys = (function()
                 tab:activate()
             end),
         },
+        -- Workspaces
+        { key = 'W', mods = 'LEADER|SHIFT', action = act.ShowLauncherArgs({ flags = 'FUZZY|WORKSPACES' }) },
+        { key = '(', mods = 'LEADER|SHIFT', action = act.SwitchWorkspaceRelative(-1) },
+        { key = ')', mods = 'LEADER|SHIFT', action = act.SwitchWorkspaceRelative(1) },
+        {
+            key = '`',
+            mods = 'LEADER',
+            action = act.PromptInputLine({
+                description = 'New workspace name',
+                action = wezterm.action_callback(function(window, pane, line)
+                    if line and #line > 0 then
+                        window:perform_action(act.SwitchToWorkspace({ name = line }), pane)
+                    end
+                end),
+            }),
+        },
+        {
+            key = '$',
+            mods = 'LEADER|SHIFT',
+            action = act.PromptInputLine({
+                description = 'Rename workspace',
+                action = wezterm.action_callback(function(_, _, line)
+                    if line and #line > 0 then
+                        wezterm.mux.rename_workspace(wezterm.mux.get_active_workspace(), line)
+                    end
+                end),
+            }),
+        },
         {
             key = 'u',
             mods = 'LEADER',
