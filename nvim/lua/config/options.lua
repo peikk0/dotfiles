@@ -39,8 +39,9 @@ vim.opt.listchars = {
 }
 vim.opt.fillchars = {
     vert = '▚',
-    fold = '·',
+    fold = ' ',
 }
+vim.opt.foldtext = "v:lua.require'util.folds'.foldtext()"
 
 vim.opt.selection = 'inclusive'
 vim.opt.virtualedit = 'block'
