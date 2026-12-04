@@ -15,7 +15,6 @@ warn() {
 msg ' Creating necessary root-level dotfiles symlinks...'
 mkdir -pv "${HOME}/.ssh"
 ln -fsv .config/sh/profile "${HOME}/.profile"
-ln -fsv .config/zsh/.zshenv "${HOME}/.zshenv"
 ln -fsv ../.config/ssh/config "${HOME}/.ssh/config"
 
 # yadm
@@ -104,8 +103,7 @@ if [ "$(uname -s)" = 'Linux' ]; then
       xz \
       yadm \
       yarn \
-      zoxide \
-      zsh
+      zoxide
   fi
 fi
 
@@ -183,19 +181,6 @@ if command -v fish >/dev/null 2>&1; then
   fish -c 'curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher'
   msg '  Installing/updating all fish plugins...'
   fish -c 'fisher update'
-fi
-
-# ZSH
-
-if command -v zsh >/dev/null 2>&1; then
-  if ! [ -d "${XDG_DATA_HOME}/zsh/antidote" ]; then
-    msg ' Installing antidote...'
-    git clone --quiet --depth=1 https://github.com/mattmc3/antidote.git \
-      "${XDG_DATA_HOME}/zsh/antidote"
-  else
-    msg ' Ensuring antidote is up-to-date...'
-    git -C "${XDG_DATA_HOME}/zsh/antidote" pull --quiet
-  fi
 fi
 
 # vim:filetype=sh:tabstop=2:shiftwidth=2:fdm=marker:

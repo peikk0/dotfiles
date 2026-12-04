@@ -6,7 +6,6 @@ nvim/lazy-lock.json
 sway/wallpaper
 swaylock/lock-bg
 sh/inc/*-local-*
-zsh/inc/*-local-*
 
 # fish plugins
 fish/completions/_git-forgit

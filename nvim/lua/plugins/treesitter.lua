@@ -42,7 +42,6 @@ return {
             'toml',
             'xml',
             'yaml',
-            'zsh',
         }
         require('nvim-treesitter').install(default_parsers):wait(300000)
     end,

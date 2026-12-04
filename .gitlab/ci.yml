@@ -1,4 +1,3 @@
----
 include:
   - template: Jobs/Secret-Detection.gitlab-ci.yml
 
@@ -25,19 +24,18 @@ vint:
     - vint --color --warning vim/vimrc vim/*.vim
   rules:
     - *default-branch
-    - <<: *merge-request
+    - !!merge <<: *merge-request
       changes:
         - .gitlab/ci.yml
         - vim/vimrc
         - vim/*.vim
 
-# Shell files are discovered by shebang or extension. Zsh files are excluded:
-# shellcheck does not support zsh and shfmt does not fully support it yet.
+# Shell files are discovered by shebang or extension.
 shell-files:
   stage: test
   image: mvdan/shfmt:v3.15.0-alpine@sha256:101447230da2975c23fb57e8d047836af6e05b6cb31bd4adf0112aa0a617ea6f
   script:
-    - shfmt -f . | grep -v '\.zsh$' | sort | tee shell-files.txt
+    - shfmt -f . | sort | tee shell-files.txt
   artifacts:
     paths:
       - shell-files.txt
@@ -70,27 +68,6 @@ shfmt:
     - *default-branch
     - *merge-request
 
-zsh-syntax:
-  extends: .alpine
-  stage: test
-  script:
-    - apk add zsh
-    - |
-      status=0
-      for f in zsh/.zlogin zsh/.zshenv zsh/.zshrc zsh/inc/*.zsh; do
-        zsh -n "${f}" || status=1
-      done
-      exit "${status}"
-  rules:
-    - *default-branch
-    - <<: *merge-request
-      changes:
-        - .gitlab/ci.yml
-        - zsh/**/*.zsh
-        - zsh/.zlogin
-        - zsh/.zshenv
-        - zsh/.zshrc
-
 fish:
   extends: .alpine
   stage: test
@@ -106,7 +83,7 @@ fish:
       exit "${status}"
   rules:
     - *default-branch
-    - <<: *merge-request
+    - !!merge <<: *merge-request
       changes:
         - .gitlab/ci.yml
         - fish/**/*.fish
@@ -124,7 +101,7 @@ stylua:
       exit "${status}"
   rules:
     - *default-branch
-    - <<: *merge-request
+    - !!merge <<: *merge-request
       changes:
         - .gitlab/ci.yml
         - nvim/**/*.lua
@@ -140,7 +117,7 @@ json:
     - prettier --check '**/*.json' '**/*.jsonc'
   rules:
     - *default-branch
-    - <<: *merge-request
+    - !!merge <<: *merge-request
       changes:
         - .gitlab/ci.yml
         - "**/*.json"
@@ -154,7 +131,7 @@ yamllint:
     - yamllint --strict .
   rules:
     - *default-branch
-    - <<: *merge-request
+    - !!merge <<: *merge-request
       changes:
         - .gitlab/ci.yml
         - .yamllint.yaml
