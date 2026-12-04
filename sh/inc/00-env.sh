@@ -193,7 +193,7 @@ for gcloud_path in \
 done
 unset gcloud_path
 
-CLOUDSDK_PYTHON_SITEPACKAGES=1 # For loading the optional Numpy dependency
+CLOUDSDK_PYTHON_SITEPACKAGES=1  # For loading the optional Numpy dependency
 USE_GKE_GCLOUD_AUTH_PLUGIN=True # For kubectl with GKE
 export CLOUDSDK_PYTHON_SITEPACKAGES USE_GKE_GCLOUD_AUTH_PLUGIN
 
