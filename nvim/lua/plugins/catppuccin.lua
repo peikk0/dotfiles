@@ -18,6 +18,7 @@ return {
             lsp_trouble = true,
             mason = true,
             neogit = true,
+            neotest = true,
             nvim_surround = true,
             render_markdown = true,
             snacks = { enabled = true },

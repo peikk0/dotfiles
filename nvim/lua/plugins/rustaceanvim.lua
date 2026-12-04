@@ -7,6 +7,11 @@ return {
         ---@module 'rustaceanvim'
         ---@type rustaceanvim.Opts
         vim.g.rustaceanvim = {
+            tools = {
+                -- run :RustLsp testables through neotest (auto-detection misses it, as neotest is lazy-loaded)
+                test_executor = 'neotest',
+                crate_test_executor = 'neotest',
+            },
             server = {
                 default_settings = {
                     ['rust-analyzer'] = {
