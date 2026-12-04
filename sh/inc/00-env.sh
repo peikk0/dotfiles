@@ -96,10 +96,9 @@ PAGER="more"
 if command -v less >/dev/null 2>&1; then
   PAGER="less"
   LESS="-i -M -R --shift 5"
-  LESSKEY="${XDG_CONFIG_HOME}/less/key"
   mkdir -p "${XDG_STATE_HOME}/less"
   LESSHISTFILE="${XDG_STATE_HOME}/less/history"
-  export LESS LESSKEY LESSHISTFILE
+  export LESS LESSHISTFILE
   if command -v lesspipe.sh >/dev/null 2>&1; then
     LESSOPEN='|lesspipe.sh %s'
     export LESSOPEN

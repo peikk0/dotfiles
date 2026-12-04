@@ -77,7 +77,6 @@ set -gx PAGER more
 if command -qv less
     set -gx PAGER less
     set -gx LESS '-i -M -R --shift 5'
-    set -gx LESSKEY $XDG_CONFIG_HOME/less/key
     mkdir -p $XDG_STATE_HOME/less
     set -gx LESSHISTFILE $XDG_STATE_HOME/less/history
     if command -qv lesspipe.sh
