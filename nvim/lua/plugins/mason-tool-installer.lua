@@ -2,6 +2,8 @@
 return {
     'WhoIsSethDaniel/mason-tool-installer.nvim',
     dependencies = { 'mason-org/mason.nvim' },
+    ---@module 'mason-tool-installer'
+    ---@type MasonToolInstallerSettings
     opts = {
         ensure_installed = {
             'codelldb',

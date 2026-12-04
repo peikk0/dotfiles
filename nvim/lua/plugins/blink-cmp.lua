@@ -9,6 +9,8 @@ return {
     build = function()
         require('blink.cmp').build():pwait()
     end,
+    ---@module 'blink.cmp'
+    ---@type blink.cmp.Config
     opts = {
         completion = {
             documentation = {
@@ -20,6 +22,7 @@ return {
             },
             menu = {
                 auto_show = false,
+                ---@diagnostic disable-next-line: missing-fields
                 draw = {
                     treesitter = { 'lsp' },
                 },

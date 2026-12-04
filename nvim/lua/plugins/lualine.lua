@@ -23,7 +23,10 @@ return {
                 {
                     'lsp_status',
                     icon = '',
-                    symbols = { done = '', spinner = { '', '', '', '', '', '' } },
+                    symbols = {
+                        done = '',
+                        spinner = { '⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏' },
+                    },
                 },
                 { 'encoding', show_bomb = true },
                 { 'fileformat', symbols = { unix = '', dos = '', mac = '' } },

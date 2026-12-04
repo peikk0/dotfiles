@@ -1,6 +1,8 @@
 -- https://github.com/nvim-treesitter/nvim-treesitter-textobjects
 return {
     'nvim-treesitter/nvim-treesitter-textobjects',
+    ---@module 'nvim-treesitter-textobjects'
+    ---@type TSTextObjects.UserConfig
     opts = {},
     init = function()
         -- Disable entire built-in ftplugin mappings to avoid conflicts.

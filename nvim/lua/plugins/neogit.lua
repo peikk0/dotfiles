@@ -3,7 +3,7 @@ return {
     'NeogitOrg/neogit',
     dependencies = {
         'dlyongemallo/diffview-plus.nvim',
-        'ibhagwan/fzf-lua',
+        'folke/snacks.nvim',
     },
     lazy = true,
     cmd = 'Neogit',
@@ -16,7 +16,12 @@ return {
             desc = 'Show Neogit UI',
         },
     },
+    ---@module 'neogit'
+    ---@type NeogitConfig
     opts = {
         graph_style = 'unicode',
+        integrations = {
+            snacks = true,
+        },
     },
 }

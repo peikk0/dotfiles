@@ -7,18 +7,11 @@ return {
     },
     keys = {
         {
-            '<Leader>j',
+            '<Leader>m',
             function()
-                require('treesj').join()
+                require('treesj').toggle()
             end,
-            desc = 'Join lines',
-        },
-        {
-            '<Leader>s',
-            function()
-                require('treesj').split()
-            end,
-            desc = 'Split lines',
+            desc = 'Toggle split/join lines',
         },
     },
 }

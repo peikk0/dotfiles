@@ -1,0 +1,562 @@
+-- https://github.com/folke/snacks.nvim
+return {
+    'folke/snacks.nvim',
+    priority = 1000,
+    lazy = false,
+    keys = {
+        -- Top pickers & explorer
+        {
+            '<Leader><Space>',
+            function()
+                Snacks.picker.smart()
+            end,
+            desc = 'Smart find files',
+        },
+        {
+            '<Leader>,',
+            function()
+                Snacks.picker.buffers()
+            end,
+            desc = 'Buffers',
+        },
+        {
+            '<Leader>/',
+            function()
+                Snacks.picker.grep()
+            end,
+            desc = 'Grep',
+        },
+        {
+            '<Leader>:',
+            function()
+                Snacks.picker.command_history()
+            end,
+            desc = 'Command history',
+        },
+        {
+            '<Leader>n',
+            function()
+                Snacks.picker.notifications()
+            end,
+            desc = 'Notification history',
+        },
+        {
+            '<Leader>e',
+            function()
+                Snacks.explorer()
+            end,
+            desc = 'File explorer',
+        },
+        {
+            '<Leader>un',
+            function()
+                Snacks.notifier.hide()
+            end,
+            desc = 'Dismiss all notifications',
+        },
+        -- Find
+        {
+            '<Leader>fb',
+            function()
+                Snacks.picker.buffers()
+            end,
+            desc = 'Buffers',
+        },
+        {
+            '<Leader>fc',
+            function()
+                Snacks.picker.files({ cwd = vim.fn.stdpath('config') })
+            end,
+            desc = 'Find config file',
+        },
+        {
+            '<Leader>ff',
+            function()
+                Snacks.picker.files()
+            end,
+            desc = 'Find files',
+        },
+        {
+            '<Leader>fg',
+            function()
+                Snacks.picker.git_files()
+            end,
+            desc = 'Find git files',
+        },
+        {
+            '<Leader>fp',
+            function()
+                Snacks.picker.projects()
+            end,
+            desc = 'Projects',
+        },
+        {
+            '<Leader>fr',
+            function()
+                Snacks.picker.recent()
+            end,
+            desc = 'Recent',
+        },
+        {
+            '<Leader>ft',
+            function()
+                Snacks.picker.select(vim.fn.getcompletion('', 'filetype'), {
+                    prompt = 'Filetype',
+                }, function(ft)
+                    if ft then
+                        vim.bo.filetype = ft
+                    end
+                end)
+            end,
+            desc = 'Select filetype',
+        },
+        -- Git
+        {
+            '<Leader>gb',
+            function()
+                Snacks.picker.git_branches()
+            end,
+            desc = 'Git branches',
+        },
+        {
+            '<Leader>gl',
+            function()
+                Snacks.picker.git_log()
+            end,
+            desc = 'Git log',
+        },
+        {
+            '<Leader>gL',
+            function()
+                Snacks.picker.git_log_line()
+            end,
+            desc = 'Git log line',
+        },
+        {
+            '<Leader>gs',
+            function()
+                Snacks.picker.git_status()
+            end,
+            desc = 'Git status',
+        },
+        {
+            '<Leader>gS',
+            function()
+                Snacks.picker.git_stash()
+            end,
+            desc = 'Git stash',
+        },
+        {
+            '<Leader>gd',
+            function()
+                Snacks.picker.git_diff()
+            end,
+            desc = 'Git diff (hunks)',
+        },
+        {
+            '<Leader>gf',
+            function()
+                Snacks.picker.git_log_file()
+            end,
+            desc = 'Git log file',
+        },
+        {
+            '<Leader>gB',
+            function()
+                Snacks.gitbrowse()
+            end,
+            desc = 'Git browse',
+            mode = { 'n', 'v' },
+        },
+        -- GitHub
+        {
+            '<Leader>gi',
+            function()
+                Snacks.picker.gh_issue()
+            end,
+            desc = 'GitHub issues (open)',
+        },
+        {
+            '<Leader>gI',
+            function()
+                Snacks.picker.gh_issue({ state = 'all' })
+            end,
+            desc = 'GitHub issues (all)',
+        },
+        {
+            '<Leader>gp',
+            function()
+                Snacks.picker.gh_pr()
+            end,
+            desc = 'GitHub pull requests (open)',
+        },
+        {
+            '<Leader>gP',
+            function()
+                Snacks.picker.gh_pr({ state = 'all' })
+            end,
+            desc = 'GitHub pull requests (all)',
+        },
+        -- Grep
+        {
+            '<Leader>sb',
+            function()
+                Snacks.picker.lines()
+            end,
+            desc = 'Buffer lines',
+        },
+        {
+            '<Leader>sB',
+            function()
+                Snacks.picker.grep_buffers()
+            end,
+            desc = 'Grep open buffers',
+        },
+        {
+            '<Leader>sg',
+            function()
+                Snacks.picker.grep()
+            end,
+            desc = 'Grep',
+        },
+        {
+            '<Leader>sw',
+            function()
+                Snacks.picker.grep_word()
+            end,
+            desc = 'Visual selection or word',
+            mode = { 'n', 'x' },
+        },
+        -- Search
+        {
+            '<Leader>s"',
+            function()
+                Snacks.picker.registers()
+            end,
+            desc = 'Registers',
+        },
+        {
+            '<Leader>s/',
+            function()
+                Snacks.picker.search_history()
+            end,
+            desc = 'Search history',
+        },
+        {
+            '<Leader>sa',
+            function()
+                Snacks.picker.autocmds()
+            end,
+            desc = 'Autocmds',
+        },
+        {
+            '<Leader>sc',
+            function()
+                Snacks.picker.command_history()
+            end,
+            desc = 'Command history',
+        },
+        {
+            '<Leader>sC',
+            function()
+                Snacks.picker.commands()
+            end,
+            desc = 'Commands',
+        },
+        {
+            '<Leader>sd',
+            function()
+                Snacks.picker.diagnostics()
+            end,
+            desc = 'Diagnostics',
+        },
+        {
+            '<Leader>sD',
+            function()
+                Snacks.picker.diagnostics_buffer()
+            end,
+            desc = 'Buffer diagnostics',
+        },
+        {
+            '<Leader>sh',
+            function()
+                Snacks.picker.help()
+            end,
+            desc = 'Help pages',
+        },
+        {
+            '<Leader>sH',
+            function()
+                Snacks.picker.highlights()
+            end,
+            desc = 'Highlights',
+        },
+        {
+            '<Leader>si',
+            function()
+                Snacks.picker.icons()
+            end,
+            desc = 'Icons',
+        },
+        {
+            '<Leader>sj',
+            function()
+                Snacks.picker.jumps()
+            end,
+            desc = 'Jumps',
+        },
+        {
+            '<Leader>sk',
+            function()
+                Snacks.picker.keymaps()
+            end,
+            desc = 'Keymaps',
+        },
+        {
+            '<Leader>sl',
+            function()
+                Snacks.picker.loclist()
+            end,
+            desc = 'Location list',
+        },
+        {
+            '<Leader>sm',
+            function()
+                Snacks.picker.marks()
+            end,
+            desc = 'Marks',
+        },
+        {
+            '<Leader>sM',
+            function()
+                Snacks.picker.man()
+            end,
+            desc = 'Man pages',
+        },
+        {
+            '<Leader>sp',
+            function()
+                Snacks.picker.lazy()
+            end,
+            desc = 'Search for plugin spec',
+        },
+        {
+            '<Leader>sq',
+            function()
+                Snacks.picker.qflist()
+            end,
+            desc = 'Quickfix list',
+        },
+        {
+            '<Leader>sR',
+            function()
+                Snacks.picker.resume()
+            end,
+            desc = 'Resume',
+        },
+        {
+            '<Leader>su',
+            function()
+                Snacks.picker.undo()
+            end,
+            desc = 'Undo history',
+        },
+        -- Zen
+        {
+            '<Leader>z',
+            function()
+                Snacks.zen()
+            end,
+            desc = 'Toggle zen mode',
+        },
+        {
+            '<Leader>Z',
+            function()
+                Snacks.zen.zoom()
+            end,
+            desc = 'Toggle zoom',
+        },
+        -- LSP references (words)
+        {
+            ']]',
+            function()
+                Snacks.words.jump(vim.v.count1)
+            end,
+            desc = 'Next reference',
+        },
+        {
+            '[[',
+            function()
+                Snacks.words.jump(-vim.v.count1)
+            end,
+            desc = 'Prev reference',
+        },
+    },
+    init = function()
+        vim.api.nvim_create_autocmd('User', {
+            pattern = 'VeryLazy',
+            callback = function()
+                -- Toggle keymaps
+                Snacks.toggle.option('spell', { name = 'Spelling' }):map('<Leader>us')
+                Snacks.toggle.option('wrap', { name = 'Wrap' }):map('<Leader>uw')
+                Snacks.toggle.diagnostics():map('<Leader>ud')
+                Snacks.toggle.inlay_hints():map('<Leader>uh')
+                Snacks.toggle.indent():map('<Leader>ug')
+                Snacks.toggle.dim():map('<Leader>uD')
+                Snacks.toggle
+                    .new({
+                        id = 'treesitter_context',
+                        name = 'Treesitter Context',
+                        get = function()
+                            return require('treesitter-context').enabled()
+                        end,
+                        set = function(state)
+                            if state then
+                                require('treesitter-context').enable()
+                            else
+                                require('treesitter-context').disable()
+                            end
+                        end,
+                    })
+                    :map('<Leader>ut')
+            end,
+        })
+    end,
+    ---@module 'snacks'
+    ---@type snacks.Config
+    opts = {
+        bigfile = { enabled = true },
+        dashboard = {
+            enabled = true,
+            preset = {
+                -- default keys (from snacks), plus Mason before Quit
+                keys = {
+                    { icon = ' ', key = 'f', desc = 'Find File', action = ":lua Snacks.dashboard.pick('files')" },
+                    { icon = ' ', key = 'n', desc = 'New File', action = ':ene | startinsert' },
+                    {
+                        icon = ' ',
+                        key = 'g',
+                        desc = 'Find Text',
+                        action = ":lua Snacks.dashboard.pick('live_grep')",
+                    },
+                    {
+                        icon = ' ',
+                        key = 'r',
+                        desc = 'Recent Files',
+                        action = ":lua Snacks.dashboard.pick('oldfiles')",
+                    },
+                    {
+                        icon = ' ',
+                        key = 'c',
+                        desc = 'Config',
+                        action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})",
+                    },
+                    { icon = ' ', key = 's', desc = 'Restore Session', section = 'session' },
+                    {
+                        icon = '󰒲 ',
+                        key = 'L',
+                        desc = 'Lazy',
+                        action = ':Lazy',
+                        enabled = package.loaded.lazy ~= nil,
+                    },
+                    { icon = ' ', key = 'M', desc = 'Mason', action = ':Mason' },
+                    { icon = ' ', key = 'q', desc = 'Quit', action = ':qa' },
+                },
+            },
+            sections = {
+                { section = 'keys', gap = 1, padding = 1 },
+                { pane = 2, icon = ' ', title = 'Recent Files', section = 'recent_files', indent = 2, padding = 1 },
+                { pane = 2, icon = ' ', title = 'Projects', section = 'projects', indent = 2, padding = 1 },
+                {
+                    pane = 2,
+                    icon = ' ',
+                    title = 'Git Status',
+                    section = 'terminal',
+                    enabled = function()
+                        return Snacks.git.get_root() ~= nil
+                    end,
+                    cmd = 'git status --short --branch --renames',
+                    height = 5,
+                    padding = 1,
+                    ttl = 5 * 60,
+                    indent = 3,
+                },
+                { section = 'startup' },
+            },
+        },
+        dim = {
+            animate = { enabled = false },
+        },
+        explorer = {
+            enabled = true,
+            replace_netrw = false, -- oil handles directory buffers
+        },
+        input = { enabled = true },
+        notifier = {
+            enabled = true,
+            level = vim.log.levels.INFO,
+        },
+        picker = {
+            enabled = true,
+            actions = {
+                -- resolved on use so trouble stays lazy-loaded
+                trouble_open = function(...)
+                    return require('trouble.sources.snacks').actions.trouble_open.action(...)
+                end,
+            },
+            win = {
+                input = {
+                    keys = {
+                        ['<C-c>'] = { 'cancel', mode = { 'n', 'i' } },
+                        ['<A-t>'] = { 'trouble_open', mode = { 'n', 'i' } },
+                    },
+                },
+                list = {
+                    keys = {
+                        ['<C-c>'] = 'cancel',
+                        ['<A-t>'] = 'trouble_open',
+                    },
+                },
+            },
+        },
+        indent = {
+            enabled = true,
+            animate = { enabled = false },
+            indent = {
+                hl = {
+                    'SnacksIndent1',
+                    'SnacksIndent2',
+                    'SnacksIndent3',
+                    'SnacksIndent4',
+                    'SnacksIndent5',
+                    'SnacksIndent6',
+                    'SnacksIndent7',
+                    'SnacksIndent8',
+                },
+            },
+            scope = {
+                hl = {
+                    'SnacksIndentScope1',
+                    'SnacksIndentScope2',
+                    'SnacksIndentScope3',
+                    'SnacksIndentScope4',
+                    'SnacksIndentScope5',
+                    'SnacksIndentScope6',
+                    'SnacksIndentScope7',
+                    'SnacksIndentScope8',
+                },
+            },
+        },
+        scope = { enabled = true },
+        terminal = {
+            shell = vim.env.SHELL, -- login shell; vim.o.shell is /bin/sh for commands
+        },
+        words = { enabled = true },
+        statuscolumn = {
+            enabled = true,
+            folds = {
+                open = true,
+            },
+        },
+    },
+}

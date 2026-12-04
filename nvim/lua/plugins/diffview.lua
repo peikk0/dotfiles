@@ -11,4 +11,13 @@ return {
         'DiffviewDiffFiles',
         'DiffviewLog',
     },
+    keys = {
+        {
+            '<Leader>gv',
+            function()
+                vim.cmd.DiffviewToggle()
+            end,
+            desc = 'Toggle Diffview',
+        },
+    },
 }

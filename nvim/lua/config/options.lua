@@ -76,3 +76,6 @@ vim.opt.diffopt:append('vertical')
 
 vim.opt.ttimeout = true
 vim.opt.ttimeoutlen = 250
+
+-- Sessions (persistence.nvim): skip terminals and empty windows
+vim.opt.sessionoptions = { 'buffers', 'curdir', 'tabpages', 'winsize', 'help', 'globals', 'skiprtp', 'folds' }

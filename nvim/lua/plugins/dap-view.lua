@@ -4,6 +4,8 @@ return {
     dependencies = { 'mfussenegger/nvim-dap' },
     -- Must load eagerly so auto_toggle hooks the session start
     lazy = false,
+    ---@module 'dap-view'
+    ---@type dapview.Config
     opts = {
         auto_toggle = true,
         winbar = {

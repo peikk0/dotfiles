@@ -63,23 +63,41 @@ vim.api.nvim_create_autocmd({ 'LspAttach' }, {
         local function map(mode, lhs, rhs, desc)
             vim.keymap.set(mode, lhs, rhs, { buffer = args.buf, silent = true, desc = desc })
         end
-        if client and client.name == 'gopls' then
-            map({ 'n', 'x' }, '<Leader>a', function()
-                require('go.codeaction').run_code_action()
-            end, 'Go code action')
-        elseif client and client.name == 'rust-analyzer' then
-            map({ 'n', 'x' }, '<Leader>a', function()
-                vim.cmd.RustLsp('codeAction')
-            end, 'Rust code action')
+        if client and client.name == 'rust-analyzer' then
             map('n', 'K', function()
                 vim.cmd.RustLsp({ 'hover', 'actions' })
             end, 'Rust hover actions')
-        else
-            map({ 'n', 'x' }, '<Leader>a', vim.lsp.buf.code_action, 'LSP code action')
         end
-        map('n', 'gd', vim.lsp.buf.definition, 'LSP definition')
-        map('n', 'gD', vim.lsp.buf.type_definition, 'LSP type definition')
-        map('n', 'gi', vim.lsp.buf.implementation, 'LSP implementation')
+        map({ 'n', 'x' }, '<Leader>a', function()
+            require('tiny-code-action').code_action()
+        end, 'LSP code action')
+        map('n', 'gd', function()
+            Snacks.picker.lsp_definitions()
+        end, 'LSP definition')
+        map('n', 'gD', function()
+            Snacks.picker.lsp_declarations()
+        end, 'LSP declaration')
+        map('n', 'grr', function()
+            Snacks.picker.lsp_references()
+        end, 'LSP references')
+        map('n', 'gI', function()
+            Snacks.picker.lsp_implementations()
+        end, 'LSP implementation')
+        map('n', 'gy', function()
+            Snacks.picker.lsp_type_definitions()
+        end, 'LSP type definition')
+        map('n', 'gai', function()
+            Snacks.picker.lsp_incoming_calls()
+        end, 'LSP incoming calls')
+        map('n', 'gao', function()
+            Snacks.picker.lsp_outgoing_calls()
+        end, 'LSP outgoing calls')
+        map('n', '<Leader>ss', function()
+            Snacks.picker.lsp_symbols()
+        end, 'LSP symbols')
+        map('n', '<Leader>sS', function()
+            Snacks.picker.lsp_workspace_symbols()
+        end, 'LSP workspace symbols')
 
         -- Enable inlay hints by default, disable in insert mode
         if client and client:supports_method('textDocument/inlayHint') then
@@ -92,6 +110,8 @@ vim.api.nvim_create_autocmd({ 'LspAttach' }, {
                 desc = 'Disable inlay hints',
                 buffer = args.buf,
                 callback = function()
+                    -- remember the state so a manual toggle (<Leader>uh) survives insert mode
+                    vim.b[args.buf].inlay_hints_before_insert = vim.lsp.inlay_hint.is_enabled({ bufnr = args.buf })
                     vim.lsp.inlay_hint.enable(false, { bufnr = args.buf })
                 end,
             })
@@ -101,10 +121,72 @@ vim.api.nvim_create_autocmd({ 'LspAttach' }, {
                 desc = 'Enable inlay hints',
                 buffer = args.buf,
                 callback = function()
-                    vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
+                    if vim.b[args.buf].inlay_hints_before_insert then
+                        vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
+                    end
                 end,
             })
         end
+    end,
+})
+
+-- Start at the git root so sessions, pickers and :pwd are per repository
+vim.api.nvim_create_autocmd('VimEnter', {
+    group = vim.api.nvim_create_augroup('cd_git_root', { clear = true }),
+    desc = 'chdir to the git root of the starting directory',
+    callback = function()
+        local root = Snacks.git.get_root(vim.fn.getcwd())
+        if root and root ~= vim.fn.getcwd() then
+            vim.fn.chdir(root)
+        end
+    end,
+})
+
+-- LSP progress notifications (snacks notifier)
+-- https://github.com/folke/snacks.nvim/blob/main/docs/notifier.md
+---@type table<number, {token:lsp.ProgressToken, msg:string, done:boolean}[]>
+local lsp_progress = vim.defaulttable()
+vim.api.nvim_create_autocmd('LspProgress', {
+    group = vim.api.nvim_create_augroup('lsp_progress', { clear = true }),
+    desc = 'Show LSP progress as notifications',
+    ---@param ev {data: {client_id: integer, params: lsp.ProgressParams}}
+    callback = function(ev)
+        local client = vim.lsp.get_client_by_id(ev.data.client_id)
+        local value = ev.data.params.value --[[@as {percentage?: number, title?: string, message?: string, kind: "begin" | "report" | "end"}]]
+        if not client or type(value) ~= 'table' then
+            return
+        end
+        local p = lsp_progress[client.id]
+
+        for i = 1, #p + 1 do
+            if i == #p + 1 or p[i].token == ev.data.params.token then
+                p[i] = {
+                    token = ev.data.params.token,
+                    msg = ('[%3d%%] %s%s'):format(
+                        value.kind == 'end' and 100 or value.percentage or 100,
+                        value.title or '',
+                        value.message and (' **%s**'):format(value.message) or ''
+                    ),
+                    done = value.kind == 'end',
+                }
+                break
+            end
+        end
+
+        local msg = {} ---@type string[]
+        lsp_progress[client.id] = vim.tbl_filter(function(v)
+            return table.insert(msg, v.msg) or not v.done
+        end, p)
+
+        local spinner = { '⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏' }
+        vim.notify(table.concat(msg, '\n'), vim.log.levels.INFO, {
+            id = 'lsp_progress',
+            title = client.name,
+            opts = function(notif)
+                notif.icon = #lsp_progress[client.id] == 0 and ' '
+                    or spinner[math.floor(vim.uv.hrtime() / (1e6 * 80)) % #spinner + 1]
+            end,
+        })
     end,
 })
 

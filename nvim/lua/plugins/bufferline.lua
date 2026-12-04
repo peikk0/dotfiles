@@ -5,6 +5,8 @@ return {
         'catppuccin/nvim',
         'nvim-tree/nvim-web-devicons',
     },
+    ---@module 'bufferline'
+    ---@type bufferline.UserConfig
     opts = {
         always_show_bufferline = true,
         diagnostics = 'nvim_lsp',
@@ -14,6 +16,14 @@ return {
         },
         mode = 'tabs',
         numbers = 'ordinal',
+        offsets = {
+            {
+                filetype = 'snacks_layout_box',
+                text = 'Explorer',
+                highlight = 'Directory',
+                separator = true,
+            },
+        },
         -- separator_style = { '', '' },
         separator_style = 'thin',
         show_close_icon = false,

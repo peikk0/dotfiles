@@ -5,6 +5,8 @@ return {
         'mason-org/mason.nvim',
         'neovim/nvim-lspconfig',
     },
+    ---@module 'mason-lspconfig'
+    ---@type MasonLspconfigSettings
     opts = {
         ensure_installed = {
             'bashls',

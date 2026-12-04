@@ -7,5 +7,7 @@ return {
     build = function()
         require('blink.pairs').build():pwait()
     end,
+    ---@module 'blink.pairs'
+    ---@type blink.pairs.Config
     opts = {},
 }

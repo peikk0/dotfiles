@@ -14,5 +14,11 @@ return {
         lsp_cfg = true,
         gopls_cmd = { 'gopls' },
         lsp_keymaps = false,
+        go_input = function()
+            return vim.ui.input
+        end,
+        go_select = function()
+            return vim.ui.select
+        end,
     },
 }

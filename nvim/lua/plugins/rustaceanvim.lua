@@ -4,6 +4,8 @@ return {
     version = '^9',
     lazy = false,
     init = function()
+        ---@module 'rustaceanvim'
+        ---@type rustaceanvim.Opts
         vim.g.rustaceanvim = {
             server = {
                 default_settings = {

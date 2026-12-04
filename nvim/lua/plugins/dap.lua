@@ -40,7 +40,11 @@ return {
         {
             '<Leader>dB',
             function()
-                require('dap').set_breakpoint(vim.fn.input('Condition: '))
+                vim.ui.input({ prompt = 'Condition: ' }, function(cond)
+                    if cond then
+                        require('dap').set_breakpoint(cond)
+                    end
+                end)
             end,
             desc = 'DAP conditional breakpoint',
         },
@@ -81,4 +85,10 @@ return {
             desc = 'DAP break on Rust panic',
         },
     },
+    config = function()
+        local sign = vim.fn.sign_define
+        sign('DapBreakpoint', { text = '●', texthl = 'DapBreakpoint' })
+        sign('DapBreakpointCondition', { text = '●', texthl = 'DapBreakpointCondition' })
+        sign('DapLogPoint', { text = '◆', texthl = 'DapLogPoint' })
+    end,
 }

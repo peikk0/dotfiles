@@ -2,11 +2,15 @@
 return {
     'lewis6991/gitsigns.nvim',
     event = { 'BufReadPre', 'BufNewFile' },
+    ---@module 'gitsigns'
+    ---@type Gitsigns.Config|{}
     opts = {
         signs = {
+            ---@diagnostic disable-next-line: missing-fields
             add = { text = '+' },
         },
         signs_staged = {
+            ---@diagnostic disable-next-line: missing-fields
             add = { text = '+' },
         },
         on_attach = function(bufnr)
