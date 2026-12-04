@@ -295,6 +295,9 @@ config.keys = (function()
             mods = 'CTRL|CMD',
             action = act.ToggleFullScreen,
         },
+        -- Scroll by half pages
+        { key = 'PageUp', mods = 'SHIFT', action = act.ScrollByPage(-0.5) },
+        { key = 'PageDown', mods = 'SHIFT', action = act.ScrollByPage(0.5) },
         -- Leader bindings (tmux-like, vim-style)
         { key = 'a', mods = 'LEADER', action = act.SendKey({ key = 'a', mods = 'CTRL' }) },
         { key = 's', mods = 'LEADER', action = act.SplitVertical({ domain = 'CurrentPaneDomain' }) },
