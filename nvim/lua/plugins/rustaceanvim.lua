@@ -10,6 +10,16 @@ return {
             server = {
                 default_settings = {
                     ['rust-analyzer'] = {
+                        cargo = {
+                            -- separate target dir (target/rust-analyzer): no lock contention with cargo
+                            targetDir = true,
+                        },
+                        check = {
+                            command = 'clippy',
+                        },
+                        procMacro = {
+                            enable = true,
+                        },
                         inlayHints = {
                             closingBraceHints = {
                                 enable = false,

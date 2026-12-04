@@ -64,10 +64,40 @@ vim.api.nvim_create_autocmd({ 'LspAttach' }, {
             vim.keymap.set(mode, lhs, rhs, { buffer = args.buf, silent = true, desc = desc })
         end
         if client and client.name == 'rust-analyzer' then
-            map('n', 'K', function()
-                vim.cmd.RustLsp({ 'hover', 'actions' })
-            end, 'Rust hover actions')
+            local function rust(lhs, cmd, desc, bang)
+                map('n', lhs, function()
+                    vim.cmd.RustLsp({ args = cmd, bang = bang })
+                end, desc)
+            end
+            rust('K', { 'hover', 'actions' }, 'Rust hover actions')
+            rust('<Leader>rd', { 'renderDiagnostic', 'current' }, 'Rust render diagnostic')
+            rust('<Leader>re', { 'explainError', 'current' }, 'Rust explain error')
+            rust('<Leader>rD', { 'relatedDiagnostics' }, 'Rust related diagnostics')
+            rust('<Leader>rm', { 'expandMacro' }, 'Rust expand macro')
+            rust('<Leader>rr', { 'runnables' }, 'Rust runnables')
+            rust('<Leader>rt', { 'testables' }, 'Rust testables')
+            rust('<Leader>rT', { 'testables' }, 'Rust rerun last testable', true)
+            rust('<Leader>ro', { 'openDocs' }, 'Rust open docs.rs')
+            rust('<Leader>rp', { 'parentModule' }, 'Rust parent module')
+            rust('<Leader>rc', { 'openCargo' }, 'Rust open Cargo.toml')
+            rust('<Leader>rk', { 'moveItem', 'up' }, 'Rust move item up')
+            rust('<Leader>rj', { 'moveItem', 'down' }, 'Rust move item down')
         end
+
+        -- LSP folding (functions, impl blocks, imports, ...), all folds open by default
+        -- Only when no fold method was set already (modeline fdm=marker, ftplugin, filetype autocmds)
+        local win = vim.api.nvim_get_current_win()
+        if
+            client
+            and client:supports_method('textDocument/foldingRange')
+            and vim.api.nvim_win_get_buf(win) == args.buf
+            and vim.wo[win].foldmethod == 'manual'
+        then
+            vim.wo[win][0].foldmethod = 'expr'
+            vim.wo[win][0].foldexpr = 'v:lua.vim.lsp.foldexpr()'
+            vim.wo[win][0].foldlevel = 99
+        end
+
         map({ 'n', 'x' }, '<Leader>a', function()
             require('tiny-code-action').code_action()
         end, 'LSP code action')
