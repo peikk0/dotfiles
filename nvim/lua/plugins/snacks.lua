@@ -1,4 +1,19 @@
 -- https://github.com/folke/snacks.nvim
+
+-- Project directories (dashboard project list and <Leader>fp picker)
+local project_roots = { '~/projects', '~/src' }
+
+---@param dir string
+local function in_project_roots(dir)
+    for _, root in ipairs(project_roots) do
+        root = vim.fs.normalize(root)
+        if dir == root or vim.startswith(dir, root .. '/') then
+            return true
+        end
+    end
+    return false
+end
+
 return {
     'folke/snacks.nvim',
     priority = 1000,
@@ -466,7 +481,15 @@ return {
             sections = {
                 { section = 'keys', gap = 1, padding = 1 },
                 { pane = 2, icon = ' ', title = 'Recent Files', section = 'recent_files', indent = 2, padding = 1 },
-                { pane = 2, icon = ' ', title = 'Projects', section = 'projects', indent = 2, padding = 1 },
+                {
+                    pane = 2,
+                    icon = ' ',
+                    title = 'Projects',
+                    section = 'projects',
+                    indent = 2,
+                    padding = 1,
+                    filter = in_project_roots,
+                },
                 {
                     pane = 2,
                     icon = ' ',
@@ -498,6 +521,14 @@ return {
         },
         picker = {
             enabled = true,
+            sources = {
+                projects = {
+                    dev = project_roots, -- also list every repo found under these
+                    transform = function(item)
+                        return in_project_roots(item.file)
+                    end,
+                },
+            },
             actions = {
                 -- resolved on use so trouble stays lazy-loaded
                 trouble_open = function(...)
