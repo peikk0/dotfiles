@@ -22,7 +22,7 @@ return {
                 enabled = true,
             },
             menu = {
-                auto_show = false,
+                auto_show_delay_ms = 200,
                 ---@diagnostic disable-next-line: missing-fields
                 draw = {
                     treesitter = { 'lsp' },
