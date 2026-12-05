@@ -1,6 +1,7 @@
 -- https://github.com/saghen/blink.cmp
 return {
     'saghen/blink.cmp',
+    event = { 'InsertEnter', 'CmdlineEnter' },
     dependencies = {
         'folke/lazydev.nvim',
         'rafamadriz/friendly-snippets',

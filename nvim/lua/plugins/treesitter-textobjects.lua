@@ -1,6 +1,7 @@
 -- https://github.com/nvim-treesitter/nvim-treesitter-textobjects
 return {
     'nvim-treesitter/nvim-treesitter-textobjects',
+    lazy = true, -- loaded by nvim-surround
     ---@module 'nvim-treesitter-textobjects'
     ---@type TSTextObjects.UserConfig
     opts = {},

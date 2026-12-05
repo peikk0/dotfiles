@@ -236,8 +236,8 @@ end
 return {
     'igorlfs/nvim-dap-view',
     dependencies = { 'mfussenegger/nvim-dap' },
-    -- Must load eagerly so auto_toggle hooks the session start
-    lazy = false,
+    -- loaded with nvim-dap, so auto_toggle hooks the session start
+    lazy = true,
     ---@module 'dap-view'
     ---@type dapview.Config
     opts = {

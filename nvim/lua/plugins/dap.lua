@@ -1,6 +1,10 @@
 -- https://github.com/mfussenegger/nvim-dap
 return {
     'mfussenegger/nvim-dap',
+    dependencies = {
+        -- load the UI with dap, so its auto_toggle hooks the session start
+        'igorlfs/nvim-dap-view',
+    },
     keys = {
         {
             '<F5>',

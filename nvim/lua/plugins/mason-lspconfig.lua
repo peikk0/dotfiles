@@ -1,6 +1,8 @@
 -- https://github.com/mason-org/mason-lspconfig.nvim
 return {
     'mason-org/mason-lspconfig.nvim',
+    -- after the UI is up: start server installs, then enable LSP (re-triggers FileType on open buffers)
+    event = 'VeryLazy',
     dependencies = {
         'mason-org/mason.nvim',
         'neovim/nvim-lspconfig',

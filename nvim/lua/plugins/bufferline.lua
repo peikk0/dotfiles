@@ -1,6 +1,7 @@
 -- https://github.com/akinsho/bufferline.nvim
 return {
     'akinsho/bufferline.nvim',
+    event = 'VeryLazy',
     dependencies = {
         'catppuccin/nvim',
         'nvim-tree/nvim-web-devicons',

@@ -1,6 +1,7 @@
 -- https://github.com/saghen/blink.pairs
 return {
     'saghen/blink.pairs',
+    event = { 'BufReadPost', 'BufNewFile' },
     dependencies = {
         'saghen/blink.lib',
     },
