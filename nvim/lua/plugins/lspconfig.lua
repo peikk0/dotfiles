@@ -2,6 +2,7 @@
 return {
     'neovim/nvim-lspconfig',
     -- loaded by mason-lspconfig; config (not init) so lsp/*.lua is on the runtimepath first
+    lazy = true,
     config = function()
         -- helm-ls
         vim.lsp.config('helm_ls', {
