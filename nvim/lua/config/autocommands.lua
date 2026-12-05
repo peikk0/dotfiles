@@ -4,12 +4,23 @@ local norelnumins = vim.api.nvim_create_augroup('no_relative_number_in_insert_mo
 vim.api.nvim_create_autocmd({ 'InsertEnter' }, {
     pattern = '*',
     group = norelnumins,
-    command = 'set norelativenumber',
+    callback = function()
+        -- only touch windows that use relative numbers, and remember it for InsertLeave
+        if vim.wo.relativenumber then
+            vim.wo.relativenumber = false
+            vim.w.relnum_in_insert = true
+        end
+    end,
 })
 vim.api.nvim_create_autocmd({ 'InsertLeave' }, {
     pattern = '*',
     group = norelnumins,
-    command = 'set relativenumber',
+    callback = function()
+        if vim.w.relnum_in_insert then
+            vim.wo.relativenumber = true
+            vim.w.relnum_in_insert = nil
+        end
+    end,
 })
 
 local filetype_settings = vim.api.nvim_create_augroup('filetype_settings', { clear = false })
