@@ -1,6 +1,5 @@
 require('config.lazy')
 require('config.options')
-require('config.syntax')
 require('config.keymap')
 require('config.autocommands')
 require('config.commands')
