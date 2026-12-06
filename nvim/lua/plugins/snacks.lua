@@ -14,6 +14,16 @@ local function in_project_roots(dir)
     return false
 end
 
+-- Read once: vim.env is not allowed in the picker's fast-event context
+local tmp_dir = vim.fs.normalize(vim.env.TMPDIR or '/tmp') .. '/'
+
+-- Git's editor scratch files (COMMIT_EDITMSG, MERGE_MSG, rebase todo, ...) and temp files
+-- '.git/' also matches bare repos (any directory named <name>.git)
+---@param file string
+local function is_temporary(file)
+    return file:find('.git/', 1, true) ~= nil or vim.startswith(file, '/tmp/') or vim.startswith(file, tmp_dir)
+end
+
 return {
     'folke/snacks.nvim',
     priority = 1000,
@@ -480,7 +490,17 @@ return {
             },
             sections = {
                 { section = 'keys', gap = 1, padding = 1 },
-                { pane = 2, icon = ' ', title = 'Recent Files', section = 'recent_files', indent = 2, padding = 1 },
+                {
+                    pane = 2,
+                    icon = ' ',
+                    title = 'Recent Files',
+                    section = 'recent_files',
+                    indent = 2,
+                    padding = 1,
+                    filter = function(file)
+                        return not is_temporary(file)
+                    end,
+                },
                 {
                     pane = 2,
                     icon = ' ',
@@ -522,6 +542,11 @@ return {
         picker = {
             enabled = true,
             sources = {
+                recent = {
+                    transform = function(item)
+                        return not is_temporary(item.file)
+                    end,
+                },
                 projects = {
                     dev = project_roots, -- also list every repo found under these
                     transform = function(item)
