@@ -129,15 +129,57 @@ vim.api.nvim_create_autocmd({ 'LspAttach' }, {
     end,
 })
 
--- Start at the git root so sessions, pickers and :pwd are per repository
+-- Without a file at startup (dashboard, `nvim .`), use the git root of the launch
+-- directory for the first window. The global directory never changes.
 vim.api.nvim_create_autocmd('VimEnter', {
     group = vim.api.nvim_create_augroup('cd_git_root', { clear = true }),
-    desc = 'chdir to the git root of the starting directory',
+    desc = 'lcd to the git root of the starting directory when no file was opened',
     callback = function()
-        local root = Snacks.git.get_root(vim.fn.getcwd())
-        if root and root ~= vim.fn.getcwd() then
-            vim.fn.chdir(root)
+        if vim.api.nvim_buf_get_name(0) ~= '' and vim.bo.buftype == '' then
+            return -- a file was opened: the BufEnter autocmd below already handled it
         end
+        if vim.fn.haslocaldir(0) == 1 then
+            return
+        end
+        local cwd = vim.fn.getcwd()
+        local root = Snacks.git.get_root(cwd)
+        if root and root ~= cwd then
+            vim.cmd.lcd({ vim.fn.fnameescape(root), mods = { silent = true } })
+        end
+    end,
+})
+
+-- Window-local chdir to the git root of the file being shown
+vim.api.nvim_create_autocmd('BufEnter', {
+    group = vim.api.nvim_create_augroup('lcd_git_root', { clear = true }),
+    desc = 'lcd to the git root of the current file (window-local)',
+    callback = function(ev)
+        -- skip special buffers (oil, terminals, help, quickfix) and floating windows
+        if vim.bo[ev.buf].buftype ~= '' or vim.api.nvim_win_get_config(0).relative ~= '' then
+            return
+        end
+        local name = vim.api.nvim_buf_get_name(ev.buf)
+        if name == '' or name:match('^%a[%w+.-]*://') then
+            return
+        end
+        local root = Snacks.git.get_root(name)
+        local cwd = vim.fn.getcwd(0)
+        -- A local directory that is itself a git root came from this autocmd, possibly
+        -- inherited by a new split or tab. Any other local directory was set by hand
+        -- with :lcd (a subdirectory or a non-repo path) and is left alone.
+        local automatic = vim.fn.haslocaldir(0) == 1 and Snacks.git.get_root(cwd) == cwd
+        if not root then
+            if automatic then
+                -- file outside any repo: go back to the global directory
+                -- (:cd to the same path clears the window-local directory)
+                vim.cmd.cd({ vim.fn.fnameescape(vim.fn.getcwd(-1, -1)), mods = { silent = true } })
+            end
+            return
+        end
+        if cwd == root or (vim.fn.haslocaldir(0) == 1 and not automatic) then
+            return
+        end
+        vim.cmd.lcd({ vim.fn.fnameescape(root), mods = { silent = true } })
     end,
 })
 
