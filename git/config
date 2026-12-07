@@ -25,23 +25,23 @@
 [color]
     ui = auto
 [color "branch"]
-    current = "#89dceb"
-    local = "#74c7ec"
-    remote = "#89b4fa"
+    current = "#94e2d5 bold"
+    local = "#94e2d5"
+    remote = "#74c7ec"
 [color "decorate"]
     HEAD = "#a6e3a1"
-    branch = "#74c7ec"
+    branch = "#94e2d5"
     grafted = "#f9e2af"
-    remoteBranch = "#89b4fa"
-    stash = "#fab387"
-    tag = "#b4befe"
+    remoteBranch = "#74c7ec"
+    stash = "#b4befe"
+    tag = "#f5c2e7"
 [color "diff"]
     meta = "#9399b2"
     frag = "#fab387"
     old = "#f38ba8"
     new = "#a6e3a1"
     # also the colour of %(decorate) decoration elements
-    commit = "#6c7086"
+    commit = "#7f849c"
 [color "grep"]
     context = "#6c7086"
     filename = "#74c7ec"
@@ -183,7 +183,7 @@
     show = delta
 
 [pretty]
-    ol = "format:%C(#9ca0b0) %h%C(auto)%(decorate:prefix=  ,suffix=,pointer=  ,separator= ,tag= )%C(reset)  %s %C(#74c7ec) %cr %C(#b4befe) %an <%ae>%C(reset)"
+    ol = "format:%C(#7f849c) %h%C(auto)%(decorate:prefix=  ,suffix=,pointer=  ,separator= ,tag= )%C(reset)  %s %C(#a6adc8) %cr %C(#b4befe) %an <%ae>%C(reset)"
 
 [pull]
     rebase = false
