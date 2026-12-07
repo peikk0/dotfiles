@@ -76,8 +76,8 @@ truncation_symbol = "…/"
 # 'Videos' = '󰿎 '
 
 [git_branch]
-format = "[](fg:overlay0 bg:surface0)[ $symbol$branch(  $remote_branch) ]($style)"
-style = "fg:blue bg:surface0"
+format = "[](fg:overlay0 bg:surface0)[ $symbol$branch]($style)([  $remote_branch](fg:sapphire bg:surface0))[ ]($style)"
+style = 'fg:teal bg:surface0'
 symbol = " "
 
 [git_commit]
