@@ -16,5 +16,18 @@ return {
         })
         vim.lsp.enable('helm_ls')
         vim.lsp.enable('yamlls')
+
+        -- Harper: grammar and spell checking (comments in code, full text in markdown/commits)
+        vim.lsp.config('harper_ls', {
+            settings = {
+                ['harper-ls'] = {
+                    dialect = 'British',
+                    linters = {
+                        SentenceCapitalization = false,
+                        LongSentences = false,
+                    },
+                },
+            },
+        })
     end,
 }

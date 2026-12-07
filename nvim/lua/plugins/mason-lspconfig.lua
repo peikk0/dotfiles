@@ -12,9 +12,11 @@ return {
     opts = {
         ensure_installed = {
             'bashls',
+            'harper_ls',
             'jsonls',
             'helm_ls',
             'lua_ls',
+            'marksman',
             'pyrefly',
             'ruff',
             'tombi',
