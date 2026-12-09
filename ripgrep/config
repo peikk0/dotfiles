@@ -1,4 +1,5 @@
 --smart-case
+--hyperlink-format=file://{host}{path}#{line}
 --colors=line:fg:blue
 --colors=column:fg:blue
 --colors=match:bg:black
