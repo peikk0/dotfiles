@@ -248,6 +248,10 @@ if status is-interactive
 
     alias bash='bash --init-file $XDG_CONFIG_HOME/bash/bashrc'
 
+    # fd
+
+    command -qv fd; and alias fd 'fd --hyperlink=auto'
+
     # git
 
     abbr -a g git
