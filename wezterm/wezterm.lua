@@ -99,6 +99,45 @@ wezterm.on('gui-startup', function(cmd)
     window:gui_window():maximize()
 end)
 
+-- Open local text files from file:// links in nvim, in a new pane to the right.
+-- Returning nothing leaves the link to the default opener (xdg-open / open).
+wezterm.on('open-uri', function(window, pane, uri)
+    if not uri:find('^file:') then
+        return
+    end
+
+    local url = wezterm.url.parse(uri)
+    local function short_name(host)
+        return (host or ''):lower():match('^[^.]*')
+    end
+    local host = short_name(url.host)
+    if host ~= '' and host ~= 'localhost' and host ~= short_name(wezterm.hostname()) then
+        return
+    end
+
+    -- `file` exits 0 even for missing files, so check its output
+    local ok, mime = wezterm.run_child_process({ 'file', '--brief', '--dereference', '--mime', url.file_path })
+    local is_empty = ok and mime:find('^inode/x%-empty')
+    local is_text = ok and mime:find('charset=') and not mime:find('charset=binary')
+    if not (is_empty or is_text) then
+        return
+    end
+
+    local args = { 'nvim' }
+    if wezterm.target_triple:find('apple') then
+        -- GUI apps on macOS lack the shell PATH, so go through a login shell
+        args = { '/bin/sh', '-lc', 'exec nvim "$@"', 'sh' }
+    end
+    local line = url.fragment and url.fragment:match('^%d+')
+    if line then
+        table.insert(args, '+' .. line)
+    end
+    table.insert(args, url.file_path)
+
+    window:perform_action(wezterm.action.SplitHorizontal({ args = args }), pane)
+    return false
+end)
+
 -- Windows currently in presentation mode, keyed by window id
 local presenting = {}
 
@@ -373,14 +412,11 @@ config.mouse_bindings = {
     {
         event = { Up = { streak = 1, button = 'Left' } },
         mods = 'NONE',
-        action = wezterm.action.CompleteSelection('PrimarySelection'),
-    },
-    {
-        event = { Up = { streak = 1, button = 'Left' } },
-        mods = 'SUPER',
-        action = wezterm.action.OpenLinkAtMouseCursor,
+        action = wezterm.action.CompleteSelectionOrOpenLinkAtMouseCursor('PrimarySelection'),
     },
 }
+config.swallow_mouse_click_on_pane_focus = true
+config.swallow_mouse_click_on_window_focus = true
 
 -- Hyperlinks
 config.hyperlink_rules = (function()
