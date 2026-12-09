@@ -17,8 +17,10 @@ return {
         vim.lsp.enable('helm_ls')
         vim.lsp.enable('yamlls')
 
-        -- Harper: grammar and spell checking (comments in code, full text in markdown/commits)
+        -- Harper: grammar and spell checking, on for document filetypes only
+        -- (toggle it per buffer with <Leader>uH, which also works in code files)
         vim.lsp.config('harper_ls', {
+            filetypes = { 'markdown', 'asciidoc', 'gitcommit', 'jjdescription', 'tex', 'typst', 'org', 'mail', 'text' },
             settings = {
                 ['harper-ls'] = {
                     dialect = 'British',

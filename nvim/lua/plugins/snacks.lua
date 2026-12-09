@@ -430,6 +430,29 @@ return {
                 Snacks.toggle.dim():map('<Leader>uD')
                 Snacks.toggle
                     .new({
+                        id = 'harper',
+                        name = 'Harper',
+                        get = function()
+                            return #vim.lsp.get_clients({ bufnr = 0, name = 'harper_ls' }) > 0
+                        end,
+                        set = function(state)
+                            local buf = vim.api.nvim_get_current_buf()
+                            if state then
+                                -- attach to this buffer, even in a filetype Harper is not enabled for
+                                local config = vim.deepcopy(vim.lsp.config.harper_ls)
+                                config.root_dir = vim.fs.root(buf, { '.harper-dictionary.txt', '.git' })
+                                    or vim.fn.getcwd()
+                                vim.lsp.start(config, { bufnr = buf })
+                            else
+                                for _, client in ipairs(vim.lsp.get_clients({ bufnr = buf, name = 'harper_ls' })) do
+                                    vim.lsp.buf_detach_client(buf, client.id)
+                                end
+                            end
+                        end,
+                    })
+                    :map('<Leader>uH')
+                Snacks.toggle
+                    .new({
                         id = 'treesitter_context',
                         name = 'Treesitter Context',
                         get = function()
