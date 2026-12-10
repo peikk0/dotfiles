@@ -182,6 +182,31 @@ vim.api.nvim_create_autocmd('BufEnter', {
     end,
 })
 
+-- New Rust files: rustaceanvim finds no project root until the file exists,
+-- so start rust-analyzer again after the first write
+local rust_new_file = vim.api.nvim_create_augroup('rust_new_file', { clear = true })
+vim.api.nvim_create_autocmd('BufNewFile', {
+    group = rust_new_file,
+    pattern = '*.rs',
+    callback = function(ev)
+        vim.api.nvim_create_autocmd('BufWritePost', {
+            group = rust_new_file,
+            buf = ev.buf,
+            once = true,
+            callback = function()
+                -- drop the standalone client started before the file existed
+                for _, client in ipairs(vim.lsp.get_clients({ bufnr = ev.buf, name = 'rust-analyzer' })) do
+                    vim.lsp.buf_detach_client(ev.buf, client.id)
+                    if vim.tbl_isempty(client.attached_buffers) then
+                        client:stop()
+                    end
+                end
+                require('rustaceanvim.lsp').start(ev.buf)
+            end,
+        })
+    end,
+})
+
 -- LSP progress notifications (snacks notifier)
 -- https://github.com/folke/snacks.nvim/blob/main/docs/notifier.md
 ---@type table<number, {token:lsp.ProgressToken, msg:string, done:boolean}[]>
