@@ -10,6 +10,16 @@ return {
         'leoluz/nvim-dap-go', -- debug Go tests
     },
     cmd = 'Neotest',
+    init = function()
+        -- close neotest's windows with q
+        vim.api.nvim_create_autocmd('FileType', {
+            group = vim.api.nvim_create_augroup('neotest_close', { clear = true }),
+            pattern = { 'neotest-output', 'neotest-output-panel', 'neotest-attach', 'neotest-summary' },
+            callback = function(ev)
+                vim.keymap.set('n', 'q', '<Cmd>close<CR>', { buf = ev.buf, desc = 'Close window' })
+            end,
+        })
+    end,
     keys = {
         {
             '<Leader>tr',
@@ -56,7 +66,8 @@ return {
         {
             '<Leader>to',
             function()
-                require('neotest').output.open({ enter = true, auto_close = true })
+                -- like LSP hover: press again to enter the float
+                require('neotest').output.open({ auto_close = true })
             end,
             desc = 'Show test output',
         },
