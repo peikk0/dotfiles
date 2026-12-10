@@ -299,10 +299,6 @@ if status is-interactive
         abbr -a vi vim
     end
 
-    # yadm
-
-    command -qv yadm; and abbr y yadm
-
 end
 
 # }}}
