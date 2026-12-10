@@ -61,6 +61,7 @@ if [ "$(uname -s)" = 'Linux' ]; then
 
     # Install all the things
     sudo pacman -Sy --needed \
+      7zip \
       base-devel \
       bat \
       btop \
@@ -70,6 +71,7 @@ if [ "$(uname -s)" = 'Linux' ]; then
       duf \
       eza \
       fd \
+      ffmpeg \
       fish \
       fzf \
       git \
@@ -77,6 +79,7 @@ if [ "$(uname -s)" = 'Linux' ]; then
       git-lfs \
       gnupg \
       go \
+      imagemagick \
       jq \
       less \
       lesspipe \
@@ -86,10 +89,12 @@ if [ "$(uname -s)" = 'Linux' ]; then
       nodejs \
       npm \
       openssh \
+      poppler \
       procs \
       python \
       python-pip \
       python-virtualenv \
+      resvg \
       ripgrep \
       rustup \
       shellcheck \
@@ -99,10 +104,12 @@ if [ "$(uname -s)" = 'Linux' ]; then
       tree-sitter-cli \
       vim \
       vivid \
+      wl-clipboard \
       xh \
       xz \
       yadm \
       yarn \
+      yazi \
       zoxide
   fi
 fi
@@ -172,6 +179,19 @@ if command -v vim >/dev/null 2>&1; then
 
   msg ' Updating all Vim plugins...'
   vim -es -N -u "${XDG_CONFIG_HOME}/vim/vimrc" -i NONE '+PlugClean!' '+PlugUpdate' '+qall'
+fi
+
+# Yazi
+
+if command -v ya >/dev/null 2>&1; then
+  msg '  Installing Yazi packages...'
+  for pkg in \
+    yazi-rs/flavors:catppuccin-mocha \
+    yazi-rs/plugins:git; do
+    ya pkg list | grep -qF "${pkg}" || ya pkg add "${pkg}"
+  done
+  msg '  Updating all Yazi packages...'
+  ya pkg upgrade
 fi
 
 # Fish

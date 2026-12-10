@@ -7,6 +7,11 @@ sway/wallpaper
 swaylock/lock-bg
 sh/inc/*-local-*
 
+# yazi packages
+yazi/flavors/
+yazi/plugins/
+yazi/package.toml
+
 # fish plugins
 fish/completions/_git-forgit
 fish/completions/fisher.fish
