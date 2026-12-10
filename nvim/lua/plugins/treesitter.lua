@@ -63,7 +63,7 @@ return {
 
                 -- enable indents if available
                 if vim.treesitter.query.get(lang, 'indents') then
-                    vim.opt_local.indentexpr = 'v:lua.require("nvim-treesitter").indentexpr()'
+                    vim.bo[args.buf].indentexpr = require('nvim-treesitter').indentexpr
                 end
 
                 -- enable folds if available

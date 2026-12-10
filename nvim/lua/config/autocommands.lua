@@ -63,7 +63,7 @@ vim.api.nvim_create_autocmd({ 'LspAttach' }, {
             and vim.wo[win].foldmethod == 'manual'
         then
             vim.wo[win][0].foldmethod = 'expr'
-            vim.wo[win][0].foldexpr = 'v:lua.vim.lsp.foldexpr()'
+            vim.wo[win][0].foldexpr = vim.lsp.foldexpr
             vim.wo[win][0].foldlevel = 99
         end
 
@@ -170,9 +170,8 @@ vim.api.nvim_create_autocmd('BufEnter', {
         local automatic = vim.fn.haslocaldir(0) == 1 and Snacks.git.get_root(cwd) == cwd
         if not root then
             if automatic then
-                -- file outside any repo: go back to the global directory
-                -- (:cd to the same path clears the window-local directory)
-                vim.cmd.cd({ vim.fn.fnameescape(vim.fn.getcwd(-1, -1)), mods = { silent = true } })
+                -- file outside any repo: unset the window-local directory
+                vim.cmd.lcd({ bang = true, mods = { silent = true } })
             end
             return
         end

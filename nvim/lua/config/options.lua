@@ -50,7 +50,9 @@ vim.opt.fillchars = {
 
 -- Folding
 
-vim.opt.foldtext = "v:lua.require'util.folds'.foldtext()"
+vim.o.foldtext = function()
+    return require('util.folds').foldtext()
+end
 
 -- Scrolling
 
