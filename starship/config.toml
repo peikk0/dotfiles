@@ -49,7 +49,7 @@ vimcmd_symbol = "[❮](bold fg:blue)"
 vimcmd_visual_symbol = "[❮](bold fg:mauve)"
 
 [directory]
-fish_style_pwd_dir_length = 2
+fish_style_pwd_dir_length = 3
 format = "[$path[$read_only]($read_only_style) ]($style)"
 read_only = " 󰌾"
 read_only_style = "fg:red"
