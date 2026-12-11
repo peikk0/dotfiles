@@ -499,7 +499,15 @@ return {
                         desc = 'Config',
                         action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})",
                     },
-                    { icon = ' ', key = 's', desc = 'Restore Session', section = 'session' },
+                    {
+                        icon = ' ',
+                        key = 's',
+                        desc = 'Restore Session',
+                        -- not `section = 'session'`: that gives no feedback without a session
+                        action = function()
+                            require('util.session').restore()
+                        end,
+                    },
                     {
                         icon = '󰒲 ',
                         key = 'L',
