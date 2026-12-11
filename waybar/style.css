@@ -28,24 +28,38 @@ tooltip {
     color: @text;
 }
 
+/* Flat text: no backgrounds, one colour per workspace */
 #workspaces button {
     padding: 0 8px;
-    background-color: transparent;
-    color: @overlay2;
-    border-radius: 8px;
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
+    color: @overlay1;
 }
 
-#workspaces button.focused, #workspaces button.active {
-    background-color: alpha(@blue, 0.85);
-    color: @surface0;
+#workspaces button label {
+    font-weight: normal;
+}
+
+#workspaces button.visible,
+#workspaces button:hover {
+    color: @subtext1;
+}
+
+#workspaces button.focused {
+    color: @blue;
+}
+
+#workspaces button.focused label {
+    font-weight: bold;
 }
 
 #workspaces button.urgent {
-    background-color: alpha(@red, 0.85);
+    color: @red;
 }
 
 #mode {
-    background-color: alpha(@sky, 0.85);
+    color: @yellow;
 }
 
 #battery,

@@ -25,7 +25,7 @@
   "sway/workspaces": {
     "disable-scroll": true,
     "all-outputs": true,
-    "format": "{name}",
+    "format": "{index}│{name}",
   },
   "sway/mode": {
     "format": "<span style=\"italic\">{}</span>",
