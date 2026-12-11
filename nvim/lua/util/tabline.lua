@@ -1,36 +1,22 @@
--- Tab pages as two-tone pills, like the WezTerm and tmux tabs (a lualine tabline component)
+-- Tab pages as flat labels (a lualine tabline component)
+-- The TabLabel* highlight groups are set in plugins/catppuccin.lua. The groups used here have
+-- no background, so the tabline one shows through
 local M = {}
 
 local MAX_TITLE = 30
-local CAP_LEFT, CAP_RIGHT = '', ''
 
 local severities = {
-    { vim.diagnostic.severity.ERROR, '', 'red' },
-    { vim.diagnostic.severity.WARN, '', 'yellow' },
-    { vim.diagnostic.severity.INFO, '', 'sky' },
-    { vim.diagnostic.severity.HINT, '', 'teal' },
+    { vim.diagnostic.severity.ERROR, '', 'DiagnosticSignError' },
+    { vim.diagnostic.severity.WARN, '', 'DiagnosticSignWarn' },
+    { vim.diagnostic.severity.INFO, '', 'DiagnosticSignInfo' },
+    { vim.diagnostic.severity.HINT, '', 'DiagnosticSignHint' },
 }
 
--- the tabline is redrawn often: only define a highlight group when it changes
-local defined = {} ---@type table<string, vim.api.keyset.highlight>
-local palette ---@type table<string, string>?
-
-vim.api.nvim_create_autocmd('ColorScheme', {
-    group = vim.api.nvim_create_augroup('tabline_colours', { clear = true }),
-    callback = function()
-        defined, palette = {}, nil
-    end,
-})
-
----@param name string
----@param spec vim.api.keyset.highlight
----@return string statusline item switching to the highlight group
-local function hl(name, spec)
-    if not vim.deep_equal(defined[name], spec) then
-        vim.api.nvim_set_hl(0, name, spec)
-        defined[name] = spec
-    end
-    return '%#' .. name .. '#'
+---@param group string highlight group
+---@param text string
+---@return string statusline item
+local function hl(group, text)
+    return '%#' .. group .. '#' .. text
 end
 
 --- The buffer a tab is named after: its current window, unless that shows a float or a sidebar
@@ -64,10 +50,7 @@ end
 
 ---@return string
 function M.render()
-    palette = palette or require('catppuccin.palettes').get_palette()
-    local c = palette
     local devicons = require('nvim-web-devicons')
-    local bar = c.mantle
 
     local tabs = vim.api.nvim_list_tabpages()
     local bufs, names, seen = {}, {}, {}
@@ -80,61 +63,42 @@ function M.render()
     local current = vim.api.nvim_get_current_tabpage()
     local parts = {}
     for i, tab in ipairs(tabs) do
-        local active = tab == current
-        local suffix = active and 'Active' or 'Inactive'
-        local number_bg = active and c.blue or c.overlay2
-        local text_bg = active and c.surface1 or c.surface0
+        -- number and name share one colour, the icon and statuses keep their own
+        local text = tab == current and 'TabLabelActive' or 'TabLabelInactive'
         local buf, name = bufs[i], names[i]
+        local icon, icon_group = devicons.get_icon(name, nil, { default = true })
 
         -- same file name in several tabs: show the parent directory too
         if seen[name] > 1 and vim.api.nvim_buf_get_name(buf) ~= '' then
             local path = vim.api.nvim_buf_get_name(buf):gsub('/$', '') -- directories end in /
-            local parent = vim.fs.basename(vim.fs.dirname(path))
-            name = parent .. '/' .. name
+            name = vim.fs.basename(vim.fs.dirname(path)) .. '/' .. name
         end
         if vim.fn.strchars(name) > MAX_TITLE then
             name = vim.fn.strcharpart(name, 0, MAX_TITLE - 1) .. '…'
         end
 
-        local icon, icon_group = devicons.get_icon(tail(buf), nil, { default = true })
-        icon_group = icon_group or 'Normal'
-        local icon_fg = vim.api.nvim_get_hl(0, { name = icon_group, link = false }).fg
-
-        local pill = {
+        local label = {
             '%' .. i .. 'T', -- click to switch to this tab
-            hl('TabPillCapNumber' .. suffix, { fg = number_bg, bg = bar }),
-            CAP_LEFT,
-            hl('TabPillNumber' .. suffix, { fg = c.crust, bg = number_bg, bold = active }),
-            i .. ' ',
-            hl('TabPillIcon' .. icon_group .. suffix, { fg = icon_fg, bg = text_bg }),
-            ' ' .. icon,
-            hl('TabPillText' .. suffix, { fg = c.text, bg = text_bg, bold = active }),
-            ' ' .. name:gsub('%%', '%%%%'),
+            hl(text, ' ' .. i .. '│'),
+            hl(icon_group or 'Normal', icon),
+            hl(text, ' ' .. name:gsub('%%', '%%%%')),
         }
         if vim.bo[buf].modified then
-            vim.list_extend(pill, { hl('TabPillModified' .. suffix, { fg = c.peach, bg = text_bg }), ' ●' })
+            label[#label + 1] = hl('TabLabelModified', ' ●')
         end
         local counts = vim.diagnostic.count(buf)
         for _, severity in ipairs(severities) do
-            local level, symbol, colour = severity[1], severity[2], severity[3]
+            local level, symbol, group = severity[1], severity[2], severity[3]
             if counts[level] then
-                local group = 'TabPill' .. colour .. suffix
-                vim.list_extend(pill, { hl(group, { fg = c[colour], bg = text_bg }), ' ' .. symbol .. ' ' })
-                pill[#pill + 1] = tostring(counts[level])
+                label[#label + 1] = hl(group, ' ' .. symbol .. ' ' .. counts[level])
                 break -- only the most severe
             end
         end
-        vim.list_extend(pill, {
-            hl('TabPillCapText' .. suffix, { fg = text_bg, bg = bar }),
-            CAP_RIGHT,
-            '%T',
-            hl('TabPillBar', { bg = bar }),
-            ' ',
-        })
-        parts[i] = table.concat(pill)
+        label[#label + 1] = ' %T'
+        parts[i] = table.concat(label)
     end
 
-    return hl('TabPillBar', { bg = bar }) .. ' ' .. table.concat(parts)
+    return table.concat(parts)
 end
 
 return M
