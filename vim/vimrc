@@ -219,12 +219,12 @@ augroup END
 let g:airline_powerline_fonts=1
 let g:airline_highlighting_cache=1
 
-let g:airline_left_sep = ''
-let g:airline_left_alt_sep = ''
-let g:airline_right_sep = ''
-let g:airline_right_alt_sep = ''
+let g:airline_left_sep = ''
+let g:airline_left_alt_sep = ''
+let g:airline_right_sep = ''
+let g:airline_right_alt_sep = ''
 let g:airline_symbols = {
-      \ 'branch': '',
+      \ 'branch': '',
       \ 'colnr': ' ',
       \ 'readonly': '󰌾',
       \ 'linenr': ' ',
@@ -232,14 +232,35 @@ let g:airline_symbols = {
       \ 'dirty': ' '
       \ }
 
-let g:airline_theme='catppuccin_mocha'
+let g:airline_theme='flat'
+" keep every section in inactive windows
+let g:airline_inactive_collapse=0
+" only the logo in inactive windows
+let g:airline_mode_map={'__': ''}
+
+" Vim logo before the mode, branch before hunks, no line count
+augroup airline_sections
+  autocmd!
+  autocmd User AirlineAfterInit
+        \ let g:airline_section_a = ' ' . g:airline_section_a
+        \ | let g:airline_section_b = airline#section#create(['branch', 'hunks'])
+        \ | let g:airline_section_z = airline#section#create(['windowswap', 'obsession', '%p%%', 'linenr', 'colnr'])
+augroup END
 
 let g:airline#extensions#tabline#enabled=1
 let g:airline#extensions#tabline#show_buffers=0
 let g:airline#extensions#tabline#show_close_button=0
 let g:airline#extensions#tabline#show_tab_type=0
+" tab labels as number│name
+let g:airline#extensions#tabline#tabnr_formatter='TabNumber'
+function! TabNumber(nr, buflist) abort
+  return ' ' . a:nr . '│'
+endfunction
 
 " DevIcons
+" icon before the name in tabs, see autoload/airline/extensions/tabline/formatters/flat.vim
+let g:webdevicons_enable_airline_tabline=0
+let g:airline#extensions#tabline#formatter='flat'
 if exists('g:loaded_webdevicons')
   call webdevicons#refresh()
 endif
