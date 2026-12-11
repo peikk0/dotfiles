@@ -16,6 +16,18 @@ return {
             diffview = true,
             gitsigns = true,
             lsp_trouble = true,
+            lualine = {
+                -- greyed out statusline for inactive windows, same blocks as the active one
+                all = function(C)
+                    return {
+                        inactive = {
+                            a = { bg = C.surface1, fg = C.overlay2 },
+                            b = { bg = C.surface0, fg = C.overlay1, gui = '' }, -- the default is bold
+                            c = { bg = C.mantle, fg = C.overlay0 },
+                        },
+                    }
+                end,
+            },
             mason = true,
             neogit = true,
             neotest = true,
