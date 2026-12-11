@@ -1,22 +1,14 @@
 "$schema" = "https://starship.rs/config-schema.json"
 
-# Disabled until fixed, workaround in fish config
-# https://github.com/starship/starship/issues/560#issuecomment-2409922650
-add_newline = false
-
 format = """
-[](fg:blue)\
-$os\
-[( $username([@](bg:blue fg:mantle)$hostname) )](bg:blue)\
-[](fg:blue bg:surface0)\
+($username([@](fg:overlay1)$hostname) )\
 $directory\
 $git_branch\
 $git_commit\
 $git_state\
 $git_status\
 $status\
-[ ](fg:prev_bg)\
-$line_break$character"""
+$character"""
 
 palette = "catppuccin_mocha"
 
@@ -58,89 +50,64 @@ vimcmd_visual_symbol = "[❮](bold fg:mauve)"
 
 [directory]
 fish_style_pwd_dir_length = 2
-format = "[ $path[$read_only]($read_only_style) ]($style)"
-home_symbol = " "
+format = "[$path[$read_only]($read_only_style) ]($style)"
 read_only = " 󰌾"
-read_only_style = "fg:red bg:surface0"
-style = "fg:blue bg:surface0"
+read_only_style = "fg:red"
+style = "fg:blue"
 truncation_length = 3
 truncation_symbol = "…/"
 
-# [directory.substitutions]
-# "Desktop" = " "
-# 'Documents' = '󰈙 '
-# 'Downloads' = ' '
-# 'Movies' = '󰿎 '
-# 'Music' = '󰝚 '
-# 'Pictures' = ' '
-# 'Videos' = '󰿎 '
-
 [git_branch]
-format = "[](fg:overlay0 bg:surface0)[ $symbol$branch]($style)([  $remote_branch](fg:sapphire bg:surface0))[ ]($style)"
-style = 'fg:teal bg:surface0'
+format = "[$symbol$branch]($style)([  $remote_branch](fg:sapphire))[ ]($style)"
+style = "fg:teal"
 symbol = " "
 
 [git_commit]
-format = "[ $hash](fg:subtext1 bg:surface0)[$tag](fg:pink bg:surface0)[ ](bg:surface0)"
-style = "fg:blue bg:surface0"
+format = "[ $hash](fg:subtext1)[$tag](fg:pink) "
+style = "fg:blue"
 tag_symbol = "  "
 tag_disabled = false
 
 [git_state]
 format = '[\($state( $progress_current/$progress_total)\) ]($style)'
-style = "bold fg:peach bg:surface0"
+style = "bold fg:peach"
 
 [git_status]
 format = "([$all_status$ahead_behind]($style))"
-style = "fg:blue bg:surface0"
+style = "fg:blue"
 
-ahead = "[ $count ](fg:teal bg:surface0)"
-behind = "[ $count ](fg:peach bg:surface0)"
-conflicted = "[ $count ](fg:red bg:surface0)"
-deleted = "[ $count ](fg:red bg:surface0)"
-diverged = "[ $ahead_count  $behind_count ](fg:maroon bg:surface0)"
-modified = "[ $count ](fg:yellow bg:surface0)"
-renamed = "[ $count ](fg:mauve bg:surface0)"
-staged = "[ $count ](fg:green bg:surface0)"
-stashed = "[ $count ](fg:lavender bg:surface0)"
-untracked = "[ $count ](fg:sky bg:surface0)"
+ahead = "[ $count ](fg:teal)"
+behind = "[ $count ](fg:peach)"
+conflicted = "[ $count ](fg:red)"
+deleted = "[ $count ](fg:red)"
+diverged = "[ $ahead_count  $behind_count ](fg:maroon)"
+modified = "[ $count ](fg:yellow)"
+renamed = "[ $count ](fg:mauve)"
+staged = "[ $count ](fg:green)"
+stashed = "[ $count ](fg:lavender)"
+untracked = "[ $count ](fg:sky)"
 up_to_date = ""
 
 [hostname]
 format = "[$hostname]($style)"
 ssh_only = true
-style = "bold bg:blue fg:mantle"
-
-[os]
-disabled = false
-format = "[$symbol]($style)"
-style = "bold bg:blue fg:mantle"
-
-[os.symbols]
-Android = " "
-Arch = " "
-Debian = " "
-Linux = " "
-Macos = " "
-Ubuntu = " "
-Unknown = " "
-Windows = "󰍲 "
+style = "bold fg:mauve"
 
 [status]
 disabled = false
-format = '[](fg:prev_bg bg:mantle)[ $symbol ($common_meaning$maybe_int )(\(SIG$signal_name:$signal_number\) )]($style)'
+format = '[$symbol ($common_meaning$maybe_int )(\(SIG$signal_name:$signal_number\) )]($style)'
 map_symbol = true
 not_executable_symbol = ""
 not_found_symbol = ""
 pipestatus = false
 sigint_symbol = ""
 signal_symbol = ""
-style = "bold fg:red bg:mantle"
+style = "bold fg:red"
 success_symbol = ""
 symbol = ""
 
 [username]
 format = "[$user]($style)"
 show_always = false
-style_user = "bold bg:blue fg:mantle"
-style_root = "bold bg:blue fg:red"
+style_user = "bold fg:peach"
+style_root = "bold fg:red"
