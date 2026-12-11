@@ -53,18 +53,11 @@ vim.api.nvim_create_autocmd({ 'LspAttach' }, {
             rust('<Leader>rj', { 'moveItem', 'down' }, 'Rust move item down')
         end
 
-        -- LSP folding (functions, impl blocks, imports, ...), all folds open by default
-        -- Only when no fold method was set already (modeline fdm=marker, ftplugin, filetype autocmds)
-        local win = vim.api.nvim_get_current_win()
-        if
-            client
-            and client:supports_method('textDocument/foldingRange')
-            and vim.api.nvim_win_get_buf(win) == args.buf
-            and vim.wo[win].foldmethod == 'manual'
-        then
-            vim.wo[win][0].foldmethod = 'expr'
-            vim.wo[win][0].foldexpr = vim.lsp.foldexpr
-            vim.wo[win][0].foldlevel = 99
+        -- LSP folding (functions, impl blocks, imports, ...), treesitter folds are the fallback
+        if client and client:supports_method('textDocument/foldingRange') then
+            for _, win in ipairs(vim.fn.win_findbuf(args.buf)) do
+                require('util.folds').use_lsp(win)
+            end
         end
 
         map({ 'n', 'x' }, '<Leader>a', function()

@@ -58,4 +58,40 @@ function M.foldtext()
     return chunks
 end
 
+-- Fold expressions must be strings: sessions cannot save Lua functions
+local TREESITTER = 'v:lua.vim.treesitter.foldexpr()'
+local LSP = 'v:lua.vim.lsp.foldexpr()'
+
+--- Whether no fold method was set already (modeline, ftplugin)
+---@param win integer
+local function is_unset(win)
+    local method = vim.wo[win].foldmethod
+    -- 'expr' without an expression comes from a session saved without it
+    return method == 'manual' or (method == 'expr' and vim.wo[win].foldexpr == '0')
+end
+
+---@param win integer
+---@param foldexpr string
+local function set_foldexpr(win, foldexpr)
+    vim.wo[win][0].foldmethod = 'expr'
+    vim.wo[win][0].foldexpr = foldexpr
+    vim.wo[win][0].foldlevel = 99 -- all folds open
+end
+
+--- Treesitter folds, available as soon as the file is read
+---@param win integer
+function M.use_treesitter(win)
+    if is_unset(win) then
+        set_foldexpr(win, TREESITTER)
+    end
+end
+
+--- LSP folds, replacing the treesitter ones
+---@param win integer
+function M.use_lsp(win)
+    if is_unset(win) or (vim.wo[win].foldmethod == 'expr' and vim.wo[win].foldexpr == TREESITTER) then
+        set_foldexpr(win, LSP)
+    end
+end
+
 return M
