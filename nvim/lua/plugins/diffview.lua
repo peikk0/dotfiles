@@ -11,6 +11,11 @@ return {
         'DiffviewDiffFiles',
         'DiffviewLog',
     },
+    ---@module 'diffview'
+    ---@type DiffviewConfig.user
+    opts = {
+        enhanced_diff_hl = true, -- removed lines in red on the left, dimmed filler
+    },
     keys = {
         {
             '<Leader>gv',
