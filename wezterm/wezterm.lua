@@ -40,13 +40,22 @@ local function with_alpha(hex, alpha)
 end
 
 -- Fonts
-local monaspace_ligatures = {
+
+-- Always on
+local monaspace_features = {
     'calt', -- texture healing
-    'case', -- :0 :A ¡0 ¡A (vertical alignment for : and ¡)
     'cv01=2', -- 0 alternates (1: plain, 2: slash, 3: reverse slash, 4: cut-out slash)
     'cv02', -- 1 alternate (no serif)
     -- 'cv10', -- l i alternates (Neon, Argon, Xenon, Radon))
     -- 'cv11', -- j f r t alternates (Neon, Argon)
+    -- 'cv12', -- Bulgarian Cyrillic alternates
+    -- 'cv13', -- Serbian Cyrillic alternates
+    -- 'cv33', -- ∊ □ ○ alternates
+}
+
+-- Ligatures, toggled with Leader L
+local monaspace_ligatures = {
+    'case', -- :0 :A ¡0 ¡A (vertical alignment for : and ¡)
     -- 'cv30', -- * vertically aligned closer to the top of the space
     -- 'cv31', -- * 6-pointed asterisk
     'cv32', -- >= <= angled lower line
@@ -66,6 +75,22 @@ local monaspace_ligatures = {
     'ss10', -- #[ #(
 }
 
+-- Monaspace feature list for the current ligature state
+local function active_monaspace_features()
+    local features = {}
+    for _, feature in ipairs(monaspace_features) do
+        table.insert(features, feature)
+    end
+    if wezterm.GLOBAL.ligatures_off then
+        table.insert(features, 'liga=0')
+    else
+        for _, feature in ipairs(monaspace_ligatures) do
+            table.insert(features, feature)
+        end
+    end
+    return features
+end
+
 local font_size = 11.0
 
 local fonts = {
@@ -80,7 +105,7 @@ local function font_attributes(family, weight, italic)
         family = family,
         weight = weight,
         italic = italic or false,
-        harfbuzz_features = monaspace_ligatures,
+        harfbuzz_features = active_monaspace_features(),
     }
 end
 
@@ -264,6 +289,10 @@ config.font_rules = {
     },
 }
 config.font_size = font_size
+-- For fonts without their own feature list, leaving wezterm's defaults when ligatures are on
+if wezterm.GLOBAL.ligatures_off then
+    config.harfbuzz_features = { 'calt=0', 'clig=0', 'liga=0' }
+end
 
 -- Tab bar
 config.hide_tab_bar_if_only_one_tab = false
@@ -310,6 +339,20 @@ config.keys = (function()
         { key = 'p', mods = 'LEADER', action = act.ActivateTabRelative(-1) },
         { key = 'x', mods = 'LEADER', action = act.CloseCurrentPane({ confirm = true }) },
         { key = 'z', mods = 'LEADER', action = act.TogglePaneZoomState },
+        {
+            key = 'L',
+            mods = 'LEADER|SHIFT',
+            action = wezterm.action_callback(function(window)
+                wezterm.GLOBAL.ligatures_off = not wezterm.GLOBAL.ligatures_off
+                window:toast_notification(
+                    'wezterm',
+                    wezterm.GLOBAL.ligatures_off and 'Ligatures off' or 'Ligatures on',
+                    nil,
+                    2000
+                )
+                wezterm.reload_configuration()
+            end),
+        },
         { key = '{', mods = 'LEADER|SHIFT', action = act.RotatePanes('CounterClockwise') },
         { key = '}', mods = 'LEADER|SHIFT', action = act.RotatePanes('Clockwise') },
         { key = 'w', mods = 'LEADER', action = act.PaneSelect({ mode = 'SwapWithActive' }) },
