@@ -219,6 +219,7 @@ config.check_for_updates = false
 config.default_cursor_style = 'BlinkingUnderline'
 config.enable_kitty_keyboard = false
 config.enable_wayland = true
+config.front_end = 'WebGpu'
 config.term = 'wezterm'
 
 -- Window
