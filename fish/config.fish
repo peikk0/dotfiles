@@ -337,25 +337,6 @@ end
 
 # }}}
 
-# {{{ OSC 7 (advise the terminal of the current working directory)
-
-if status is-interactive
-
-    # From https://codeberg.org/dnkl/foot/wiki#fish
-
-    function update_cwd_osc --on-variable PWD --description 'Notify terminals when $PWD changes'
-        if status --is-command-substitution || set -q INSIDE_EMACS
-            return
-        end
-        printf \e\]7\;file://%s%s\e\\ $hostname (string escape --style=url $PWD)
-    end
-
-    update_cwd_osc # Run once since we might have inherited PWD from a parent shell
-
-end
-
-# }}}
-
 # {{{ Terminal title
 
 if status is-interactive
