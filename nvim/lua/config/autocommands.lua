@@ -200,6 +200,21 @@ vim.api.nvim_create_autocmd('BufNewFile', {
     end,
 })
 
+-- No "[Process exited 0]" in the dashboard's terminal sections
+vim.api.nvim_create_autocmd('TermClose', {
+    group = vim.api.nvim_create_augroup('dashboard_exitmsg', { clear = true }),
+    desc = 'Remove the exit message from dashboard terminals',
+    callback = function(ev)
+        -- deferred: Neovim may add the message later, and snacks sets the filetype when it shows the buffer
+        vim.defer_fn(function()
+            if vim.api.nvim_buf_is_valid(ev.buf) and vim.bo[ev.buf].filetype == 'snacks_dashboard' then
+                local ns = vim.api.nvim_create_namespace('nvim.terminal.exitmsg')
+                vim.api.nvim_buf_clear_namespace(ev.buf, ns, 0, -1)
+            end
+        end, 50)
+    end,
+})
+
 -- LSP progress notifications (snacks notifier)
 -- https://github.com/folke/snacks.nvim/blob/main/docs/notifier.md
 ---@type table<number, {token:lsp.ProgressToken, msg:string, done:boolean}[]>

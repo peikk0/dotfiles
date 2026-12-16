@@ -36,6 +36,14 @@ return {
             hls.TabLabelActive = { fg = C.lavender, style = { 'bold' } }
             hls.TabLabelInactive = { fg = C.overlay1 }
             hls.TabLabelModified = { fg = C.peach }
+            -- dashboard logo gradient, left to right, with 4 steps between each colour
+            local stops = { C.blue, C.sapphire, C.sky, C.teal, C.green }
+            for i = 1, #stops - 1 do
+                for step = 0, 3 do
+                    hls['DashboardLogo' .. (i - 1) * 4 + step + 1] = { fg = blend(stops[i + 1], stops[i], step / 4) }
+                end
+            end
+            hls['DashboardLogo' .. (#stops - 1) * 4 + 1] = { fg = stops[#stops] }
             return hls
         end,
     },

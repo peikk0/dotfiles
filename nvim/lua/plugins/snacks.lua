@@ -520,6 +520,29 @@ return {
                 },
             },
             sections = {
+                -- the default header, with a left to right gradient (colours in catppuccin.lua)
+                function(self)
+                    local steps = 0
+                    while vim.fn.hlexists('DashboardLogo' .. steps + 1) == 1 do
+                        steps = steps + 1
+                    end
+                    steps = math.max(steps, 1)
+                    local lines = vim.split(self.opts.preset.header, '\n')
+                    local width = 0
+                    for _, line in ipairs(lines) do
+                        width = math.max(width, vim.fn.strchars(line))
+                    end
+                    local text = {}
+                    for _, line in ipairs(lines) do
+                        for i = 1, steps do
+                            local from, to = math.floor((i - 1) * width / steps), math.floor(i * width / steps)
+                            text[#text + 1] = { vim.fn.strcharpart(line, from, to - from), hl = 'DashboardLogo' .. i }
+                        end
+                        text[#text + 1] = { '\n' }
+                    end
+                    text[#text] = nil -- no newline after the last line
+                    return { text = text, align = 'center', padding = 2 }
+                end,
                 { section = 'keys', gap = 1, padding = 1 },
                 {
                     pane = 2,
@@ -555,6 +578,10 @@ return {
                     ttl = 5 * 60,
                     indent = 3,
                 },
+                -- open issues and PRs/MRs, for repos hosted on GitHub or GitLab
+                function()
+                    return require('util.dashboard').sections()
+                end,
                 { section = 'startup' },
             },
         },
