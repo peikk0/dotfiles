@@ -178,16 +178,6 @@ fish_add_path --move --path $CARGO_HOME/bin /usr/lib/rustup/bin $HOMEBREW_PREFIX
 
 set -gx ENV $XDG_CONFIG_HOME/sh/profile
 
-# SSH Agent
-
-if ! set -q SSH_AUTH_SOCK
-    if test -S $XDG_RUNTIME_DIR/ssh-agent.socket
-        set -gx SSH_AUTH_SOCK $XDG_RUNTIME_DIR/ssh-agent.socket
-    else
-        eval (ssh-agent -c | head -n2)
-    end
-end
-
 # Terraform
 set -gx CHECKPOINT_DISABLE true
 set -gx TF_CLI_CONFIG_FILE $XDG_CONFIG_HOME/terraform/terraformrc

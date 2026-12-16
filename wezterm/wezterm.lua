@@ -216,6 +216,7 @@ local config = wezterm.config_builder()
 -- General
 config.audible_bell = 'Disabled'
 config.check_for_updates = false
+config.mux_enable_ssh_agent = false
 config.default_cursor_style = 'BlinkingUnderline'
 config.enable_kitty_keyboard = false
 config.enable_wayland = true

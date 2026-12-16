@@ -1,0 +1,14 @@
+Match host github.com,gitlab.com exec "env GNUPGHOME=$HOME/.config/gnupg gpg --card-status >/dev/null 2>&1"
+{% if yadm.os == "Darwin" %}
+    IdentityAgent ~/.config/gnupg/S.gpg-agent.ssh
+{% else %}
+    IdentityAgent /run/user/%i/gnupg/d.ycrktpwccqakeqom6c18d1ea/S.gpg-agent.ssh
+{% endif %}
+    IdentityFile ~/.config/ssh/yubikey.pub
+    IdentitiesOnly yes
+    AddKeysToAgent no
+
+{% if yadm.os == "Darwin" %}
+Match exec "test -z \"$SSH_CONNECTION\""
+    IdentityAgent ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh
+{% endif %}
