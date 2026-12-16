@@ -197,30 +197,30 @@ return {
         {
             '<Leader>gi',
             function()
-                Snacks.picker.gh_issue()
+                require('util.forge').pick('issues')
             end,
-            desc = 'GitHub issues (open)',
+            desc = 'Issues (open)',
         },
         {
             '<Leader>gI',
             function()
-                Snacks.picker.gh_issue({ state = 'all' })
+                require('util.forge').pick('issues', { all = true })
             end,
-            desc = 'GitHub issues (all)',
+            desc = 'Issues (all)',
         },
         {
             '<Leader>gp',
             function()
-                Snacks.picker.gh_pr()
+                require('util.forge').pick('prs')
             end,
-            desc = 'GitHub pull requests (open)',
+            desc = 'PRs / MRs (open)',
         },
         {
             '<Leader>gP',
             function()
-                Snacks.picker.gh_pr({ state = 'all' })
+                require('util.forge').pick('prs', { all = true })
             end,
-            desc = 'GitHub pull requests (all)',
+            desc = 'PRs / MRs (all)',
         },
         -- Grep
         {
