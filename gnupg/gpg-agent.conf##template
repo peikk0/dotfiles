@@ -1,0 +1,13 @@
+{% if yadm.os == "Darwin" %}
+{% if yadm.arch == "arm64" %}
+pinentry-program /opt/homebrew/bin/pinentry-mac
+{% else %}
+pinentry-program /usr/local/bin/pinentry-mac
+{% endif %}
+{% else %}
+pinentry-program /usr/bin/pinentry-gtk
+grab
+{% endif %}
+default-cache-ttl 21600
+max-cache-ttl 86400
+enable-ssh-support
