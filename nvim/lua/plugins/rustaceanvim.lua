@@ -16,14 +16,27 @@ return {
                 default_settings = {
                     ['rust-analyzer'] = {
                         cargo = {
+                            -- analyse every feature, so code behind optional features isn't greyed out
+                            features = 'all',
                             -- separate target dir (target/rust-analyzer): no lock contention with cargo
                             targetDir = true,
                         },
+                        files = {
+                            exclude = {
+                                '.direnv',
+                                '.git',
+                                '.jj',
+                                '.github',
+                                '.gitlab',
+                                'bin',
+                                'node_modules',
+                                'target',
+                                'venv',
+                                '.venv',
+                            },
+                        },
                         check = {
                             command = 'clippy',
-                        },
-                        procMacro = {
-                            enable = true,
                         },
                         inlayHints = {
                             closingBraceHints = {
