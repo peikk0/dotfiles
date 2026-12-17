@@ -1,76 +1,5 @@
 -- https://github.com/igorlfs/nvim-dap-view
 
--- Workaround: nvim-dap-view sends its exception filters after `configurationDone`,
--- when the program is already running. codelldb deletes and re-creates all
--- exception breakpoints on each request, so a fast panic slips through the gap.
--- Send them during configuration instead: nvim-dap runs `before` listeners on
--- the reply to its own request, before it sends `configurationDone`.
-local function early_exception_filters()
-    local dap = require('dap')
-    local ok, state = pcall(require, 'dap-view.state')
-    local ok_exc, exceptions = pcall(require, 'dap-view.exceptions')
-    local on_configuration_done = dap.listeners.after.configurationDone['dap-view']
-    if not (ok and ok_exc and on_configuration_done) then
-        vim.notify_once('dap-view internals changed: exception filter workaround disabled', vim.log.levels.WARN)
-        return
-    end
-    ---@type table<dap.Session, true>
-    local synced = setmetatable({}, { __mode = 'k' })
-
-    ---@param session dap.Session
-    local function send(session)
-        local adapter = session.config.type
-        local options = state.exceptions_options[adapter]
-        if not options then
-            return
-        end
-        -- dap-view annotates these with dap.ExceptionFilterOptions, which nvim-dap does not define
-        ---@type table<string, {filterId: string, condition?: string}>
-        local conditions = state.exception_filter_options_by_adapter[adapter] or {}
-        local filters, filter_options = {}, {}
-        for _, opt in ipairs(options) do
-            local id = opt.exception_filter.filter
-            if opt.enabled and conditions[id] then
-                -- not in `filters` too, or codelldb also adds an unconditional breakpoint
-                table.insert(filter_options, conditions[id])
-            elseif opt.enabled then
-                table.insert(filters, id)
-            end
-        end
-        local args = { filters = filters, filterOptions = filter_options }
-        -- the callback keeps request() from yielding
-        session:request('setExceptionBreakpoints', args, function(err)
-            if err then
-                vim.notify('Error setting exception breakpoints: ' .. tostring(err), vim.log.levels.ERROR)
-            end
-        end)
-    end
-
-    dap.listeners.before.setExceptionBreakpoints['early-exception-filters'] = function(session)
-        -- once per session: our own request gets a reply too
-        if session.initialized or synced[session] then
-            return
-        end
-        synced[session] = true
-        local sent, err = pcall(send, session)
-        if not sent then
-            vim.notify_once('dap-view exception filter workaround failed: ' .. tostring(err), vim.log.levels.WARN)
-        end
-    end
-
-    -- Keep dap-view's configurationDone handler, minus its late re-send
-    dap.listeners.after.configurationDone['dap-view'] = function(...)
-        local update = exceptions.update_exception_breakpoints_filters
-        ---@diagnostic disable-next-line: duplicate-set-field
-        exceptions.update_exception_breakpoints_filters = function() end
-        local done, err = pcall(on_configuration_done, ...)
-        exceptions.update_exception_breakpoints_filters = update
-        if not done then
-            vim.notify('dap-view: ' .. tostring(err), vim.log.levels.ERROR)
-        end
-    end
-end
-
 -- Set by rust_threads_filter(); called by the <Leader>ds keymap
 ---@type fun()?
 local toggle_std_frames
@@ -147,7 +76,6 @@ return {
     },
     config = function(_, opts)
         require('dap-view').setup(opts)
-        early_exception_filters()
         rust_threads_filter()
     end,
     keys = {
