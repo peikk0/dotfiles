@@ -17,6 +17,7 @@ return {
             gitsigns = true,
             lsp_trouble = true,
             mason = true,
+            navic = { enabled = true, custom_bg = 'lualine' },
             neogit = true,
             neotest = true,
             nvim_surround = true,
@@ -32,6 +33,8 @@ return {
                 hls['SnacksIndent' .. i] = { fg = blend(c, C.base, 0.6) }
                 hls['SnacksIndentScope' .. i] = { fg = c }
             end
+            -- breadcrumbs separator in the winbar, dimmer than the default
+            hls.NavicSeparator = { fg = C.overlay2, bg = C.mantle }
             -- tab labels, see util/tabline.lua
             hls.TabLabelActive = { fg = C.lavender, style = { 'bold' } }
             hls.TabLabelInactive = { fg = C.overlay1 }
