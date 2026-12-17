@@ -30,7 +30,7 @@ return {
         },
         formatters_by_ft = {
             bash = { 'shfmt' },
-            go = { 'goimports' },
+            go = { 'goimports', 'gofumpt' },
             json = { 'prettier' },
             jsonc = { 'prettier' },
             lua = { 'stylua' },

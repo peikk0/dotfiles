@@ -11,7 +11,23 @@ return {
         require('go.install').update_all()
     end,
     opts = {
-        lsp_cfg = true,
+        -- a table is merged into go.nvim's gopls settings
+        lsp_cfg = {
+            settings = {
+                gopls = {
+                    hints = {
+                        assignVariableTypes = true,
+                        compositeLiteralFields = true,
+                        compositeLiteralTypes = true,
+                        constantValues = true,
+                        functionTypeParameters = true,
+                        parameterNames = true,
+                        rangeVariableTypes = true,
+                    },
+                },
+            },
+        },
+        lsp_codelens = false,
         gopls_cmd = { 'gopls' },
         lsp_keymaps = false,
         go_input = function()
