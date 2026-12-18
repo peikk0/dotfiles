@@ -172,7 +172,7 @@ local function update_counts(c)
             return require('util.lualine.updates')[name]()
         end, {
             icon = symbols.updates[name],
-            color = { fg = c.peach },
+            color = { fg = c.peach, gui = '' }, -- not bold, unlike the mode
             on_click = function()
                 vim.cmd[command]()
             end,
@@ -183,32 +183,6 @@ end
 -- The statusline is global: it describes the editor and the project of the focused window
 ---@param c table catppuccin palette
 function M.sections(c)
-    local peach = { fg = c.peach }
-
-    local right = { { debug_status, icon = symbols.debug, color = peach } }
-    vim.list_extend(right, test_counts(c))
-    vim.list_extend(right, {
-        {
-            'diagnostics',
-            sources = { 'nvim_workspace_diagnostic' },
-            symbols = symbols.diagnostics,
-            on_click = function()
-                Snacks.picker.diagnostics()
-            end,
-        },
-        -- language servers of the focused window
-        {
-            'lsp_status',
-            icon = symbols.lsp,
-            color = { fg = c.sapphire },
-            symbols = {
-                done = symbols.done,
-                spinner = symbols.spinner,
-            },
-        },
-    })
-    vim.list_extend(right, update_counts(c)) -- right-most
-
     return {
         lualine_a = { { 'mode', icon = symbols.neovim } },
         lualine_b = vim.list_extend({
@@ -225,9 +199,30 @@ function M.sections(c)
             { git_state, color = { fg = c.peach, gui = 'bold' }, padding = { left = 0, right = 1 } },
         }, git_counts(c)),
         lualine_c = {},
-        lualine_x = right,
-        lualine_y = {},
-        lualine_z = {},
+        lualine_x = vim.list_extend({
+            { debug_status, icon = symbols.debug, color = { fg = c.peach } },
+        }, test_counts(c)),
+        lualine_y = {
+            {
+                'diagnostics',
+                sources = { 'nvim_workspace_diagnostic' },
+                symbols = symbols.diagnostics,
+                on_click = function()
+                    Snacks.picker.diagnostics()
+                end,
+            },
+            -- language servers of the focused window
+            {
+                'lsp_status',
+                icon = symbols.lsp,
+                color = { fg = c.sapphire },
+                symbols = {
+                    done = symbols.done,
+                    spinner = symbols.spinner,
+                },
+            },
+        },
+        lualine_z = update_counts(c),
     }
 end
 

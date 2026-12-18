@@ -75,13 +75,13 @@ function M.sections(c, active)
         },
         lualine_x = right,
         lualine_y = { 'progress' },
-        -- the same blue in every mode, the end of the gradient
+        -- lualine_z takes the mode's colour, bold: keep it blue and regular, the end of the gradient
         lualine_z = {
             {
                 function()
                     return symbols.line .. '%-3l ' .. symbols.column .. '%-2v'
                 end,
-                color = active and { fg = c.blue, gui = '' } or nil, -- not bold, unlike the mode
+                color = active and { fg = c.blue, gui = '' } or nil,
             },
         },
     }
