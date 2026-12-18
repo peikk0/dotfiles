@@ -21,4 +21,10 @@ return {
             'yamlfmt',
         },
     },
+    config = function(_, opts)
+        local installer = require('mason-tool-installer')
+        installer.setup(opts)
+        -- its own trigger is VimEnter, which has passed by VeryLazy
+        installer.run_on_start()
+    end,
 }
