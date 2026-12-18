@@ -3,9 +3,20 @@ local M = {}
 
 ---@param dap table the nvim-dap module
 function M.setup(dap)
-    -- Hide the Rust standard library, which rustaceanvim maps to the rustup toolchain.
-    -- dap-view hides subtle frames in its Threads tab; press `t` there to show them again
-    local subtle_paths = { '/rustlib/src/rust/' }
+    -- Hide the standard libraries from the stack.
+    -- dap-view hides subtle frames in its Threads tab; press `t` there to show them again.
+    -- These are Lua patterns matched against each frame's file path
+    local subtle_paths = {
+        -- Rust: rustaceanvim maps the standard library to the rustup toolchain
+        '/rustlib/src/rust/',
+
+        -- Go: the standard library lives in a different place for each install method
+        '/usr/lib/go/src/', -- Linux system package
+        '/Cellar/go@?[%d%.]*/[^/]+/libexec/src/', -- Homebrew
+        '/opt/go@?[%d%.]*/libexec/src/', -- Homebrew, through the opt symlink
+        '/%.?goenv/versions/[^/]+/src/', -- goenv
+        '/golang%.org/toolchain@', -- downloaded by GOTOOLCHAIN=auto
+    }
     dap.listeners.before.stackTrace['mark-subtle-frames'] = function(_, err, response)
         if err or not response then
             return
@@ -13,7 +24,7 @@ function M.setup(dap)
         for _, frame in ipairs(response.stackFrames or {}) do
             local path = frame.source and frame.source.path
             for _, subtle_path in ipairs(subtle_paths) do
-                if path and path:find(subtle_path, 1, true) then
+                if path and path:find(subtle_path) then
                     frame.presentationHint = 'subtle'
                 end
             end
