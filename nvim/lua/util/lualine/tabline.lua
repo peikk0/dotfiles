@@ -1,15 +1,17 @@
 -- Tab pages as flat labels (a lualine tabline component)
 -- The TabLabel* highlight groups are set in plugins/catppuccin.lua. The groups used here have
 -- no background, so the tabline one shows through
+local symbols = require('util.lualine.symbols')
+
 local M = {}
 
 local MAX_TITLE = 30
 
 local severities = {
-    { vim.diagnostic.severity.ERROR, '', 'DiagnosticSignError' },
-    { vim.diagnostic.severity.WARN, '', 'DiagnosticSignWarn' },
-    { vim.diagnostic.severity.INFO, '', 'DiagnosticSignInfo' },
-    { vim.diagnostic.severity.HINT, '', 'DiagnosticSignHint' },
+    { vim.diagnostic.severity.ERROR, vim.trim(symbols.diagnostics.error), 'DiagnosticSignError' },
+    { vim.diagnostic.severity.WARN, vim.trim(symbols.diagnostics.warn), 'DiagnosticSignWarn' },
+    { vim.diagnostic.severity.INFO, vim.trim(symbols.diagnostics.info), 'DiagnosticSignInfo' },
+    { vim.diagnostic.severity.HINT, vim.trim(symbols.diagnostics.hint), 'DiagnosticSignHint' },
 }
 
 ---@param group string highlight group
@@ -84,7 +86,7 @@ function M.render()
             hl(text, ' ' .. name:gsub('%%', '%%%%')),
         }
         if vim.bo[buf].modified then
-            label[#label + 1] = hl('TabLabelModified', ' ●')
+            label[#label + 1] = hl('TabLabelModified', ' ' .. symbols.modified)
         end
         local counts = vim.diagnostic.count(buf)
         for _, severity in ipairs(severities) do

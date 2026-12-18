@@ -55,19 +55,7 @@ return {
         {
             '<Leader>qx',
             function()
-                local persistence = require('persistence')
-                local file = persistence.current()
-                if not vim.uv.fs_stat(file) then
-                    notify('No session to delete', vim.log.levels.WARN)
-                    return
-                end
-                local ok, err = os.remove(file)
-                if not ok then
-                    notify('Could not delete the session: ' .. err, vim.log.levels.ERROR)
-                    return
-                end
-                persistence.stop() -- or quitting would write it again
-                notify('Session deleted, and will not be saved on exit')
+                require('util.session').delete()
             end,
             desc = 'Delete session (cwd)',
         },

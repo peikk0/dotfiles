@@ -1,10 +1,10 @@
--- Git status of the whole repository, for the statusline. Counted like the starship prompt does:
+-- Git status of the whole repository. Counted like the starship prompt does:
 -- a file can be in several counts, e.g. staged and modified again
 local M = {}
 
 local MAX_AGE = 10000 -- ms, for changes made outside of nvim
 
----@class util.git_status.Status
+---@class util.git.Status
 ---@field conflicted integer
 ---@field stashed integer
 ---@field deleted integer
@@ -16,11 +16,11 @@ local MAX_AGE = 10000 -- ms, for changes made outside of nvim
 ---@field behind integer
 ---@field state? string operation in progress, such as "REBASING 3/7"
 
----@type table<string, { status?: util.git_status.Status, time: integer, running?: boolean, stale?: boolean }>
+---@type table<string, { status?: util.git.Status, time: integer, running?: boolean, stale?: boolean }>
 local cache = {} -- by repository root
 
 ---@param output string of `git status --porcelain=v2 --branch --show-stash`
----@return util.git_status.Status
+---@return util.git.Status
 local function parse(output)
     local status = { conflicted = 0, stashed = 0, deleted = 0, renamed = 0 }
     status.modified, status.staged, status.untracked, status.ahead, status.behind = 0, 0, 0, 0, 0
@@ -128,8 +128,8 @@ local roots = {} ---@type table<string, string> repository root by directory
 
 --- Status of the repository of the current directory. Never blocks: returns the last known
 --- status, and updates it in the background when it is out of date.
----@return util.git_status.Status?
-function M.get()
+---@return util.git.Status?
+function M.status()
     local cwd = vim.fn.getcwd()
     local root = roots[cwd] or Snacks.git.get_root(cwd)
     roots[cwd] = root

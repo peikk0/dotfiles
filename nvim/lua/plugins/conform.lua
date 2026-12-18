@@ -4,19 +4,6 @@ return {
     'stevearc/conform.nvim',
     event = { 'BufWritePre' },
     cmd = { 'ConformInfo' },
-    keys = {
-        {
-            '<Leader>tf',
-            function()
-                local bufnr = vim.api.nvim_get_current_buf()
-                vim.b[bufnr].disable_autoformat = not vim.b[bufnr].disable_autoformat
-                vim.notify(
-                    'Autoformat ' .. (vim.b[bufnr].disable_autoformat and 'disabled' or 'enabled') .. ' (buffer)'
-                )
-            end,
-            desc = 'Toggle autoformat (buffer)',
-        },
-    },
     ---@module 'conform'
     ---@type conform.setupOpts
     opts = {

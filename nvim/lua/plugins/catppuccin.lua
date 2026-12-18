@@ -35,7 +35,7 @@ return {
             end
             -- breadcrumbs separator in the winbar, dimmer than the default
             hls.NavicSeparator = { fg = C.overlay2, bg = C.mantle }
-            -- tab labels, see util/tabline.lua
+            -- tab labels, see util/lualine/tabline.lua
             hls.TabLabelActive = { fg = C.lavender, style = { 'bold' } }
             hls.TabLabelInactive = { fg = C.overlay1 }
             hls.TabLabelModified = { fg = C.peach }

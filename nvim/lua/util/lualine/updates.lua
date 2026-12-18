@@ -1,4 +1,4 @@
--- Pending updates, for the tabline
+-- Pending lazy.nvim and mason updates, counted for util.lualine.statusline
 local M = {}
 
 local mason_count = 0

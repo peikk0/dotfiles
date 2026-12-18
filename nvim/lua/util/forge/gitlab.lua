@@ -1,11 +1,16 @@
--- snacks pickers for the issues and merge requests of a gitlab.com project, using glab
-local M = {}
+-- GitLab provider (see util.forge), using glab, with its own snacks pickers for gitlab.com
 
-M.kinds = {
-    issues = { resource = 'issues', label = 'Issues', title = 'GitLab issues', prefix = '#' },
-    prs = { resource = 'merge_requests', label = 'MRs', title = 'GitLab merge requests', prefix = '!' },
+-- what the API calls them, and the picker titles
+local api = {
+    issues = { resource = 'issues', title = 'GitLab issues' },
+    prs = { resource = 'merge_requests', title = 'GitLab merge requests' },
 }
-local kinds = M.kinds
+
+---@type table<util.forge.Kind, { label: string, prefix: string }>
+local kinds = {
+    issues = { label = 'Issues', prefix = '#' },
+    prs = { label = 'MRs', prefix = '!' },
+}
 
 ---@param ... string arguments to glab
 ---@return string[] argv running glab without its update and what's new notices
@@ -18,11 +23,24 @@ end
 ---@param repo string project path, such as group/project
 ---@param opts { limit: integer, all?: boolean } all: include closed and merged
 ---@return string[]
-function M.list_command(kind, repo, opts)
+local function list_command(kind, repo, opts)
     local project = repo:gsub('/', '%%2F')
     local query = 'order_by=updated_at&per_page=' .. opts.limit .. (opts.all and '' or '&state=opened')
-    local endpoint = ('projects/%s/%s?%s'):format(project, kinds[kind].resource, query)
+    local endpoint = ('projects/%s/%s?%s'):format(project, api[kind].resource, query)
     return glab('api', '--hostname', 'gitlab.com', endpoint)
+end
+
+-- Runs a command printing JSON, and formats its output with jq: sh -c JQ_SCRIPT sh <program> <command...>
+local JQ_SCRIPT = [[
+    program=$1
+    shift
+    "$@" | jq --raw-output "$program"
+]]
+
+-- glab's own list output is too wide for the dashboard, so format the API response
+local function preview_command(kind, repo, limit, format)
+    local list = list_command(kind, repo, { limit = limit })
+    return vim.list_extend({ 'sh', '-c', JQ_SCRIPT, 'sh', format }, list)
 end
 
 local state_highlights = { opened = 'DiagnosticOk', merged = 'Special', closed = 'DiagnosticError' }
@@ -103,7 +121,7 @@ local function show(kind, items, dir)
     end
     Snacks.picker.pick({
         source = 'gitlab_' .. kind,
-        title = kinds[kind].title,
+        title = api[kind].title,
         items = items,
         preview = 'preview',
         format = function(item)
@@ -143,7 +161,7 @@ end
 ---@param kind 'issues'|'prs'
 ---@param repo string project path, such as group/project
 ---@param opts? { all?: boolean } all: include closed and merged
-function M.pick(kind, repo, opts)
+local function pick(kind, repo, opts)
     if vim.fn.executable('glab') ~= 1 then
         vim.notify('glab is not installed', vim.log.levels.ERROR)
         return
@@ -151,7 +169,7 @@ function M.pick(kind, repo, opts)
     local dir = vim.fn.getcwd()
     local ok, err = pcall(
         vim.system,
-        M.list_command(kind, repo, { limit = 100, all = opts and opts.all }),
+        list_command(kind, repo, { limit = 100, all = opts and opts.all }),
         { text = true },
         vim.schedule_wrap(function(out)
             local decoded, data = pcall(vim.json.decode, out.stdout or '', { luanil = { object = true } })
@@ -161,7 +179,7 @@ function M.pick(kind, repo, opts)
                 return
             end
             if #data == 0 then
-                vim.notify(('No %s found in %s'):format(kinds[kind].title, repo))
+                vim.notify(('No %s found in %s'):format(api[kind].title, repo))
                 return
             end
             local offset = utc_offset()
@@ -176,4 +194,10 @@ function M.pick(kind, repo, opts)
     end
 end
 
-return M
+---@type util.forge.Provider
+return {
+    cli = 'glab',
+    kinds = kinds,
+    preview_command = preview_command,
+    pick = pick,
+}

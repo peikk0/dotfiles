@@ -1,28 +1,6 @@
 -- https://github.com/folke/snacks.nvim
 
--- Project directories (dashboard project list and <Leader>fp picker)
-local project_roots = { '~/projects', '~/src' }
-
----@param dir string
-local function in_project_roots(dir)
-    for _, root in ipairs(project_roots) do
-        root = vim.fs.normalize(root)
-        if dir == root or vim.startswith(dir, root .. '/') then
-            return true
-        end
-    end
-    return false
-end
-
--- Read once: vim.env is not allowed in the picker's fast-event context
-local tmp_dir = vim.fs.normalize(vim.env.TMPDIR or '/tmp') .. '/'
-
--- Git's editor scratch files (COMMIT_EDITMSG, MERGE_MSG, rebase todo, ...) and temp files
--- '.git/' also matches bare repos (any directory named <name>.git)
----@param file string
-local function is_temporary(file)
-    return file:find('.git/', 1, true) ~= nil or vim.startswith(file, '/tmp/') or vim.startswith(file, tmp_dir)
-end
+local paths = require('util.paths')
 
 return {
     'folke/snacks.nvim',
@@ -125,13 +103,7 @@ return {
         {
             '<Leader>ft',
             function()
-                Snacks.picker.select(vim.fn.getcompletion('', 'filetype'), {
-                    prompt = 'Filetype',
-                }, function(ft)
-                    if ft then
-                        vim.bo.filetype = ft
-                    end
-                end)
+                require('util.filetype').pick()
             end,
             desc = 'Select filetype',
         },
@@ -421,52 +393,7 @@ return {
         vim.api.nvim_create_autocmd('User', {
             pattern = 'VeryLazy',
             callback = function()
-                -- Toggle keymaps
-                Snacks.toggle.option('spell', { name = 'Spelling' }):map('<Leader>us')
-                Snacks.toggle.option('wrap', { name = 'Wrap' }):map('<Leader>uw')
-                Snacks.toggle.diagnostics():map('<Leader>ud')
-                Snacks.toggle.inlay_hints():map('<Leader>uh')
-                Snacks.toggle.indent():map('<Leader>ug')
-                Snacks.toggle.dim():map('<Leader>uD')
-                Snacks.toggle
-                    .new({
-                        id = 'harper',
-                        name = 'Harper',
-                        get = function()
-                            return #vim.lsp.get_clients({ bufnr = 0, name = 'harper_ls' }) > 0
-                        end,
-                        set = function(state)
-                            local buf = vim.api.nvim_get_current_buf()
-                            if state then
-                                -- attach to this buffer, even in a filetype Harper is not enabled for
-                                local config = vim.deepcopy(vim.lsp.config.harper_ls)
-                                config.root_dir = vim.fs.root(buf, { '.harper-dictionary.txt', '.git' })
-                                    or vim.fn.getcwd()
-                                vim.lsp.start(config, { bufnr = buf })
-                            else
-                                for _, client in ipairs(vim.lsp.get_clients({ bufnr = buf, name = 'harper_ls' })) do
-                                    vim.lsp.buf_detach_client(buf, client.id)
-                                end
-                            end
-                        end,
-                    })
-                    :map('<Leader>uH')
-                Snacks.toggle
-                    .new({
-                        id = 'treesitter_context',
-                        name = 'Treesitter Context',
-                        get = function()
-                            return require('treesitter-context').enabled()
-                        end,
-                        set = function(state)
-                            if state then
-                                require('treesitter-context').enable()
-                            else
-                                require('treesitter-context').disable()
-                            end
-                        end,
-                    })
-                    :map('<Leader>ut')
+                require('util.toggles').setup()
             end,
         })
     end,
@@ -474,117 +401,7 @@ return {
     ---@type snacks.Config
     opts = {
         bigfile = { enabled = true },
-        dashboard = {
-            enabled = true,
-            preset = {
-                -- default keys (from snacks), plus Mason before Quit
-                keys = {
-                    { icon = ' ', key = 'f', desc = 'Find File', action = ":lua Snacks.dashboard.pick('files')" },
-                    { icon = ' ', key = 'n', desc = 'New File', action = ':ene | startinsert' },
-                    {
-                        icon = ' ',
-                        key = 'g',
-                        desc = 'Find Text',
-                        action = ":lua Snacks.dashboard.pick('live_grep')",
-                    },
-                    {
-                        icon = ' ',
-                        key = 'r',
-                        desc = 'Recent Files',
-                        action = ":lua Snacks.dashboard.pick('oldfiles')",
-                    },
-                    {
-                        icon = ' ',
-                        key = 'c',
-                        desc = 'Config',
-                        action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})",
-                    },
-                    {
-                        icon = ' ',
-                        key = 's',
-                        desc = 'Restore Session',
-                        -- not `section = 'session'`: that gives no feedback without a session
-                        action = function()
-                            require('util.session').restore()
-                        end,
-                    },
-                    {
-                        icon = '󰒲 ',
-                        key = 'L',
-                        desc = 'Lazy',
-                        action = ':Lazy',
-                        enabled = package.loaded.lazy ~= nil,
-                    },
-                    { icon = ' ', key = 'M', desc = 'Mason', action = ':Mason' },
-                    { icon = ' ', key = 'q', desc = 'Quit', action = ':qa' },
-                },
-            },
-            sections = {
-                -- the default header, with a left to right gradient (colours in catppuccin.lua)
-                function(self)
-                    local steps = 0
-                    while vim.fn.hlexists('DashboardLogo' .. steps + 1) == 1 do
-                        steps = steps + 1
-                    end
-                    steps = math.max(steps, 1)
-                    local lines = vim.split(self.opts.preset.header, '\n')
-                    local width = 0
-                    for _, line in ipairs(lines) do
-                        width = math.max(width, vim.fn.strchars(line))
-                    end
-                    local text = {}
-                    for _, line in ipairs(lines) do
-                        for i = 1, steps do
-                            local from, to = math.floor((i - 1) * width / steps), math.floor(i * width / steps)
-                            text[#text + 1] = { vim.fn.strcharpart(line, from, to - from), hl = 'DashboardLogo' .. i }
-                        end
-                        text[#text + 1] = { '\n' }
-                    end
-                    text[#text] = nil -- no newline after the last line
-                    return { text = text, align = 'center', padding = 2 }
-                end,
-                { section = 'keys', gap = 1, padding = 1 },
-                {
-                    pane = 2,
-                    icon = ' ',
-                    title = 'Recent Files',
-                    section = 'recent_files',
-                    indent = 2,
-                    padding = 1,
-                    filter = function(file)
-                        return not is_temporary(file)
-                    end,
-                },
-                {
-                    pane = 2,
-                    icon = ' ',
-                    title = 'Projects',
-                    section = 'projects',
-                    indent = 2,
-                    padding = 1,
-                    filter = in_project_roots,
-                },
-                {
-                    pane = 2,
-                    icon = ' ',
-                    title = 'Git Status',
-                    section = 'terminal',
-                    enabled = function()
-                        return Snacks.git.get_root() ~= nil
-                    end,
-                    cmd = 'git status --short --branch --renames',
-                    height = 5,
-                    padding = 1,
-                    ttl = 5 * 60,
-                    indent = 3,
-                },
-                -- open issues and PRs/MRs, for repos hosted on GitHub or GitLab
-                function()
-                    return require('util.dashboard').sections()
-                end,
-                { section = 'startup' },
-            },
-        },
+        dashboard = require('util.dashboard'),
         dim = {
             animate = { enabled = false },
         },
@@ -602,13 +419,13 @@ return {
             sources = {
                 recent = {
                     transform = function(item)
-                        return not is_temporary(item.file)
+                        return not paths.is_temporary(item.file)
                     end,
                 },
                 projects = {
-                    dev = project_roots, -- also list every repo found under these
+                    dev = paths.project_roots, -- also list every repo found under these
                     transform = function(item)
-                        return in_project_roots(item.file)
+                        return paths.in_project_roots(item.file)
                     end,
                 },
             },

@@ -24,4 +24,21 @@ function M.restore(opts)
     end
 end
 
+--- Delete the session of the current directory
+function M.delete()
+    local persistence = require('persistence')
+    local file = persistence.current()
+    if not vim.uv.fs_stat(file) then
+        M.notify('No session to delete', vim.log.levels.WARN)
+        return
+    end
+    local ok, err = os.remove(file)
+    if not ok then
+        M.notify('Could not delete the session: ' .. err, vim.log.levels.ERROR)
+        return
+    end
+    persistence.stop() -- or quitting would write it again
+    M.notify('Session deleted, and will not be saved on exit')
+end
+
 return M

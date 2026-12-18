@@ -1,4 +1,4 @@
--- Fold text: the fold's first line with its highlighting, plus a line count
+-- Folding: which fold expression a window uses, and the fold text
 local M = {}
 
 local MAX_COLS = 200 -- only highlight the start of very long lines
@@ -41,7 +41,8 @@ function M.foldtext()
     local chunks = {} ---@type [string, string?][]
     local len = math.min(#line, MAX_COLS)
     local groups = use_ts and ts_highlights(bufnr, row, len) or syntax_highlights(row, len)
-    local start, cur = 1, groups[0]
+    local start = 1
+    local cur = groups[0] ---@type string?
     for col = 2, len + 1 do
         local hl = col <= len and groups[col - 1] or nil
         if col > len or hl ~= cur then
