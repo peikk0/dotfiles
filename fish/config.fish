@@ -359,7 +359,7 @@ if command -qv fzf
     test $os = Linux; and set -gx FORGIT_COPY_CMD wl-copy
     set -gx FORGIT_FZF_DEFAULT_OPTS "--popup border-native,center,80%,80% --prompt ' '"
     set -gx FORGIT_LOG_FORMAT (git config --get pretty.ol | string replace format: '')
-    command -qv eza; and set -gx FORGIT_DIR_VIEW 'eza --tree --color=always --group-directories-first --icons'
+    command -qv eza; and set -gx FORGIT_DIR_VIEW 'eza --tree --color=always --group-directories-first --icons=auto'
 
     if command -qv fd
         set -gx FZF_DEFAULT_COMMAND 'fd --type file --hidden --exclude .git --strip-cwd-prefix'
@@ -372,8 +372,14 @@ if command -qv fzf
         fzf --fish | source
 
         set -q FZF_DEFAULT_COMMAND; and set -g FZF_CTRL_T_COMMAND $FZF_DEFAULT_COMMAND
-        command -qv fd; and set -g FZF_ALT_C_COMMAND 'fd --type directory --hidden --exclude .git --strip-cwd-prefix'
-        command -qv eza; and set -g FZF_ALT_C_OPTS "--preview 'eza -1 --color=always --group-directories-first --icons {}'"
+        command -qv eza; and set -g FZF_ALT_C_OPTS "--preview 'eza -1 --color=always --group-directories-first --icons=auto {}'"
+
+        if command -qv fd
+            set -g FZF_CTRL_T_COMMAND "$FZF_CTRL_T_COMMAND --color=always"
+            set -g FZF_CTRL_T_OPTS --ansi
+            set -g FZF_ALT_C_COMMAND 'fd --type directory --hidden --exclude .git --strip-cwd-prefix --color=always'
+            set -g FZF_ALT_C_OPTS "--ansi $FZF_ALT_C_OPTS"
+        end
 
     end
 
