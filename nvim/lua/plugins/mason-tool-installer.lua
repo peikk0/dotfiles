@@ -7,11 +7,17 @@ return {
     ---@type MasonToolInstallerSettings
     opts = {
         ensure_installed = {
+            'checkmake',
             'codelldb',
+            'dockerfmt',
+            'hadolint',
+            'hclfmt',
             'prettier',
             'shellcheck',
             'shfmt',
             'stylua',
+            'tflint',
+            'trivy',
             'yamlfmt',
         },
     },

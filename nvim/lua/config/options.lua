@@ -75,6 +75,11 @@ vim.opt.smartcase = true
 
 vim.opt.diffopt:append('vertical')
 
+-- Filetypes
+
+-- OpenTofu files are not detected by default
+vim.filetype.add({ extension = { tofu = 'terraform' } })
+
 -- Diagnostics
 
 -- Errors first, floats showing the source (rustc, clippy, ...)

@@ -11,19 +11,42 @@ return {
             lsp_format = 'fallback',
         },
         formatters = {
+            rubocop = {
+                command = function(_, ctx)
+                    return (require('util.rubocop').command(ctx.buf))
+                end,
+                prepend_args = function(_, ctx)
+                    local _, args = require('util.rubocop').command(ctx.buf)
+                    return args
+                end,
+                -- where bundler looks for the Gemfile
+                cwd = function(_, ctx)
+                    return vim.fs.root(ctx.buf, 'Gemfile')
+                end,
+            },
             shfmt = {
                 args = { '-i', '2', '-ci' },
             },
         },
         formatters_by_ft = {
             bash = { 'shfmt' },
+            dockerfile = { 'dockerfmt' },
             go = { 'goimports', 'gofumpt' },
+            hcl = { 'hcl' }, -- hclfmt
             json = { 'prettier' },
             jsonc = { 'prettier' },
             lua = { 'stylua' },
-            python = { 'ruff_fix', 'ruff_format' },
+            python = { 'ruff_fix', 'ruff_organize_imports', 'ruff_format' },
+            ruby = { 'rubocop' },
             rust = { 'rustfmt' },
             sh = { 'shfmt' },
+            terraform = function(bufnr)
+                if vim.endswith(vim.api.nvim_buf_get_name(bufnr), '.tofu') then
+                    return { 'tofu_fmt' }
+                end
+                return { 'terraform_fmt' }
+            end,
+            ['terraform-vars'] = { 'terraform_fmt' },
             yaml = { 'yamlfmt' },
         },
         format_on_save = function(bufnr)

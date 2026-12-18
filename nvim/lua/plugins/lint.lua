@@ -5,7 +5,11 @@ return {
     config = function()
         local lint = require('lint')
         lint.linters_by_ft = {
+            dockerfile = { 'hadolint', 'trivy' },
             go = { 'golangcilint' },
+            make = { 'checkmake' },
+            terraform = { 'tflint', 'trivy' },
+            yaml = { 'trivy' }, -- Kubernetes manifests
         }
         vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufWritePost', 'InsertLeave' }, {
             group = vim.api.nvim_create_augroup('nvim_lint', { clear = true }),

@@ -15,7 +15,39 @@ return {
             },
         })
         vim.lsp.enable('helm_ls')
+
+        -- Kubernetes schema for plain manifests, recognised by their path
+        -- (elsewhere, start the file with `# yaml-language-server: $schema=<url>`)
+        vim.lsp.config('yamlls', {
+            settings = {
+                yaml = {
+                    schemas = {
+                        kubernetes = {
+                            '{k8s,kubernetes,manifests}/**/*.{yaml,yml}',
+                            '*.k8s.{yaml,yml}',
+                            '!{kustomization,Chart}.{yaml,yml}',
+                        },
+                    },
+                },
+            },
+        })
         vim.lsp.enable('yamlls')
+
+        -- Ruby: diagnostics come from the rubocop server and formatting from conform,
+        -- so ruby-lsp does neither
+        vim.lsp.config('ruby_lsp', {
+            init_options = { formatter = 'none', linters = {} },
+        })
+        vim.lsp.config('rubocop', {
+            cmd = function(dispatchers, config)
+                local command, args = require('util.rubocop').command(config.root_dir or vim.fn.getcwd())
+                local argv = vim.list_extend({ command }, args)
+                argv[#argv + 1] = '--lsp'
+                return vim.lsp.rpc.start(argv, dispatchers, { cwd = config.root_dir })
+            end,
+        })
+        -- Herb: ERB templates only, not plain HTML
+        vim.lsp.config('herb_ls', { filetypes = { 'eruby' } })
 
         -- Harper: grammar and spell checking, on for document filetypes only
         -- (toggle it per buffer with <Leader>uH, which also works in code files)
