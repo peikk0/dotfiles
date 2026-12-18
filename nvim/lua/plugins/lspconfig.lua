@@ -21,17 +21,28 @@ return {
         vim.lsp.config('yamlls', {
             settings = {
                 yaml = {
-                    schemas = {
+                    -- the catalogue comes from SchemaStore.nvim instead
+                    schemaStore = { enable = false, url = '' },
+                    schemas = vim.tbl_extend('error', require('schemastore').yaml.schemas(), {
                         kubernetes = {
                             '{k8s,kubernetes,manifests}/**/*.{yaml,yml}',
                             '*.k8s.{yaml,yml}',
                             '!{kustomization,Chart}.{yaml,yml}',
                         },
-                    },
+                    }),
                 },
             },
         })
         vim.lsp.enable('yamlls')
+
+        vim.lsp.config('jsonls', {
+            settings = {
+                json = {
+                    schemas = require('schemastore').json.schemas(),
+                    validate = { enable = true },
+                },
+            },
+        })
 
         -- Ruby: diagnostics come from the rubocop server and formatting from conform,
         -- so ruby-lsp does neither
