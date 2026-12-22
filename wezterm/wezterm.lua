@@ -246,21 +246,18 @@ config.window_frame = {
     inactive_titlebar_bg = mocha.base,
     inactive_titlebar_fg = mocha.overlay0,
 
-    border_left_width = '2px',
-    border_right_width = '2px',
-    border_bottom_height = '2px',
-    border_top_height = '2px',
+    border_left_width = 0,
+    border_right_width = 0,
+    border_bottom_height = 0,
+    border_top_height = 0,
     border_left_color = mocha.base,
     border_right_color = mocha.base,
     border_bottom_color = mocha.base,
     border_top_color = mocha.base,
 }
-config.window_padding = {
-    left = '0.5cell',
-    right = '0.5cell',
-    top = '0.5cell',
-    bottom = '0.5cell',
-}
+config.window_padding = { left = '1cell', right = '1cell', top = '1cell', bottom = '1cell' }
+-- Split leftover pixels evenly around the terminal content
+config.window_content_alignment = { horizontal = 'Center', vertical = 'Center' }
 
 -- Colours
 config.color_scheme = 'Catppuccin Mocha'
@@ -308,7 +305,7 @@ end
 config.hide_tab_bar_if_only_one_tab = false
 config.show_new_tab_button_in_tab_bar = false
 config.switch_to_last_active_tab_when_closing_tab = true
-config.tab_bar_at_bottom = false
+config.tab_bar_at_bottom = true
 config.tab_max_width = 32
 config.use_fancy_tab_bar = false
 
@@ -347,6 +344,7 @@ config.keys = (function()
         { key = 'a', mods = 'LEADER|CTRL', action = act.ActivateLastTab },
         { key = 'n', mods = 'LEADER', action = act.ActivateTabRelative(1) },
         { key = 'p', mods = 'LEADER', action = act.ActivateTabRelative(-1) },
+        { key = 't', mods = 'LEADER', action = act.ShowLauncherArgs({ flags = 'FUZZY|TABS' }) },
         { key = 'x', mods = 'LEADER', action = act.CloseCurrentPane({ confirm = true }) },
         { key = 'z', mods = 'LEADER', action = act.TogglePaneZoomState },
         {
@@ -498,7 +496,7 @@ tabline.setup({
         },
     },
     sections = {
-        tabline_a = { { 'mode', icon = wezterm.nerdfonts.oct_terminal } },
+        tabline_a = { { 'mode', icon = wezterm.nerdfonts.oct_terminal, padding = { left = 2, right = 1 } } },
         tabline_b = { { 'workspace', icon = wezterm.nerdfonts.md_view_dashboard } },
         tabline_c = {},
         tabline_x = {},
@@ -509,7 +507,7 @@ tabline.setup({
 
 -- Presentation extension: upper case label like the other modes, and colour only its text
 local presentation_tabline = require('tabline.extensions.presentation')[1]
-presentation_tabline.sections.tabline_a = { ' ' .. wezterm.nerdfonts.md_presentation_play .. ' PRESENTING ' }
+presentation_tabline.sections.tabline_a = { '  ' .. wezterm.nerdfonts.md_presentation_play .. ' PRESENTING ' }
 presentation_tabline.sections.tabline_b = { { 'workspace', icon = wezterm.nerdfonts.md_view_dashboard } }
 presentation_tabline.theme = { a = { fg = mocha.teal } }
 
