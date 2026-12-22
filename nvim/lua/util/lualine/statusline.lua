@@ -177,7 +177,7 @@ local function update_counts(c)
                 vim.cmd[command]()
             end,
         })
-    end, { { 'lazy', 'Lazy' }, { 'mason', 'Mason' } })
+    end, { { 'parsers', 'TSUpdate' }, { 'lazy', 'Lazy' }, { 'mason', 'Mason' } })
 end
 
 -- The statusline is global: it describes the editor and the project of the focused window
