@@ -315,16 +315,6 @@ if status is-interactive
 
     set -g fish_sequence_key_delay_ms 200
 
-    # Custom widgets
-    bind -M default \ck\cp kube-proxy-widget
-    bind -M insert \ck\cp kube-proxy-widget
-    bind -M default \cv\cl vault-login-widget
-    bind -M insert \cv\cl vault-login-widget
-    bind -M default \cv\ck 'vault-login-widget admin'
-    bind -M insert \cv\ck 'vault-login-widget admin'
-    bind -M default \cv\cp vault-proxy-widget
-    bind -M insert \cv\cp vault-proxy-widget
-
 end
 
 # }}}
