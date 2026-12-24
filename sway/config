@@ -116,7 +116,7 @@ bindsym $mod+Return exec uwsm app -- wezterm
 bindsym $mod+Shift+q kill
 
 # menu
-bindsym $mod+grave exec exec fuzzel --launch-prefix='uwsm app --'
+bindsym $mod+grave exec ~/.config/fuzzel/launch.sh --launch-prefix='uwsm app --'
 
 # change focus
 bindsym $mod+h focus left
