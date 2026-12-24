@@ -416,9 +416,9 @@ if status is-interactive
         set -l flavour mocha
         test "$fish_terminal_color_theme" = light; and set flavour latte
 
-        # delta cannot choose a feature itself, git/config defaults to Mocha
+        # delta detects the background itself, but not when piped (previews), so name the section
         set -e DELTA_FEATURES
-        test $flavour = latte; and set -gx DELTA_FEATURES catppuccin-latte
+        test $flavour = latte; and set -gx DELTA_FEATURES light
 
         # k9s/config.yaml has the Mocha skin
         set -e K9S_SKIN

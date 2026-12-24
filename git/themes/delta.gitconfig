@@ -1,6 +1,6 @@
 # https://github.com/catppuccin/delta
-[delta "catppuccin-mocha"]
-    dark = true
+# delta picks the section matching the terminal background
+[delta "dark"]
     syntax-theme = Catppuccin Mocha
     blame-palette = "#1e1e2e #181825 #11111b #313244 #45475a"
     commit-decoration-style = "#6c7086" bold box ul
@@ -35,8 +35,7 @@
     grep-line-number-style = "#89b4fa" italic
     whitespace-error-style = "reverse #cba6f7"
 
-[delta "catppuccin-latte"]
-    light = true
+[delta "light"]
     syntax-theme = Catppuccin Latte
     blame-palette = "#eff1f5 #e6e9ef #dce0e8 #ccd0da #bcc0cc"
     commit-decoration-style = "#9ca0b0" bold box ul

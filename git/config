@@ -63,7 +63,6 @@
     whitespace = fix,-indent-with-non-tab,trailing-space,cr-at-eol
 
 [delta]
-    features = catppuccin-mocha
     keep-plus-minus-markers = false
     navigate = true
     paging = always
