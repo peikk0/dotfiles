@@ -186,6 +186,7 @@ fi
 if command -v ya >/dev/null 2>&1; then
   msg '  Installing Yazi packages...'
   for pkg in \
+    yazi-rs/flavors:catppuccin-latte \
     yazi-rs/flavors:catppuccin-mocha \
     yazi-rs/plugins:git; do
     ya pkg list | grep -qF "${pkg}" || ya pkg add "${pkg}"
