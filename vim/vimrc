@@ -76,6 +76,9 @@ if has('terminfo') || has('nvim')
       " Undercurl
       let &t_Cs="\e[4:3m"
       let &t_Ce="\e[4:0m"
+      " Focus events, for FocusGained
+      let &t_fe="\e[?1004h"
+      let &t_fd="\e[?1004l"
     endif
     set termguicolors
   endif
@@ -85,17 +88,31 @@ if has('terminfo') || has('nvim')
   " the airline theme (autoload/airline/themes/flat.vim) uses these, all on the bar background
   function! s:BarColours() abort
     " [gui colour, cterm colour]
-    let l:blue     = ['#89b4fa', 111]
-    let l:green    = ['#a6e3a1', 151]
-    let l:mauve    = ['#cba6f7', 183]
-    let l:red      = ['#f38ba8', 211]
-    let l:peach    = ['#fab387', 216]
-    let l:sapphire = ['#74c7ec', 74]
-    let l:sky      = ['#89dceb', 117]
-    let l:teal     = ['#94e2d5', 116]
-    let l:lavender = ['#b4befe', 147]
-    let l:overlay1 = ['#7f849c', 102]
-    let l:mantle   = ['#181825', 234]
+    if g:colors_name ==# 'catppuccin_latte'
+      let l:blue     = ['#1e66f5', 27]
+      let l:green    = ['#40a02b', 70]
+      let l:mauve    = ['#8839ef', 99]
+      let l:red      = ['#d20f39', 161]
+      let l:peach    = ['#fe640b', 202]
+      let l:sapphire = ['#209fb5', 37]
+      let l:sky      = ['#04a5e5', 38]
+      let l:teal     = ['#179299', 30]
+      let l:lavender = ['#7287fd', 69]
+      let l:overlay1 = ['#8c8fa1', 103]
+      let l:mantle   = ['#e6e9ef', 254]
+    else
+      let l:blue     = ['#89b4fa', 111]
+      let l:green    = ['#a6e3a1', 151]
+      let l:mauve    = ['#cba6f7', 183]
+      let l:red      = ['#f38ba8', 211]
+      let l:peach    = ['#fab387', 216]
+      let l:sapphire = ['#74c7ec', 74]
+      let l:sky      = ['#89dceb', 117]
+      let l:teal     = ['#94e2d5', 116]
+      let l:lavender = ['#b4befe', 147]
+      let l:overlay1 = ['#7f849c', 102]
+      let l:mantle   = ['#181825', 234]
+    endif
 
     for [l:group, l:fg, l:attr] in [
           \ ['MyBarModeNormal', l:blue, 'bold'],
@@ -122,12 +139,32 @@ if has('terminfo') || has('nvim')
 
   augroup catppuccin-theme-overrides
     autocmd!
-    autocmd ColorScheme catppuccin_mocha call s:BarColours()
-    autocmd ColorScheme catppuccin_mocha highlight SpellBad cterm=undercurl
-    autocmd ColorScheme catppuccin_mocha highlight SpellCap cterm=undercurl
-    autocmd ColorScheme catppuccin_mocha highlight SpellLocal cterm=undercurl
-    autocmd ColorScheme catppuccin_mocha highlight SpellRare cterm=undercurl
+    autocmd ColorScheme catppuccin_* call s:BarColours()
+    autocmd ColorScheme catppuccin_* highlight SpellBad cterm=undercurl
+    autocmd ColorScheme catppuccin_* highlight SpellCap cterm=undercurl
+    autocmd ColorScheme catppuccin_* highlight SpellLocal cterm=undercurl
+    autocmd ColorScheme catppuccin_* highlight SpellRare cterm=undercurl
+    " Ask for the background colour again on focus, the appearance may have changed
+    autocmd FocusGained * if !empty(&t_RB) | call echoraw(&t_RB) | endif
+    autocmd TermResponseAll background ++nested call s:FollowBackground()
   augroup END
+
+  " Vim asks the terminal for its background colour at startup and on focus (see
+  " above), the answer arrives later. Use Latte if it is light (the channels are
+  " weighted by perceived brightness), Mocha otherwise, and redraw as Vim would
+  " wait for input to show it
+  function! s:FollowBackground() abort
+    let l:rgb = matchlist(v:termrbgresp, 'rgb:\(\x\x\)\x*/\(\x\x\)\x*/\(\x\x\)')
+    if empty(l:rgb)
+      return
+    endif
+    let l:light = str2nr(l:rgb[1], 16) * 2 + str2nr(l:rgb[2], 16) * 7 + str2nr(l:rgb[3], 16) > 1275
+    let l:scheme = l:light ? 'catppuccin_latte' : 'catppuccin_mocha'
+    if get(g:, 'colors_name', '') !=# l:scheme
+      execute 'colorscheme' l:scheme
+      redraw!
+    endif
+  endfunction
 
   colorscheme catppuccin_mocha
 end
