@@ -2,7 +2,8 @@
 --hyperlink-format=file://{host}{path}#{line}
 --colors=line:fg:blue
 --colors=column:fg:blue
---colors=match:bg:black
+--colors=match:none
 --colors=match:fg:red
+--colors=match:style:bold
 --colors=path:fg:cyan
 --colors=path:style:bold

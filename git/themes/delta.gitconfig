@@ -1,0 +1,72 @@
+# https://github.com/catppuccin/delta
+[delta "catppuccin-mocha"]
+    dark = true
+    syntax-theme = Catppuccin Mocha
+    blame-palette = "#1e1e2e #181825 #11111b #313244 #45475a"
+    commit-decoration-style = "#6c7086" bold box ul
+    file-style = "#cdd6f4"
+    file-decoration-style = "#6c7086"
+    hunk-header-decoration-style = "#6c7086" box ul
+    hunk-header-line-number-style = bold "#a6adc8"
+    line-numbers-left-style = "#6c7086"
+    line-numbers-minus-style = italic "#f38ba8"
+    line-numbers-plus-style = italic "#a6e3a1"
+    line-numbers-right-style = "#6c7086"
+    line-numbers-zero-style = italic "#6c7086"
+    map-styles = \
+        bold purple => syntax "#5b4e74", \
+        bold blue => syntax "#445375", \
+        bold cyan => syntax "#446170", \
+        bold yellow => syntax "#6b635b"
+    merge-conflict-ours-diff-header-style = "#fab387" bold
+    merge-conflict-ours-diff-header-decoration-style = "#313244" box
+    merge-conflict-theirs-diff-header-style = "#f9e2af" bold
+    merge-conflict-theirs-diff-header-decoration-style = "#313244" box
+    # 35% red 65% base
+    minus-emph-style = bold syntax "#694559"
+    # 20% red 80% base
+    minus-style = syntax "#493447"
+    # 35% green 65% base
+    plus-emph-style = bold syntax "#4e6356"
+    # 20% green 80% base
+    plus-style = syntax "#394545"
+    grep-file-style = "#74c7ec"
+    grep-header-decoration-style = "#313244" box
+    grep-line-number-style = "#89b4fa" italic
+    whitespace-error-style = "reverse #cba6f7"
+
+[delta "catppuccin-latte"]
+    light = true
+    syntax-theme = Catppuccin Latte
+    blame-palette = "#eff1f5 #e6e9ef #dce0e8 #ccd0da #bcc0cc"
+    commit-decoration-style = "#9ca0b0" bold box ul
+    file-style = "#4c4f69"
+    file-decoration-style = "#9ca0b0"
+    hunk-header-decoration-style = "#9ca0b0" box ul
+    hunk-header-line-number-style = bold "#6c6f85"
+    line-numbers-left-style = "#9ca0b0"
+    line-numbers-minus-style = italic "#d20f39"
+    line-numbers-plus-style = italic "#40a02b"
+    line-numbers-right-style = "#9ca0b0"
+    line-numbers-zero-style = italic "#9ca0b0"
+    map-styles = \
+        bold purple => syntax "#cbb1f2", \
+        bold blue => syntax "#a6c1f5", \
+        bold cyan => syntax "#9dd7ef", \
+        bold yellow => syntax "#eacfa9"
+    merge-conflict-ours-diff-header-style = "#fe640b" bold
+    merge-conflict-ours-diff-header-decoration-style = "#ccd0da" box
+    merge-conflict-theirs-diff-header-style = "#df8e1d" bold
+    merge-conflict-theirs-diff-header-decoration-style = "#ccd0da" box
+    # 35% red 65% base
+    minus-emph-style = bold syntax "#e5a2b3"
+    # 20% red 80% base
+    minus-style = syntax "#e9c4cf"
+    # 35% green 65% base
+    plus-emph-style = bold syntax "#b2d5ae"
+    # 20% green 80% base
+    plus-style = syntax "#cce1cd"
+    grep-file-style = "#209fb5"
+    grep-header-decoration-style = "#ccd0da" box
+    grep-line-number-style = "#1e66f5" italic
+    whitespace-error-style = "reverse #8839ef"

@@ -3,7 +3,7 @@
 # No greeting
 set fish_greeting
 
-# Catppuccin Mocha theme
+# Catppuccin Mocha theme, its light variant is Latte: fish picks one from the terminal background
 fish_config theme choose catppuccin-mocha
 
 # Ensure sane default umask
@@ -204,11 +204,6 @@ if status is-interactive
 
     # ls / eza
 
-    # https://github.com/sharkdp/vivid
-    if command -qv vivid
-        set -gx LS_COLORS (vivid generate catppuccin-mocha)
-    end
-
     switch $os
         case FreeBSD Darwin
             set -gx LSCOLORS exgxfxcxcxdxdxhbadacec
@@ -354,6 +349,8 @@ end
 # {{{ FZF
 
 if command -qv fzf
+    # its colours are indices into the terminal palette (see wezterm/theme.lua), so that they follow light and dark.
+    # No comments in that file: the key bindings join its lines, a comment would hide what follows
     set -gx FZF_DEFAULT_OPTS_FILE $XDG_CONFIG_HOME/fzf/fzfrc
 
     test $os = Linux; and set -gx FORGIT_COPY_CMD wl-copy
@@ -398,6 +395,38 @@ if status is-interactive && command -qv starship
     starship init fish | source
     # @fish-lsp-disable-next-line 7001
     enable_transience
+
+end
+
+# }}}
+
+# {{{ Light and dark colours
+
+if status is-interactive
+
+    # For what doesn't follow the terminal by itself
+    function __theme_colours --on-variable fish_terminal_color_theme
+        set -l flavour mocha
+        test "$fish_terminal_color_theme" = light; and set flavour latte
+
+        # https://github.com/sharkdp/vivid
+        if command -qv vivid
+            set -gx LS_COLORS (vivid generate catppuccin-$flavour)
+        end
+
+        # delta cannot choose a feature itself, git/config defaults to Mocha
+        set -e DELTA_FEATURES
+        test $flavour = latte; and set -gx DELTA_FEATURES catppuccin-latte
+
+        # k9s/config.yaml has the Mocha skin
+        set -e K9S_SKIN
+        test $flavour = latte; and set -gx K9S_SKIN catppuccin-latte-transparent
+
+        # eza reads theme.yml from this directory
+        set -gx EZA_CONFIG_DIR $XDG_CONFIG_HOME/eza
+        test $flavour = latte; and set -gx EZA_CONFIG_DIR $XDG_CONFIG_HOME/eza/light
+    end
+    __theme_colours
 
 end
 

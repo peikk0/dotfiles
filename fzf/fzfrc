@@ -1,4 +1,4 @@
 --bind 'ctrl-/:change-preview-window(down|hidden|)'
---color bg+:#313244,bg:#1E1E2E,spinner:#F5E0DC,hl:#F38BA8,fg:#CDD6F4,header:#F38BA8,info:#CBA6F7,pointer:#F5E0DC,marker:#B4BEFE,fg+:#CDD6F4,prompt:#CBA6F7,hl+:#F38BA8,selected-bg:#45475A,border:#6C7086,label:#CDD6F4
+--color bg+:28,bg:29,spinner:17,hl:1,fg:24,header:1,info:19,pointer:17,marker:23,fg+:24,prompt:19,hl+:1,selected-bg:0,border:27,label:24
 --layout reverse
 --popup border-native
