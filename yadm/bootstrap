@@ -103,7 +103,6 @@ if [ "$(uname -s)" = 'Linux' ]; then
       tmux \
       tree-sitter-cli \
       vim \
-      vivid \
       wl-clipboard \
       xh \
       xz \

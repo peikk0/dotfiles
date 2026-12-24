@@ -204,6 +204,13 @@ if status is-interactive
 
     # ls / eza
 
+    # eza looks elsewhere for theme.yml on macOS
+    set -gx EZA_CONFIG_DIR $XDG_CONFIG_HOME/eza
+
+    if test -r $XDG_CONFIG_HOME/dircolors/catppuccin
+        set -gx LS_COLORS (string match -v '#*' <$XDG_CONFIG_HOME/dircolors/catppuccin | string join :)
+    end
+
     switch $os
         case FreeBSD Darwin
             set -gx LSCOLORS exgxfxcxcxdxdxhbadacec
@@ -409,11 +416,6 @@ if status is-interactive
         set -l flavour mocha
         test "$fish_terminal_color_theme" = light; and set flavour latte
 
-        # https://github.com/sharkdp/vivid
-        if command -qv vivid
-            set -gx LS_COLORS (vivid generate catppuccin-$flavour)
-        end
-
         # delta cannot choose a feature itself, git/config defaults to Mocha
         set -e DELTA_FEATURES
         test $flavour = latte; and set -gx DELTA_FEATURES catppuccin-latte
@@ -421,10 +423,6 @@ if status is-interactive
         # k9s/config.yaml has the Mocha skin
         set -e K9S_SKIN
         test $flavour = latte; and set -gx K9S_SKIN catppuccin-latte-transparent
-
-        # eza reads theme.yml from this directory
-        set -gx EZA_CONFIG_DIR $XDG_CONFIG_HOME/eza
-        test $flavour = latte; and set -gx EZA_CONFIG_DIR $XDG_CONFIG_HOME/eza/light
     end
     __theme_colours
 
