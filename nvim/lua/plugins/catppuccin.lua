@@ -7,7 +7,7 @@ return {
     ---@module 'catppuccin'
     ---@type CatppuccinOptions
     opts = {
-        flavour = 'mocha',
+        flavour = 'auto',
         transparent_background = false,
         integrations = {
             blink_cmp = true,
