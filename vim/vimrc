@@ -82,12 +82,51 @@ if has('terminfo') || has('nvim')
 
   " https://github.com/catppuccin/vim
 
+  " the airline theme (autoload/airline/themes/flat.vim) uses these, all on the bar background
+  function! s:BarColours() abort
+    " [gui colour, cterm colour]
+    let l:blue     = ['#89b4fa', 111]
+    let l:green    = ['#a6e3a1', 151]
+    let l:mauve    = ['#cba6f7', 183]
+    let l:red      = ['#f38ba8', 211]
+    let l:peach    = ['#fab387', 216]
+    let l:sapphire = ['#74c7ec', 74]
+    let l:sky      = ['#89dceb', 117]
+    let l:teal     = ['#94e2d5', 116]
+    let l:lavender = ['#b4befe', 147]
+    let l:overlay1 = ['#7f849c', 102]
+    let l:mantle   = ['#181825', 234]
+
+    for [l:group, l:fg, l:attr] in [
+          \ ['BarModeNormal', l:blue, 'bold'],
+          \ ['BarModeInsert', l:green, 'bold'],
+          \ ['BarModeVisual', l:mauve, 'bold'],
+          \ ['BarModeReplace', l:red, 'bold'],
+          \ ['BarModeCommand', l:peach, 'bold'],
+          \ ['BarModeTerminal', l:green, 'bold'],
+          \ ['BarSecondary', l:sapphire, 'NONE'],
+          \ ['BarText', l:sky, 'NONE'],
+          \ ['BarFileInfo', l:teal, 'NONE'],
+          \ ['BarWarning', l:peach, 'NONE'],
+          \ ['BarError', l:red, 'NONE'],
+          \ ['BarInactive', l:overlay1, 'NONE'],
+          \ ['TabLabelActive', l:lavender, 'bold'],
+          \ ['TabLabelModifiedActive', l:peach, 'bold'],
+          \ ['TabLabelModified', l:peach, 'NONE'],
+          \ ['TabLabelInactive', l:overlay1, 'NONE'],
+          \ ]
+      execute printf('highlight %s guifg=%s guibg=%s ctermfg=%d ctermbg=%d gui=%s cterm=%s',
+            \ l:group, l:fg[0], l:mantle[0], l:fg[1], l:mantle[1], l:attr, l:attr)
+    endfor
+  endfunction
+
   augroup catppuccin-theme-overrides
     autocmd!
-    autocmd ColorScheme catppuccin highlight SpellBad cterm=undercurl
-    autocmd ColorScheme catppuccin highlight SpellCap cterm=undercurl
-    autocmd ColorScheme catppuccin highlight SpellLocal cterm=undercurl
-    autocmd ColorScheme catppuccin highlight SpellRare cterm=undercurl
+    autocmd ColorScheme catppuccin_mocha call s:BarColours()
+    autocmd ColorScheme catppuccin_mocha highlight SpellBad cterm=undercurl
+    autocmd ColorScheme catppuccin_mocha highlight SpellCap cterm=undercurl
+    autocmd ColorScheme catppuccin_mocha highlight SpellLocal cterm=undercurl
+    autocmd ColorScheme catppuccin_mocha highlight SpellRare cterm=undercurl
   augroup END
 
   colorscheme catppuccin_mocha

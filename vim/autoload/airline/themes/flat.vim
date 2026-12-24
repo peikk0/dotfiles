@@ -1,62 +1,56 @@
-" Flat Catppuccin Mocha theme for airline: no section backgrounds.
+" Flat theme for airline: no section backgrounds.
 " Mode and position take the mode colour, the other sections keep their own.
+" Colours are highlight groups, set by the colorscheme config in vimrc.
 
-" [gui colour, cterm colour]
-let s:blue     = ['#89b4fa', 111]
-let s:green    = ['#a6e3a1', 151]
-let s:mauve    = ['#cba6f7', 183]
-let s:red      = ['#f38ba8', 211]
-let s:peach    = ['#fab387', 216]
-let s:sapphire = ['#74c7ec', 74]
-let s:sky      = ['#89dceb', 117]
-let s:teal     = ['#94e2d5', 116]
-let s:lavender = ['#b4befe', 147]
-let s:overlay1 = ['#7f849c', 102]
-let s:mantle   = ['#181825', 234]
+let g:airline#themes#flat#palette = {}
 
-function! s:hl(colour, ...) abort
-  return [a:colour[0], s:mantle[0], a:colour[1], s:mantle[1], a:0 ? a:1 : '']
+function! s:hl(group) abort
+  return airline#themes#get_highlight(a:group)
 endfunction
 
-function! s:mode(colour) abort
-  let l:edge = s:hl(a:colour, 'bold')
+function! s:mode(group) abort
+  let l:edge = s:hl(a:group)
   let l:map = airline#themes#generate_color_map(
-        \ l:edge, s:hl(s:sapphire), s:hl(s:sky),
-        \ s:hl(s:sky), s:hl(s:teal), l:edge)
-  let l:map.airline_warning = s:hl(s:peach)
-  let l:map.airline_error = s:hl(s:red)
-  let l:map.airline_term = s:hl(s:sky)
+        \ l:edge, s:hl('BarSecondary'), s:hl('BarText'),
+        \ s:hl('BarText'), s:hl('BarFileInfo'), l:edge)
+  let l:map.airline_warning = s:hl('BarWarning')
+  let l:map.airline_error = s:hl('BarError')
+  let l:map.airline_term = s:hl('BarText')
   return l:map
 endfunction
 
-let g:airline#themes#flat#palette = {
-      \ 'normal': s:mode(s:blue),
-      \ 'insert': s:mode(s:green),
-      \ 'visual': s:mode(s:mauve),
-      \ 'replace': s:mode(s:red),
-      \ 'commandline': s:mode(s:peach),
-      \ 'terminal': s:mode(s:green),
-      \ }
+" airline calls this whenever it loads the theme, including on ColorScheme
+function! airline#themes#flat#refresh() abort
+  let g:airline#themes#flat#palette = {
+        \ 'normal': s:mode('BarModeNormal'),
+        \ 'insert': s:mode('BarModeInsert'),
+        \ 'visual': s:mode('BarModeVisual'),
+        \ 'replace': s:mode('BarModeReplace'),
+        \ 'commandline': s:mode('BarModeCommand'),
+        \ 'terminal': s:mode('BarModeTerminal'),
+        \ }
 
-let s:grey = s:hl(s:overlay1)
-let g:airline#themes#flat#palette.inactive =
-      \ airline#themes#generate_color_map(s:grey, s:grey, s:grey)
+  let l:grey = s:hl('BarInactive')
+  let g:airline#themes#flat#palette.inactive =
+        \ airline#themes#generate_color_map(l:grey, l:grey, l:grey)
 
-let g:airline#themes#flat#palette.accents = {'red': s:hl(s:red)}
+  let g:airline#themes#flat#palette.accents = {'red': s:hl('BarError')}
 
-let s:active = s:hl(s:lavender, 'bold')
-let g:airline#themes#flat#palette.tabline = {
-      \ 'airline_tab': s:grey,
-      \ 'airline_tabsel': s:active,
-      \ 'airline_tabmod': s:hl(s:peach, 'bold'),
-      \ 'airline_tabmod_unsel': s:hl(s:peach),
-      \ 'airline_tabhid': s:grey,
-      \ 'airline_tabfill': s:grey,
-      \ 'airline_tabtype': s:grey,
-      \ 'airline_tablabel': s:grey,
-      \ 'airline_tab_right': s:grey,
-      \ 'airline_tabsel_right': s:hl(s:sky),
-      \ 'airline_tabmod_right': s:hl(s:peach),
-      \ 'airline_tabhid_right': s:grey,
-      \ 'airline_tablabel_right': s:grey,
-      \ }
+  let l:tab = s:hl('TabLabelInactive')
+  let l:modified = s:hl('TabLabelModified')
+  let g:airline#themes#flat#palette.tabline = {
+        \ 'airline_tab': l:tab,
+        \ 'airline_tabsel': s:hl('TabLabelActive'),
+        \ 'airline_tabmod': s:hl('TabLabelModifiedActive'),
+        \ 'airline_tabmod_unsel': l:modified,
+        \ 'airline_tabhid': l:tab,
+        \ 'airline_tabfill': l:tab,
+        \ 'airline_tabtype': l:tab,
+        \ 'airline_tablabel': l:tab,
+        \ 'airline_tab_right': l:tab,
+        \ 'airline_tabsel_right': s:hl('BarText'),
+        \ 'airline_tabmod_right': l:modified,
+        \ 'airline_tabhid_right': l:tab,
+        \ 'airline_tablabel_right': l:tab,
+        \ }
+endfunction
