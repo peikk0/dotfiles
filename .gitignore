@@ -1,13 +1,14 @@
 # local configs
+dunst/dunstrc.d/theme.conf
 fish/local.fish
 homebrew/Brewfile.local
 homebrew/Brewfile.lock.json
 nvim/lazy-lock.json
+sh/inc/*-local-*
 sway/wallpaper-dark
 sway/wallpaper-light
 swaylock/lock-bg-dark
 swaylock/lock-bg-light
-sh/inc/*-local-*
 
 # yazi packages
 yazi/flavors/
