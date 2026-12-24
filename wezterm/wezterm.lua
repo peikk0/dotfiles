@@ -4,7 +4,11 @@ local presentation = wezterm.plugin.require('https://gitlab.com/xarvex/presentat
 local tabline = wezterm.plugin.require('https://github.com/michaelbrusegard/tabline.wez')
 
 -- Colours are defined in theme.lua
-local theme = require('theme')('Catppuccin Mocha')
+-- wezterm reloads the config when the appearance changes. wezterm.gui is missing in the mux server.
+local system_appearance = wezterm.gui and wezterm.gui.get_appearance() or 'Dark'
+-- theme_mode is set with Leader D to override the system, nil follows it
+local appearance = wezterm.GLOBAL.theme_mode or system_appearance
+local theme = require('theme')(appearance:find('Light') and 'Catppuccin Latte' or 'Catppuccin Mocha')
 
 -- Convert a '#RRGGBB' colour to an 'rgba(r,g,b,a)' string
 local function with_alpha(hex, alpha)
@@ -155,6 +159,30 @@ wezterm.on('xarvex.presentation.deactivate', function(window)
     presenting[window:window_id()] = nil
 end)
 
+-- wezterm doesn't report appearance changes to applications (mode 2031), so do it for those known to
+-- understand the report: they then query the new colours. Local panes only.
+-- https://github.com/wezterm/wezterm/issues/6454
+local appearance_subscribers = { fish = true, nvim = true, opencode = true, tmux = true, yazi = true }
+
+wezterm.on('window-config-reloaded', function(window)
+    local current = wezterm.GLOBAL.theme_mode or window:get_appearance()
+    local key = 'appearance_' .. window:window_id()
+    if wezterm.GLOBAL[key] == current then
+        return
+    end
+    wezterm.GLOBAL[key] = current
+
+    local report = current:find('Light') and '\x1b[?997;2n' or '\x1b[?997;1n'
+    for _, tab in ipairs(window:mux_window():tabs()) do
+        for _, pane in ipairs(tab:panes()) do
+            local process = (pane:get_foreground_process_name() or ''):match('[^/]*$')
+            if appearance_subscribers[process] then
+                pane:send_text(report)
+            end
+        end
+    end
+end)
+
 -- Tab titles without backgrounds: number, separator, title
 wezterm.on('format-tab-title', function(tab, _, _, config, hover, max_width)
     -- Hide the tabs while presenting (the status bars stay)
@@ -190,6 +218,23 @@ wezterm.on('format-tab-title', function(tab, _, _, config, hover, max_width)
         { Text = number .. title .. zoom_suffix .. ' ' },
     }
 end)
+
+-- Cycle between following the system and forcing light or dark, the one unlike the system first so that
+-- the first press is visible
+local function cycle_theme_mode(window)
+    local system = window:get_appearance():find('Light') and 'Light' or 'Dark'
+    local other = system == 'Light' and 'Dark' or 'Light'
+    local mode = wezterm.GLOBAL.theme_mode
+    if not mode then
+        wezterm.GLOBAL.theme_mode = other
+    elseif mode ~= system then
+        wezterm.GLOBAL.theme_mode = system
+    else
+        wezterm.GLOBAL.theme_mode = nil
+    end
+    window:toast_notification('wezterm', 'Theme: ' .. (wezterm.GLOBAL.theme_mode or 'system'), nil, 2000)
+    wezterm.reload_configuration()
+end
 
 -- Build the config
 local config = wezterm.config_builder()
@@ -231,6 +276,7 @@ config.window_content_alignment = { horizontal = 'Center', vertical = 'Center' }
 -- Colours
 config.color_scheme = theme.scheme
 config.colors = {
+    indexed = theme.Indexed,
     compose_cursor = theme.ComposeCursor,
     copy_mode_active_highlight_bg = { Color = theme.CopyMatchActiveBackground },
     copy_mode_active_highlight_fg = { Color = theme.CopyMatchActiveText },
@@ -330,6 +376,7 @@ config.keys = (function()
                 wezterm.reload_configuration()
             end),
         },
+        { key = 'D', mods = 'LEADER|SHIFT', action = wezterm.action_callback(cycle_theme_mode) },
         { key = '{', mods = 'LEADER|SHIFT', action = act.RotatePanes('CounterClockwise') },
         { key = '}', mods = 'LEADER|SHIFT', action = act.RotatePanes('Clockwise') },
         { key = 'w', mods = 'LEADER', action = act.PaneSelect({ mode = 'SwapWithActive' }) },
