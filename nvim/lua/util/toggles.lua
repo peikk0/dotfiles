@@ -82,6 +82,22 @@ function M.setup()
             end,
         })
         :map('<Leader>uW')
+    Snacks.toggle
+        .new({
+            id = 'fade_inactive',
+            name = 'Fade Inactive Windows',
+            get = function()
+                return vim.g.vimade_running == 1
+            end,
+            set = function(state)
+                if state then
+                    vim.cmd.VimadeEnable()
+                else
+                    vim.cmd.VimadeDisable()
+                end
+            end,
+        })
+        :map('<Leader>uv')
 end
 
 return M
