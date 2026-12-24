@@ -3,35 +3,8 @@ local wezterm = require('wezterm')
 local presentation = wezterm.plugin.require('https://gitlab.com/xarvex/presentation.wez')
 local tabline = wezterm.plugin.require('https://github.com/michaelbrusegard/tabline.wez')
 
--- Catppuccin Mocha palette
-local mocha = {
-    rosewater = '#F5E0DC',
-    flamingo = '#F2CDCD',
-    pink = '#F5C2E7',
-    mauve = '#CBA6F7',
-    red = '#F38BA8',
-    maroon = '#EBA0AC',
-    peach = '#FAB387',
-    yellow = '#F9E2AF',
-    green = '#A6E3A1',
-    teal = '#94E2D5',
-    sky = '#89DCEB',
-    sapphire = '#74C7EC',
-    blue = '#89B4FA',
-    lavender = '#B4BEFE',
-    text = '#CDD6F4',
-    subtext1 = '#BAC2DE',
-    subtext0 = '#A6ADC8',
-    overlay2 = '#9399B2',
-    overlay1 = '#7F849C',
-    overlay0 = '#6C7086',
-    surface2 = '#585B70',
-    surface1 = '#45475A',
-    surface0 = '#313244',
-    base = '#1E1E2E',
-    mantle = '#181825',
-    crust = '#11111B',
-}
+-- Colours are defined in theme.lua
+local theme = require('theme')('Catppuccin Mocha')
 
 -- Convert a '#RRGGBB' colour to an 'rgba(r,g,b,a)' string
 local function with_alpha(hex, alpha)
@@ -189,12 +162,12 @@ wezterm.on('format-tab-title', function(tab, _, _, config, hover, max_width)
         return {}
     end
 
-    local fg = tab.is_active and mocha.mauve or hover and mocha.subtext1 or mocha.overlay1
+    local fg = tab.is_active and theme.TabActive or hover and theme.TabHover or theme.TabInactive
 
     -- Zoomed pane: show the zoom icon after the title, and recolour the tab if active
     local zoom_suffix = ''
     if tab.active_pane.is_zoomed then
-        fg = tab.is_active and mocha.peach or fg
+        fg = tab.is_active and theme.TabActiveZoomed or fg
         zoom_suffix = ' ' .. wezterm.nerdfonts.oct_zoom_in .. ' '
     end
 
@@ -241,43 +214,39 @@ config.window_frame = {
     font = font_with_fallbacks(fonts.regular, 'Regular'),
     font_size = font_size,
 
-    active_titlebar_bg = mocha.base,
-    active_titlebar_fg = mocha.blue,
-    inactive_titlebar_bg = mocha.base,
-    inactive_titlebar_fg = mocha.overlay0,
+    active_titlebar_bg = theme.TitlebarBackground,
+    active_titlebar_fg = theme.TitlebarActive,
+    inactive_titlebar_bg = theme.TitlebarBackground,
+    inactive_titlebar_fg = theme.TitlebarInactive,
 
     border_left_width = 0,
     border_right_width = 0,
     border_bottom_height = 0,
     border_top_height = 0,
-    border_left_color = mocha.base,
-    border_right_color = mocha.base,
-    border_bottom_color = mocha.base,
-    border_top_color = mocha.base,
 }
 config.window_padding = { left = '1cell', right = '1cell', top = '1cell', bottom = '1cell' }
 -- Split leftover pixels evenly around the terminal content
 config.window_content_alignment = { horizontal = 'Center', vertical = 'Center' }
 
 -- Colours
-config.color_scheme = 'Catppuccin Mocha'
+config.color_scheme = theme.scheme
 config.colors = {
-    compose_cursor = mocha.mauve,
-    copy_mode_active_highlight_bg = { Color = mocha.peach },
-    copy_mode_active_highlight_fg = { Color = mocha.crust },
-    copy_mode_inactive_highlight_bg = { Color = mocha.surface2 },
-    copy_mode_inactive_highlight_fg = { Color = mocha.text },
-    input_selector_label_bg = { Color = mocha.surface1 },
-    input_selector_label_fg = { Color = mocha.text },
-    launcher_label_bg = { Color = mocha.surface1 },
-    launcher_label_fg = { Color = mocha.text },
-    quick_select_label_bg = { Color = mocha.peach },
-    quick_select_label_fg = { Color = mocha.crust },
-    quick_select_match_bg = { Color = mocha.surface1 },
-    quick_select_match_fg = { Color = mocha.text },
+    compose_cursor = theme.ComposeCursor,
+    copy_mode_active_highlight_bg = { Color = theme.CopyMatchActiveBackground },
+    copy_mode_active_highlight_fg = { Color = theme.CopyMatchActiveText },
+    copy_mode_inactive_highlight_bg = { Color = theme.CopyMatchInactiveBackground },
+    copy_mode_inactive_highlight_fg = { Color = theme.CopyMatchInactiveText },
+    input_selector_label_bg = { Color = theme.LabelBackground },
+    input_selector_label_fg = { Color = theme.LabelText },
+    launcher_label_bg = { Color = theme.LabelBackground },
+    launcher_label_fg = { Color = theme.LabelText },
+    quick_select_label_bg = { Color = theme.QuickSelectLabelBackground },
+    quick_select_label_fg = { Color = theme.QuickSelectLabelText },
+    quick_select_match_bg = { Color = theme.QuickSelectMatchBackground },
+    quick_select_match_fg = { Color = theme.QuickSelectMatchText },
     tab_bar = {
         -- Same translucency as the window
-        background = with_alpha(mocha.base, config.window_background_opacity),
+        background = with_alpha(theme.BarBackground, config.window_background_opacity),
     },
 }
 
@@ -310,8 +279,8 @@ config.tab_max_width = 32
 config.use_fancy_tab_bar = false
 
 -- Command palette
-config.command_palette_bg_color = mocha.surface0
-config.command_palette_fg_color = mocha.text
+config.command_palette_bg_color = theme.PaletteBackground
+config.command_palette_fg_color = theme.PaletteText
 config.command_palette_font_size = font_size
 config.command_palette_rows = 10
 
@@ -465,7 +434,7 @@ local function status_colors(mode_colour)
     local bar_bg = config.colors.tab_bar.background
     return {
         a = { bg = bar_bg, fg = mode_colour },
-        b = { bg = bar_bg, fg = mocha.lavender },
+        b = { bg = bar_bg, fg = theme.BarWorkspace },
         c = { bg = bar_bg },
     }
 end
@@ -489,10 +458,10 @@ tabline.setup({
         tabs_enabled = false,
         theme = config.color_scheme,
         theme_overrides = {
-            copy_mode = status_colors(mocha.yellow),
-            normal_mode = status_colors(mocha.blue),
-            search_mode = status_colors(mocha.green),
-            prefix_mode = status_colors(mocha.mauve),
+            copy_mode = status_colors(theme.BarModeCopy),
+            normal_mode = status_colors(theme.BarModeNormal),
+            search_mode = status_colors(theme.BarModeSearch),
+            prefix_mode = status_colors(theme.BarModePrefix),
         },
     },
     sections = {
@@ -509,6 +478,6 @@ tabline.setup({
 local presentation_tabline = require('tabline.extensions.presentation')[1]
 presentation_tabline.sections.tabline_a = { '  ' .. wezterm.nerdfonts.md_presentation_play .. ' PRESENTING ' }
 presentation_tabline.sections.tabline_b = { { 'workspace', icon = wezterm.nerdfonts.md_view_dashboard } }
-presentation_tabline.theme = { a = { fg = mocha.teal } }
+presentation_tabline.theme = { a = { fg = theme.BarPresenting } }
 
 return config
