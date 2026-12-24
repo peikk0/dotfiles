@@ -1,2 +1,2 @@
-before-sleep 'swaylock -f'
-lock 'swaylock -f'
+before-sleep '~/.config/swaylock/lock.sh -f'
+lock '~/.config/swaylock/lock.sh -f'

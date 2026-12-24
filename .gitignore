@@ -3,8 +3,10 @@ fish/local.fish
 homebrew/Brewfile.local
 homebrew/Brewfile.lock.json
 nvim/lazy-lock.json
-sway/wallpaper
-swaylock/lock-bg
+sway/wallpaper-dark
+sway/wallpaper-light
+swaylock/lock-bg-dark
+swaylock/lock-bg-light
 sh/inc/*-local-*
 
 # yazi packages

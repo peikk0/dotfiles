@@ -1,12 +1,11 @@
-WALLPAPER = ../sway/wallpaper
-LOCK_BG = lock-bg
+LOCK_BGS = lock-bg-dark lock-bg-light
 
-all: $(LOCK_BG)
+all: $(LOCK_BGS)
 
-$(LOCK_BG): $(WALLPAPER)
-	magick $(WALLPAPER) -colorspace Gray -blur 0x8 $(LOCK_BG)
+lock-bg-%: ../sway/wallpaper-%
+	magick $< -colorspace Gray -blur 0x8 $@
 
 clean:
-	rm -f $(LOCK_BG)
+	rm -f $(LOCK_BGS)
 
 .PHONY: all clean
