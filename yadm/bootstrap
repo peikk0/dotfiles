@@ -203,4 +203,12 @@ if command -v fish >/dev/null 2>&1; then
   fish -c 'fisher update'
 fi
 
+# Darkman
+
+if [ "$(uname -s)" = 'Linux' ]; then
+  msg ' Linking darkman scripts...'
+  mkdir -pv "${XDG_DATA_HOME:-${HOME}/.local/share}/darkman"
+  ln -fsv "${XDG_CONFIG_HOME}/darkman/scripts"/* "${XDG_DATA_HOME:-${HOME}/.local/share}/darkman/"
+fi
+
 # vim:filetype=sh:tabstop=2:shiftwidth=2:fdm=marker:
