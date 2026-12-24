@@ -413,6 +413,7 @@ return {
         notifier = {
             enabled = true,
             level = vim.log.levels.INFO,
+            margin = { top = 1 }, -- clear the winbar: snacks only accounts for the tabline
         },
         picker = {
             enabled = true,
