@@ -63,25 +63,8 @@ return {
         vim.api.nvim_create_autocmd('FileType', {
             group = vim.api.nvim_create_augroup('tree-sitter-enable', { clear = true }),
             callback = function(args)
-                local lang = vim.treesitter.language.get_lang(args.match)
-                if not lang or not vim.treesitter.language.add(lang) then
-                    return
-                end
-
-                -- enable highlights if available
-                if vim.treesitter.query.get(lang, 'highlights') then
-                    vim.treesitter.start(args.buf)
-                end
-
-                -- enable indents if available
-                if vim.treesitter.query.get(lang, 'indents') then
-                    vim.bo[args.buf].indentexpr = require('nvim-treesitter').indentexpr
-                end
-
-                -- enable folds if available, until (and unless) an LSP provides better ones
-                if vim.treesitter.query.get(lang, 'folds') and vim.api.nvim_get_current_buf() == args.buf then
-                    require('util.folds').use_treesitter(vim.api.nvim_get_current_win())
-                end
+                -- folds are set on the current window, so only for the buffer it shows
+                require('util.treesitter').enable(args.buf, args.match, vim.api.nvim_get_current_win())
             end,
         })
     end,

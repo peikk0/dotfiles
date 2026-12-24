@@ -5,6 +5,7 @@ local M = {}
 M.diagnostics = { error = ' ', warn = ' ', info = ' ', hint = ' ' }
 
 -- winbar
+M.treesitter = '' -- also the parser update count
 M.modified = '●'
 M.line = ''
 M.column = ''
@@ -32,6 +33,6 @@ M.tests = { label = '', passed = '', failed = '' }
 M.lsp = ''
 M.done = ''
 M.spinner = { '⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏' }
-M.updates = { parsers = '', lazy = '󰒲', mason = '' }
+M.updates = { parsers = M.treesitter, lazy = '󰒲', mason = '' }
 
 return M

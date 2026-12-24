@@ -38,7 +38,7 @@ end
 
 local parsers_count = 0
 local parsers_stale = true -- the count is out of date
-local parsers_watcher ---@type uv.uv_fs_event_t?
+local parsers_watched = false
 
 ---@return integer
 local function count_parsers()
@@ -55,30 +55,14 @@ local function count_parsers()
     return count
 end
 
---- Count again on the next call after any :TS command or plugin update. The User TSUpdate event
---- fires when they start, and they write a parser's revision file when it is installed.
-local function watch_parsers()
-    local function invalidate()
-        parsers_stale = true
-    end
-    vim.api.nvim_create_autocmd('User', {
-        group = vim.api.nvim_create_augroup('updates_parsers', { clear = true }),
-        pattern = 'TSUpdate',
-        callback = invalidate,
-    })
-    parsers_watcher = assert(vim.uv.new_fs_event())
-    parsers_watcher:start(
-        require('nvim-treesitter.config').get_install_dir('parser-info'),
-        {},
-        vim.schedule_wrap(invalidate)
-    )
-end
-
 --- Installed parsers older than the revision nvim-treesitter expects, as after updating the plugin
 ---@return integer
 function M.parsers()
-    if not parsers_watcher then
-        watch_parsers()
+    if not parsers_watched then
+        parsers_watched = true
+        require('util.treesitter').on_parsers_change(function()
+            parsers_stale = true
+        end)
     end
     if parsers_stale then
         parsers_stale = false
