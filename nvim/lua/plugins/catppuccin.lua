@@ -33,6 +33,53 @@ return {
                 hls['SnacksIndent' .. i] = { fg = blend(c, C.base, 0.6) }
                 hls['SnacksIndentScope' .. i] = { fg = c }
             end
+            -- the lualine theme and components (util/lualine/) use these, all on the bar background
+            local bars = {
+                BarModeNormal = { fg = C.blue, style = { 'bold' } },
+                BarModeInsert = { fg = C.green, style = { 'bold' } },
+                BarModeVisual = { fg = C.mauve, style = { 'bold' } },
+                BarModeReplace = { fg = C.red, style = { 'bold' } },
+                BarModeCommand = { fg = C.peach, style = { 'bold' } },
+                BarModeTerminal = { fg = C.green, style = { 'bold' } },
+                BarText = { fg = C.text },
+                BarSecondary = { fg = C.sapphire },
+                BarInactive = { fg = C.overlay1 }, -- not bold, even for the mode
+
+                StatuslineProject = { fg = C.sapphire },
+                StatuslineBranch = { fg = C.sky },
+                StatuslineGitState = { fg = C.peach, style = { 'bold' } },
+                StatuslineGitConflicted = { fg = C.red },
+                StatuslineGitStashed = { fg = C.lavender },
+                StatuslineGitDeleted = { fg = C.red },
+                StatuslineGitRenamed = { fg = C.mauve },
+                StatuslineGitModified = { fg = C.yellow },
+                StatuslineGitStaged = { fg = C.green },
+                StatuslineGitUntracked = { fg = C.sky },
+                StatuslineGitAhead = { fg = C.teal },
+                StatuslineGitBehind = { fg = C.peach },
+                StatuslineGitDiverged = { fg = C.maroon },
+                StatuslineDebug = { fg = C.peach },
+                StatuslineTests = { fg = C.mauve },
+                StatuslineTestsPassed = { fg = C.green },
+                StatuslineTestsFailed = { fg = C.red },
+                StatuslineTestsRunning = { fg = C.yellow },
+                StatuslineLsp = { fg = C.sapphire },
+                StatuslineUpdates = { fg = C.peach }, -- not bold, unlike the mode
+
+                -- the winbar, left to right. A gradient: blue to sapphire on the left, teal back to blue
+                -- on the right
+                WinbarPath = { fg = C.blue },
+                WinbarCrumbSep = { fg = C.overlay2 },
+                WinbarFileInfo = { fg = C.teal },
+                WinbarTreesitterActive = { fg = C.teal },
+                WinbarTreesitterOff = { fg = C.overlay1 },
+                WinbarTreesitterMissing = { fg = C.peach },
+                WinbarFiletype = { fg = C.sky },
+                WinbarPosition = { fg = C.blue }, -- not bold, unlike the mode
+            }
+            for name, hl in pairs(bars) do
+                hls[name] = vim.tbl_extend('error', hl, { bg = C.mantle })
+            end
             -- breadcrumbs separator in the winbar, dimmer than the default
             hls.NavicSeparator = { fg = C.overlay2, bg = C.mantle }
             -- tab labels, see util/lualine/tabline.lua

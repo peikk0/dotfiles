@@ -28,21 +28,20 @@ return {
     event = 'VeryLazy',
     dependencies = { 'nvim-tree/nvim-web-devicons', 'SmiteshP/nvim-navic' },
     opts = function()
-        local c = require('catppuccin.palettes').get_palette()
         local statusline = require('util.lualine.statusline')
         local winbar = require('util.lualine.winbar')
 
         return {
             options = {
-                theme = statusline.theme(c),
+                theme = statusline.theme,
                 component_separators = { left = '', right = '' },
                 section_separators = { left = '', right = '' },
                 globalstatus = true,
                 disabled_filetypes = { winbar = no_winbar },
             },
-            sections = statusline.sections(c),
-            winbar = winbar.sections(c, true),
-            inactive_winbar = winbar.sections(c, false),
+            sections = statusline.sections(),
+            winbar = winbar.sections(true),
+            inactive_winbar = winbar.sections(false),
             tabline = {
                 lualine_c = {
                     {

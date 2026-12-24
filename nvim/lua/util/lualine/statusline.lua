@@ -1,29 +1,22 @@
--- Content of the statusline (lualine sections) and the colours of both bars, see plugins/lualine.lua
+-- Content of the statusline (lualine sections) and the lualine theme of both bars, see plugins/lualine.lua
 local symbols = require('util.lualine.symbols')
 
 local M = {}
 
--- Flat theme: no section backgrounds.
----@param c table catppuccin palette
-function M.theme(c)
-    local function mode(colour)
-        return {
-            a = { fg = colour, bg = c.mantle, gui = 'bold' },
-            b = { fg = c.sapphire, bg = c.mantle },
-            c = { fg = c.text, bg = c.mantle },
-        }
-    end
-    local grey = { fg = c.overlay1, bg = c.mantle, gui = '' }
-    return {
-        normal = mode(c.blue),
-        insert = mode(c.green),
-        visual = mode(c.mauve),
-        replace = mode(c.red),
-        command = mode(c.peach),
-        terminal = mode(c.green),
-        inactive = { a = grey, b = grey, c = grey },
-    }
+-- Flat theme: no section backgrounds. Colours are highlight groups, set by the colorscheme config
+local function mode(group)
+    return { a = group, b = 'BarSecondary', c = 'BarText' }
 end
+
+M.theme = {
+    normal = mode('BarModeNormal'),
+    insert = mode('BarModeInsert'),
+    visual = mode('BarModeVisual'),
+    replace = mode('BarModeReplace'),
+    command = mode('BarModeCommand'),
+    terminal = mode('BarModeTerminal'),
+    inactive = { a = 'BarInactive', b = 'BarInactive', c = 'BarInactive' },
+}
 
 --- The repository root of the focused window's directory, or that directory outside a repository
 local function project()
@@ -58,13 +51,13 @@ local function git_status(key)
     return status and status[key] or 0
 end
 
--- The repository status, with the symbols, colours and order of the starship prompt
-local function git_counts(c)
-    -- ahead and behind are both maroon when the branches have diverged
-    local function diverged_or(colour)
+-- The repository status, with the symbols and order of the starship prompt
+local function git_counts()
+    -- ahead and behind look the same when the branches have diverged
+    local function diverged_or(group)
         return function()
             local diverged = git_status('ahead') > 0 and git_status('behind') > 0
-            return { fg = diverged and c.maroon or colour }
+            return diverged and 'StatuslineGitDiverged' or group
         end
     end
 
@@ -79,19 +72,19 @@ local function git_counts(c)
         end, {
             icon = symbols.git[key],
             padding = compact,
-            color = type(colour) == 'function' and colour or { fg = colour },
+            color = colour,
             on_click = open_picker,
         })
     end, {
-        { 'conflicted', c.red },
-        { 'stashed', c.lavender },
-        { 'deleted', c.red },
-        { 'renamed', c.mauve },
-        { 'modified', c.yellow },
-        { 'staged', c.green },
-        { 'untracked', c.sky },
-        { 'ahead', diverged_or(c.teal) },
-        { 'behind', diverged_or(c.peach) },
+        { 'conflicted', 'StatuslineGitConflicted' },
+        { 'stashed', 'StatuslineGitStashed' },
+        { 'deleted', 'StatuslineGitDeleted' },
+        { 'renamed', 'StatuslineGitRenamed' },
+        { 'modified', 'StatuslineGitModified' },
+        { 'staged', 'StatuslineGitStaged' },
+        { 'untracked', 'StatuslineGitUntracked' },
+        { 'ahead', diverged_or('StatuslineGitAhead') },
+        { 'behind', diverged_or('StatuslineGitBehind') },
     })
 end
 
@@ -130,7 +123,7 @@ local function test_totals()
 end
 
 -- Test results of the project: passed, failed and running
-local function test_counts(c)
+local function test_counts()
     local function toggle_summary()
         require('neotest').summary.toggle()
     end
@@ -141,7 +134,7 @@ local function test_counts(c)
             local any = totals.passed + totals.failed + totals.running > 0
             return any and symbols.tests.label or ''
         end,
-        color = { fg = c.mauve },
+        color = 'StatuslineTests',
         on_click = toggle_summary,
     }
 
@@ -158,21 +151,21 @@ local function test_counts(c)
 
     return {
         label,
-        count('passed', { icon = symbols.tests.passed, color = { fg = c.green } }),
-        count('failed', { icon = symbols.tests.failed, color = { fg = c.red } }),
-        count('running', { color = { fg = c.yellow } }, spinner),
+        count('passed', { icon = symbols.tests.passed, color = 'StatuslineTestsPassed' }),
+        count('failed', { icon = symbols.tests.failed, color = 'StatuslineTestsFailed' }),
+        count('running', { color = 'StatuslineTestsRunning' }, spinner),
     }
 end
 
 -- Pending plugin and tool updates
-local function update_counts(c)
+local function update_counts()
     return vim.tbl_map(function(item)
         local name, command = item[1], item[2]
         return counter(function()
             return require('util.lualine.updates')[name]()
         end, {
             icon = symbols.updates[name],
-            color = { fg = c.peach, gui = '' }, -- not bold, unlike the mode
+            color = 'StatuslineUpdates',
             on_click = function()
                 vim.cmd[command]()
             end,
@@ -181,27 +174,26 @@ local function update_counts(c)
 end
 
 -- The statusline is global: it describes the editor and the project of the focused window
----@param c table catppuccin palette
-function M.sections(c)
+function M.sections()
     return {
         lualine_a = { { 'mode', icon = symbols.neovim } },
         lualine_b = vim.list_extend({
-            { project, color = { fg = c.sapphire } },
+            { project, color = 'StatuslineProject' },
             {
                 'branch',
                 icon = symbols.branch,
-                color = { fg = c.sky },
+                color = 'StatuslineBranch',
                 padding = { left = 1, right = 2 },
                 on_click = function()
                     vim.cmd.Neogit()
                 end,
             },
-            { git_state, color = { fg = c.peach, gui = 'bold' }, padding = { left = 0, right = 1 } },
-        }, git_counts(c)),
+            { git_state, color = 'StatuslineGitState', padding = { left = 0, right = 1 } },
+        }, git_counts()),
         lualine_c = {},
         lualine_x = vim.list_extend({
-            { debug_status, icon = symbols.debug, color = { fg = c.peach } },
-        }, test_counts(c)),
+            { debug_status, icon = symbols.debug, color = 'StatuslineDebug' },
+        }, test_counts()),
         lualine_y = {
             {
                 'diagnostics',
@@ -215,14 +207,14 @@ function M.sections(c)
             {
                 'lsp_status',
                 icon = symbols.lsp,
-                color = { fg = c.sapphire },
+                color = 'StatuslineLsp',
                 symbols = {
                     done = symbols.done,
                     spinner = symbols.spinner,
                 },
             },
         },
-        lualine_z = update_counts(c),
+        lualine_z = update_counts(),
     }
 end
 

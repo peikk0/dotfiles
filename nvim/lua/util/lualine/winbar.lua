@@ -52,10 +52,13 @@ local function treesitter_status()
 end
 
 --- Whether treesitter is in use: click to toggle the syntax tree, or to install the missing parser
----@param c table catppuccin palette
 ---@param active boolean
-local function treesitter(c, active)
-    local colours = { active = c.teal, off = c.overlay1, missing = c.peach }
+local function treesitter(active)
+    local colours = {
+        active = 'WinbarTreesitterActive',
+        off = 'WinbarTreesitterOff',
+        missing = 'WinbarTreesitterMissing',
+    }
     return {
         function()
             return treesitter_status() == 'missing' and symbols.treesitter .. ' +' or symbols.treesitter
@@ -64,7 +67,7 @@ local function treesitter(c, active)
             return treesitter_status() ~= nil
         end,
         color = active and function()
-            return { fg = colours[treesitter_status()] }
+            return colours[treesitter_status()]
         end or nil,
         on_click = function()
             focus_clicked_window()
@@ -78,21 +81,19 @@ local function treesitter(c, active)
     }
 end
 
--- The winbar describes a window and its file. Its colours are a gradient: blue to sapphire on
--- the left, teal back to blue on the right. Inactive windows set no colours,
+-- The winbar describes a window and its file. Inactive windows set no colours,
 -- so the grey of the theme applies
----@param c table catppuccin palette
 ---@param active boolean whether it is the winbar of the focused window
-function M.sections(c, active)
-    local function colour(fg)
-        return active and { fg = fg } or nil
+function M.sections(active)
+    local function colour(group)
+        return active and group or nil
     end
-    local teal = colour(c.teal)
+    local file_info = colour('WinbarFileInfo')
 
     local breadcrumbs = {
         'navic',
         navic_opts = { highlight = active, separator = ' › ' }, -- icons coloured by kind
-        color = colour(c.overlay2), -- the leading separator, navic colours the rest
+        color = colour('WinbarCrumbSep'), -- the leading separator, navic colours the rest
         padding = { left = 0, right = 1 }, -- the file name already ends with a space
         fmt = function(location)
             return location ~= '' and '› ' .. location or ''
@@ -105,10 +106,10 @@ function M.sections(c, active)
     local right = {
         { 'diagnostics', symbols = symbols.diagnostics, colored = active },
         { 'diff', symbols = symbols.diff, colored = active, on_click = open_file_diff },
-        { 'encoding', show_bomb = true, color = teal },
-        { 'fileformat', symbols = symbols.fileformat, color = teal },
-        treesitter(c, active),
-        { 'filetype', colored = active, color = colour(c.sky), on_click = pick_filetype },
+        { 'encoding', show_bomb = true, color = file_info },
+        { 'fileformat', symbols = symbols.fileformat, color = file_info },
+        treesitter(active),
+        { 'filetype', colored = active, color = colour('WinbarFiletype'), on_click = pick_filetype },
     }
 
     return {
@@ -125,7 +126,7 @@ function M.sections(c, active)
                 'filename',
                 path = 1,
                 symbols = { modified = symbols.modified },
-                color = colour(c.blue),
+                color = colour('WinbarPath'),
                 padding = { left = 0, right = 1 }, -- the icon already ends with a space
             },
             breadcrumbs,
@@ -138,7 +139,7 @@ function M.sections(c, active)
                 function()
                     return symbols.line .. '%-3l ' .. symbols.column .. '%-2v'
                 end,
-                color = active and { fg = c.blue, gui = '' } or nil,
+                color = colour('WinbarPosition'),
             },
         },
     }
