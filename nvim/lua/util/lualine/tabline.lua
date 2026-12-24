@@ -1,5 +1,5 @@
 -- Tab pages as flat labels (a lualine tabline component)
--- The TabLabel* highlight groups are set in plugins/catppuccin.lua. The groups used here have
+-- The MyTabLabel* highlight groups are set in plugins/catppuccin.lua. The groups used here have
 -- no background, so the tabline one shows through
 local symbols = require('util.lualine.symbols')
 
@@ -66,7 +66,7 @@ function M.render()
     local parts = {}
     for i, tab in ipairs(tabs) do
         -- number and name share one colour, the icon and statuses keep their own
-        local text = tab == current and 'TabLabelActive' or 'TabLabelInactive'
+        local text = tab == current and 'MyTabLabelActive' or 'MyTabLabelInactive'
         local buf, name = bufs[i], names[i]
         local icon, icon_group = devicons.get_icon(name, nil, { default = true })
 
@@ -86,7 +86,7 @@ function M.render()
             hl(text, ' ' .. name:gsub('%%', '%%%%')),
         }
         if vim.bo[buf].modified then
-            label[#label + 1] = hl('TabLabelModified', ' ' .. symbols.modified)
+            label[#label + 1] = hl('MyTabLabelModified', ' ' .. symbols.modified)
         end
         local counts = vim.diagnostic.count(buf)
         for _, severity in ipairs(severities) do

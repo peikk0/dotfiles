@@ -4,7 +4,7 @@ local paths = require('util.paths')
 --- The default header, with a left to right gradient (colours in plugins/catppuccin.lua)
 local function header(self)
     local steps = 0
-    while vim.fn.hlexists('DashboardLogo' .. steps + 1) == 1 do
+    while vim.fn.hlexists('MyDashboardLogo' .. steps + 1) == 1 do
         steps = steps + 1
     end
     steps = math.max(steps, 1)
@@ -17,7 +17,7 @@ local function header(self)
     for _, line in ipairs(lines) do
         for i = 1, steps do
             local from, to = math.floor((i - 1) * width / steps), math.floor(i * width / steps)
-            text[#text + 1] = { vim.fn.strcharpart(line, from, to - from), hl = 'DashboardLogo' .. i }
+            text[#text + 1] = { vim.fn.strcharpart(line, from, to - from), hl = 'MyDashboardLogo' .. i }
         end
         text[#text + 1] = { '\n' }
     end

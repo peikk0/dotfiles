@@ -55,9 +55,9 @@ end
 ---@param active boolean
 local function treesitter(active)
     local colours = {
-        active = 'WinbarTreesitterActive',
-        off = 'WinbarTreesitterOff',
-        missing = 'WinbarTreesitterMissing',
+        active = 'MyWinbarTreesitterActive',
+        off = 'MyWinbarTreesitterOff',
+        missing = 'MyWinbarTreesitterMissing',
     }
     return {
         function()
@@ -88,12 +88,12 @@ function M.sections(active)
     local function colour(group)
         return active and group or nil
     end
-    local file_info = colour('WinbarFileInfo')
+    local file_info = colour('MyWinbarFileInfo')
 
     local breadcrumbs = {
         'navic',
         navic_opts = { highlight = active, separator = ' › ' }, -- icons coloured by kind
-        color = colour('WinbarCrumbSep'), -- the leading separator, navic colours the rest
+        color = colour('MyWinbarCrumbSep'), -- the leading separator, navic colours the rest
         padding = { left = 0, right = 1 }, -- the file name already ends with a space
         fmt = function(location)
             return location ~= '' and '› ' .. location or ''
@@ -109,7 +109,7 @@ function M.sections(active)
         { 'encoding', show_bomb = true, color = file_info },
         { 'fileformat', symbols = symbols.fileformat, color = file_info },
         treesitter(active),
-        { 'filetype', colored = active, color = colour('WinbarFiletype'), on_click = pick_filetype },
+        { 'filetype', colored = active, color = colour('MyWinbarFiletype'), on_click = pick_filetype },
     }
 
     return {
@@ -126,7 +126,7 @@ function M.sections(active)
                 'filename',
                 path = 1,
                 symbols = { modified = symbols.modified },
-                color = colour('WinbarPath'),
+                color = colour('MyWinbarPath'),
                 padding = { left = 0, right = 1 }, -- the icon already ends with a space
             },
             breadcrumbs,
@@ -139,7 +139,7 @@ function M.sections(active)
                 function()
                     return symbols.line .. '%-3l ' .. symbols.column .. '%-2v'
                 end,
-                color = colour('WinbarPosition'),
+                color = colour('MyWinbarPosition'),
             },
         },
     }

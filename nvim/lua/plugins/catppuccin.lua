@@ -35,47 +35,47 @@ return {
             end
             -- the lualine theme and components (util/lualine/) use these, all on the bar background
             local bars = {
-                BarModeNormal = { fg = C.blue, style = { 'bold' } },
-                BarModeInsert = { fg = C.green, style = { 'bold' } },
-                BarModeVisual = { fg = C.mauve, style = { 'bold' } },
-                BarModeReplace = { fg = C.red, style = { 'bold' } },
-                BarModeCommand = { fg = C.peach, style = { 'bold' } },
-                BarModeTerminal = { fg = C.green, style = { 'bold' } },
-                BarText = { fg = C.text },
-                BarSecondary = { fg = C.sapphire },
-                BarInactive = { fg = C.overlay1 }, -- not bold, even for the mode
+                MyBarModeNormal = { fg = C.blue, style = { 'bold' } },
+                MyBarModeInsert = { fg = C.green, style = { 'bold' } },
+                MyBarModeVisual = { fg = C.mauve, style = { 'bold' } },
+                MyBarModeReplace = { fg = C.red, style = { 'bold' } },
+                MyBarModeCommand = { fg = C.peach, style = { 'bold' } },
+                MyBarModeTerminal = { fg = C.green, style = { 'bold' } },
+                MyBarText = { fg = C.text },
+                MyBarSecondary = { fg = C.sapphire },
+                MyBarInactive = { fg = C.overlay1 }, -- not bold, even for the mode
 
-                StatuslineProject = { fg = C.sapphire },
-                StatuslineBranch = { fg = C.sky },
-                StatuslineGitState = { fg = C.peach, style = { 'bold' } },
-                StatuslineGitConflicted = { fg = C.red },
-                StatuslineGitStashed = { fg = C.lavender },
-                StatuslineGitDeleted = { fg = C.red },
-                StatuslineGitRenamed = { fg = C.mauve },
-                StatuslineGitModified = { fg = C.yellow },
-                StatuslineGitStaged = { fg = C.green },
-                StatuslineGitUntracked = { fg = C.sky },
-                StatuslineGitAhead = { fg = C.teal },
-                StatuslineGitBehind = { fg = C.peach },
-                StatuslineGitDiverged = { fg = C.maroon },
-                StatuslineDebug = { fg = C.peach },
-                StatuslineTests = { fg = C.mauve },
-                StatuslineTestsPassed = { fg = C.green },
-                StatuslineTestsFailed = { fg = C.red },
-                StatuslineTestsRunning = { fg = C.yellow },
-                StatuslineLsp = { fg = C.sapphire },
-                StatuslineUpdates = { fg = C.peach }, -- not bold, unlike the mode
+                MyStatuslineProject = { fg = C.sapphire },
+                MyStatuslineBranch = { fg = C.sky },
+                MyStatuslineGitState = { fg = C.peach, style = { 'bold' } },
+                MyStatuslineGitConflicted = { fg = C.red },
+                MyStatuslineGitStashed = { fg = C.lavender },
+                MyStatuslineGitDeleted = { fg = C.red },
+                MyStatuslineGitRenamed = { fg = C.mauve },
+                MyStatuslineGitModified = { fg = C.yellow },
+                MyStatuslineGitStaged = { fg = C.green },
+                MyStatuslineGitUntracked = { fg = C.sky },
+                MyStatuslineGitAhead = { fg = C.teal },
+                MyStatuslineGitBehind = { fg = C.peach },
+                MyStatuslineGitDiverged = { fg = C.maroon },
+                MyStatuslineDebug = { fg = C.peach },
+                MyStatuslineTests = { fg = C.mauve },
+                MyStatuslineTestsPassed = { fg = C.green },
+                MyStatuslineTestsFailed = { fg = C.red },
+                MyStatuslineTestsRunning = { fg = C.yellow },
+                MyStatuslineLsp = { fg = C.sapphire },
+                MyStatuslineUpdates = { fg = C.peach }, -- not bold, unlike the mode
 
                 -- the winbar, left to right. A gradient: blue to sapphire on the left, teal back to blue
                 -- on the right
-                WinbarPath = { fg = C.blue },
-                WinbarCrumbSep = { fg = C.overlay2 },
-                WinbarFileInfo = { fg = C.teal },
-                WinbarTreesitterActive = { fg = C.teal },
-                WinbarTreesitterOff = { fg = C.overlay1 },
-                WinbarTreesitterMissing = { fg = C.peach },
-                WinbarFiletype = { fg = C.sky },
-                WinbarPosition = { fg = C.blue }, -- not bold, unlike the mode
+                MyWinbarPath = { fg = C.blue },
+                MyWinbarCrumbSep = { fg = C.overlay2 },
+                MyWinbarFileInfo = { fg = C.teal },
+                MyWinbarTreesitterActive = { fg = C.teal },
+                MyWinbarTreesitterOff = { fg = C.overlay1 },
+                MyWinbarTreesitterMissing = { fg = C.peach },
+                MyWinbarFiletype = { fg = C.sky },
+                MyWinbarPosition = { fg = C.blue }, -- not bold, unlike the mode
             }
             for name, hl in pairs(bars) do
                 hls[name] = vim.tbl_extend('error', hl, { bg = C.mantle })
@@ -83,17 +83,17 @@ return {
             -- breadcrumbs separator in the winbar, dimmer than the default
             hls.NavicSeparator = { fg = C.overlay2, bg = C.mantle }
             -- tab labels, see util/lualine/tabline.lua
-            hls.TabLabelActive = { fg = C.lavender, style = { 'bold' } }
-            hls.TabLabelInactive = { fg = C.overlay1 }
-            hls.TabLabelModified = { fg = C.peach }
+            hls.MyTabLabelActive = { fg = C.lavender, style = { 'bold' } }
+            hls.MyTabLabelInactive = { fg = C.overlay1 }
+            hls.MyTabLabelModified = { fg = C.peach }
             -- dashboard logo gradient, left to right, with 4 steps between each colour
             local stops = { C.blue, C.sapphire, C.sky, C.teal, C.green }
             for i = 1, #stops - 1 do
                 for step = 0, 3 do
-                    hls['DashboardLogo' .. (i - 1) * 4 + step + 1] = { fg = blend(stops[i + 1], stops[i], step / 4) }
+                    hls['MyDashboardLogo' .. (i - 1) * 4 + step + 1] = { fg = blend(stops[i + 1], stops[i], step / 4) }
                 end
             end
-            hls['DashboardLogo' .. (#stops - 1) * 4 + 1] = { fg = stops[#stops] }
+            hls['MyDashboardLogo' .. (#stops - 1) * 4 + 1] = { fg = stops[#stops] }
             return hls
         end,
     },

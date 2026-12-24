@@ -5,17 +5,17 @@ local M = {}
 
 -- Flat theme: no section backgrounds. Colours are highlight groups, set by the colorscheme config
 local function mode(group)
-    return { a = group, b = 'BarSecondary', c = 'BarText' }
+    return { a = group, b = 'MyBarSecondary', c = 'MyBarText' }
 end
 
 M.theme = {
-    normal = mode('BarModeNormal'),
-    insert = mode('BarModeInsert'),
-    visual = mode('BarModeVisual'),
-    replace = mode('BarModeReplace'),
-    command = mode('BarModeCommand'),
-    terminal = mode('BarModeTerminal'),
-    inactive = { a = 'BarInactive', b = 'BarInactive', c = 'BarInactive' },
+    normal = mode('MyBarModeNormal'),
+    insert = mode('MyBarModeInsert'),
+    visual = mode('MyBarModeVisual'),
+    replace = mode('MyBarModeReplace'),
+    command = mode('MyBarModeCommand'),
+    terminal = mode('MyBarModeTerminal'),
+    inactive = { a = 'MyBarInactive', b = 'MyBarInactive', c = 'MyBarInactive' },
 }
 
 --- The repository root of the focused window's directory, or that directory outside a repository
@@ -57,7 +57,7 @@ local function git_counts()
     local function diverged_or(group)
         return function()
             local diverged = git_status('ahead') > 0 and git_status('behind') > 0
-            return diverged and 'StatuslineGitDiverged' or group
+            return diverged and 'MyStatuslineGitDiverged' or group
         end
     end
 
@@ -76,15 +76,15 @@ local function git_counts()
             on_click = open_picker,
         })
     end, {
-        { 'conflicted', 'StatuslineGitConflicted' },
-        { 'stashed', 'StatuslineGitStashed' },
-        { 'deleted', 'StatuslineGitDeleted' },
-        { 'renamed', 'StatuslineGitRenamed' },
-        { 'modified', 'StatuslineGitModified' },
-        { 'staged', 'StatuslineGitStaged' },
-        { 'untracked', 'StatuslineGitUntracked' },
-        { 'ahead', diverged_or('StatuslineGitAhead') },
-        { 'behind', diverged_or('StatuslineGitBehind') },
+        { 'conflicted', 'MyStatuslineGitConflicted' },
+        { 'stashed', 'MyStatuslineGitStashed' },
+        { 'deleted', 'MyStatuslineGitDeleted' },
+        { 'renamed', 'MyStatuslineGitRenamed' },
+        { 'modified', 'MyStatuslineGitModified' },
+        { 'staged', 'MyStatuslineGitStaged' },
+        { 'untracked', 'MyStatuslineGitUntracked' },
+        { 'ahead', diverged_or('MyStatuslineGitAhead') },
+        { 'behind', diverged_or('MyStatuslineGitBehind') },
     })
 end
 
@@ -134,7 +134,7 @@ local function test_counts()
             local any = totals.passed + totals.failed + totals.running > 0
             return any and symbols.tests.label or ''
         end,
-        color = 'StatuslineTests',
+        color = 'MyStatuslineTests',
         on_click = toggle_summary,
     }
 
@@ -151,9 +151,9 @@ local function test_counts()
 
     return {
         label,
-        count('passed', { icon = symbols.tests.passed, color = 'StatuslineTestsPassed' }),
-        count('failed', { icon = symbols.tests.failed, color = 'StatuslineTestsFailed' }),
-        count('running', { color = 'StatuslineTestsRunning' }, spinner),
+        count('passed', { icon = symbols.tests.passed, color = 'MyStatuslineTestsPassed' }),
+        count('failed', { icon = symbols.tests.failed, color = 'MyStatuslineTestsFailed' }),
+        count('running', { color = 'MyStatuslineTestsRunning' }, spinner),
     }
 end
 
@@ -165,7 +165,7 @@ local function update_counts()
             return require('util.lualine.updates')[name]()
         end, {
             icon = symbols.updates[name],
-            color = 'StatuslineUpdates',
+            color = 'MyStatuslineUpdates',
             on_click = function()
                 vim.cmd[command]()
             end,
@@ -178,21 +178,21 @@ function M.sections()
     return {
         lualine_a = { { 'mode', icon = symbols.neovim } },
         lualine_b = vim.list_extend({
-            { project, color = 'StatuslineProject' },
+            { project, color = 'MyStatuslineProject' },
             {
                 'branch',
                 icon = symbols.branch,
-                color = 'StatuslineBranch',
+                color = 'MyStatuslineBranch',
                 padding = { left = 1, right = 2 },
                 on_click = function()
                     vim.cmd.Neogit()
                 end,
             },
-            { git_state, color = 'StatuslineGitState', padding = { left = 0, right = 1 } },
+            { git_state, color = 'MyStatuslineGitState', padding = { left = 0, right = 1 } },
         }, git_counts()),
         lualine_c = {},
         lualine_x = vim.list_extend({
-            { debug_status, icon = symbols.debug, color = 'StatuslineDebug' },
+            { debug_status, icon = symbols.debug, color = 'MyStatuslineDebug' },
         }, test_counts()),
         lualine_y = {
             {
@@ -207,7 +207,7 @@ function M.sections()
             {
                 'lsp_status',
                 icon = symbols.lsp,
-                color = 'StatuslineLsp',
+                color = 'MyStatuslineLsp',
                 symbols = {
                     done = symbols.done,
                     spinner = symbols.spinner,
