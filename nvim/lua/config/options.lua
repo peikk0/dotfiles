@@ -27,8 +27,8 @@ vim.opt.guicursor = '' -- disable cursor shape changes
 vim.opt.cursorline = true
 vim.opt.number = true
 vim.opt.relativenumber = true
-vim.opt.pumborder = 'rounded'
-vim.opt.winborder = 'rounded'
+vim.opt.pumborder = 'single'
+vim.opt.winborder = 'single'
 
 -- Text display
 
