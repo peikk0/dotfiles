@@ -1,0 +1,95 @@
+# name: 'Catppuccin Mocha Nvim'
+# Catppuccin Mocha (Latte when light), highlighting like catppuccin/nvim
+# url: 'https://github.com/catppuccin/fish'
+
+[light]
+# preferred_background: eff1f5
+fish_color_normal 4c4f69  # text: default text
+fish_color_command 1e66f5  # blue: commands
+fish_color_builtin fe640b  # peach: builtins, such as set
+fish_color_param 4c4f69  # text: arguments
+fish_color_keyword 8839ef --italics  # mauve: keywords, such as if and function
+fish_color_quote 40a02b  # green: quoted strings
+fish_color_redirection 04a5e5  # sky: redirections, such as >
+fish_color_end 04a5e5  # sky: separators: ; & and pipes
+fish_color_comment 7c7f93 --italics  # overlay2: comments
+fish_color_error d20f39  # red: syntax errors
+fish_color_gray 9ca0b0  # overlay0: muted text
+fish_color_selection --background=ccd0da  # surface0: selected text in vi visual mode
+fish_color_search_match --background=ccd0da  # surface0: history search matches
+fish_color_option e64553  # maroon: options, such as -n
+fish_color_operator ea76cb  # pink: variables and expansions, such as $ * ~
+fish_color_escape ea76cb  # pink: escapes, such as \n
+fish_color_autosuggestion 9ca0b0  # overlay0: suggestions as you type
+fish_color_cancel d20f39  # red: ^C marker on a cancelled line
+fish_color_cwd df8e1d  # yellow: directory in the prompt
+fish_color_user 179299  # teal: user in the prompt
+fish_color_host 1e66f5  # blue: host in the prompt
+fish_color_host_remote 40a02b  # green: host in the prompt over SSH
+fish_color_status d20f39  # red: exit status in the prompt
+fish_pager_color_progress 9ca0b0  # overlay0: completion menu, progress line at the bottom
+fish_pager_color_prefix ea76cb  # pink: completion menu, the part already typed
+fish_pager_color_completion 4c4f69  # text: completion menu, completions
+fish_pager_color_description 9ca0b0  # overlay0: completion menu, descriptions
+
+[dark]
+# preferred_background: 1e1e2e
+fish_color_normal cdd6f4  # text: default text
+fish_color_command 89b4fa  # blue: commands
+fish_color_builtin fab387  # peach: builtins, such as set
+fish_color_param cdd6f4  # text: arguments
+fish_color_keyword cba6f7 --italics  # mauve: keywords, such as if and function
+fish_color_quote a6e3a1  # green: quoted strings
+fish_color_redirection 89dceb  # sky: redirections, such as >
+fish_color_end 89dceb  # sky: separators: ; & and pipes
+fish_color_comment 9399b2 --italics  # overlay2: comments
+fish_color_error f38ba8  # red: syntax errors
+fish_color_gray 6c7086  # overlay0: muted text
+fish_color_selection --background=313244  # surface0: selected text in vi visual mode
+fish_color_search_match --background=313244  # surface0: history search matches
+fish_color_option eba0ac  # maroon: options, such as -n
+fish_color_operator f5c2e7  # pink: variables and expansions, such as $ * ~
+fish_color_escape f5c2e7  # pink: escapes, such as \n
+fish_color_autosuggestion 6c7086  # overlay0: suggestions as you type
+fish_color_cancel f38ba8  # red: ^C marker on a cancelled line
+fish_color_cwd f9e2af  # yellow: directory in the prompt
+fish_color_user 94e2d5  # teal: user in the prompt
+fish_color_host 89b4fa  # blue: host in the prompt
+fish_color_host_remote a6e3a1  # green: host in the prompt over SSH
+fish_color_status f38ba8  # red: exit status in the prompt
+fish_pager_color_progress 6c7086  # overlay0: completion menu, progress line at the bottom
+fish_pager_color_prefix f5c2e7  # pink: completion menu, the part already typed
+fish_pager_color_completion cdd6f4  # text: completion menu, completions
+fish_pager_color_description 6c7086  # overlay0: completion menu, descriptions
+
+[unknown]
+# preferred_background: 1e1e2e
+fish_color_normal cdd6f4  # text: default text
+fish_color_command 89b4fa  # blue: commands
+fish_color_builtin fab387  # peach: builtins, such as set
+fish_color_param cdd6f4  # text: arguments
+fish_color_keyword cba6f7 --italics  # mauve: keywords, such as if and function
+fish_color_quote a6e3a1  # green: quoted strings
+fish_color_redirection 89dceb  # sky: redirections, such as >
+fish_color_end 89dceb  # sky: separators: ; & and pipes
+fish_color_comment 9399b2 --italics  # overlay2: comments
+fish_color_error f38ba8  # red: syntax errors
+fish_color_gray 6c7086  # overlay0: muted text
+fish_color_selection --background=313244  # surface0: selected text in vi visual mode
+fish_color_search_match --background=313244  # surface0: history search matches
+fish_color_option eba0ac  # maroon: options, such as -n
+fish_color_operator f5c2e7  # pink: variables and expansions, such as $ * ~
+fish_color_escape f5c2e7  # pink: escapes, such as \n
+fish_color_autosuggestion 6c7086  # overlay0: suggestions as you type
+fish_color_cancel f38ba8  # red: ^C marker on a cancelled line
+fish_color_cwd f9e2af  # yellow: directory in the prompt
+fish_color_user 94e2d5  # teal: user in the prompt
+fish_color_host 89b4fa  # blue: host in the prompt
+fish_color_host_remote a6e3a1  # green: host in the prompt over SSH
+fish_color_status f38ba8  # red: exit status in the prompt
+fish_pager_color_progress 6c7086  # overlay0: completion menu, progress line at the bottom
+fish_pager_color_prefix f5c2e7  # pink: completion menu, the part already typed
+fish_pager_color_completion cdd6f4  # text: completion menu, completions
+fish_pager_color_description 6c7086  # overlay0: completion menu, descriptions
+
+# vim:filetype=conf:

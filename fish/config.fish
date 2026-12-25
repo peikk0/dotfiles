@@ -4,7 +4,7 @@
 set fish_greeting
 
 # Catppuccin Mocha theme, its light variant is Latte: fish picks one from the terminal background
-fish_config theme choose catppuccin-mocha
+fish_config theme choose catppuccin-mocha-nvim
 
 # Ensure sane default umask
 umask 0022
