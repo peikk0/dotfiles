@@ -2,3 +2,4 @@
 --color bg+:28,bg:29,spinner:17,hl:1,fg:24,header:1,info:19,pointer:17,marker:23,fg+:24,prompt:19,hl+:1,selected-bg:0,border:27,label:24
 --layout reverse
 --popup border-native
+--preview-border sharp
