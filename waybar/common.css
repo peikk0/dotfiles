@@ -18,7 +18,6 @@ menu * {
 window#waybar {
     background-color: alpha(@base, 0.85);
     color: @text;
-    border-radius: 8px;
 }
 
 tooltip {

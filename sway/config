@@ -69,7 +69,7 @@ blur_xray disable
 blur_radius 4
 blur_passes 2
 blur_noise 0
-corner_radius 8
+corner_radius 0
 shadows enable
 
 # dunst
