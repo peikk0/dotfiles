@@ -3,3 +3,15 @@
 [flavor]
 dark = "catppuccin-mocha"
 light = "catppuccin-latte"
+
+# Square separators instead of the rounded powerline defaults
+[tabs]
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+[indicator]
+padding = { open = "█", close = "█" }
+
+[status]
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
