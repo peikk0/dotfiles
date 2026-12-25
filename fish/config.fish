@@ -385,8 +385,6 @@ end
 
 if status is-interactive && command -qv starship
 
-    set -gx STARSHIP_CONFIG $XDG_CONFIG_HOME/starship/config.toml
-
     # https://starship.rs/
 
     starship init fish | source
@@ -409,6 +407,17 @@ if status is-interactive
         # delta detects the background itself, but not when piped (previews), so name the section
         set -e DELTA_FEATURES
         test $flavour = latte; and set -gx DELTA_FEATURES light
+
+        # starship cannot choose a palette itself: https://github.com/starship/starship/issues/5546
+        set -l starship_config $XDG_CONFIG_HOME/starship/config.toml
+        set -gx STARSHIP_CONFIG $starship_config
+        if test $flavour = latte
+            set -gx STARSHIP_CONFIG $XDG_CACHE_HOME/starship/light.toml
+            if not test -e $STARSHIP_CONFIG; or test $starship_config -nt $STARSHIP_CONFIG
+                mkdir -p $XDG_CACHE_HOME/starship
+                sed 's/^palette = .*/palette = "catppuccin_latte"/' $starship_config >$STARSHIP_CONFIG
+            end
+        end
 
         # k9s/config.yaml has the Mocha skin
         set -e K9S_SKIN
