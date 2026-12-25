@@ -28,33 +28,33 @@
 [color "branch"]
     current = "cyan bold"
     local = "cyan"
-    remote = "22"
+    remote = "22"  # sapphire
 [color "decorate"]
     HEAD = "green"
     branch = "cyan"
     grafted = "yellow"
-    remoteBranch = "22"
-    stash = "23"
+    remoteBranch = "22"  # sapphire
+    stash = "23"  # lavender
     tag = "magenta"
 [color "diff"]
-    meta = "25"
-    frag = "16"
+    meta = "25"  # overlay2
+    frag = "16"  # peach
     old = "red"
     new = "green"
     # also the colour of %(decorate) decoration elements
-    commit = "26"
+    commit = "26"  # overlay1
 [color "grep"]
-    context = "27"
-    filename = "22"
+    context = "27"  # overlay0
+    filename = "22"  # sapphire
     lineNumber = "blue"
     column = "blue"
-    function = "19"
-    match = "28 red"
-    separator = "27"
+    function = "19"  # mauve
+    match = "28 red"  # surface0 background, red text
+    separator = "27"  # overlay0
 [color "status"]
     added = "green"
     changed = "yellow"
-    untracked = "21"
+    untracked = "21"  # sky
 [commit]
     status = false
 
@@ -122,6 +122,7 @@
 [log]
     date = iso-local
     decorate = short
+    # 16 is peach, 22 sapphire, 23 lavender
     graphColors = "red,16,yellow,green,22,23"
 
 [merge]
@@ -143,6 +144,7 @@
     show = delta
 
 [pretty]
+    # %C(26) is overlay1, %C(23) lavender
     ol = "format:%C(26) %h%C(auto)%(decorate:prefix=  ,suffix=,pointer=  ,separator= ,tag= )%C(reset)  %s %C(brightwhite) %cr %C(23) %an <%ae>%C(reset)"
 
 [pull]
