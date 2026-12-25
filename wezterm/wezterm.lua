@@ -95,12 +95,6 @@ local function font_with_fallbacks(primary, weight, italic)
     })
 end
 
--- Maximise on startup
-wezterm.on('gui-startup', function(cmd)
-    local _, _, window = wezterm.mux.spawn_window(cmd or {})
-    window:gui_window():maximize()
-end)
-
 -- Open local file:// links in a new pane to the right: text files in nvim, directories in yazi.
 -- Returning nothing leaves the link to the default opener (xdg-open / open).
 wezterm.on('open-uri', function(window, pane, uri)
@@ -251,6 +245,8 @@ config.term = 'wezterm'
 
 -- Window
 config.adjust_window_size_when_changing_font_size = false
+config.initial_cols = 160
+config.initial_rows = 48
 config.macos_window_background_blur = 25
 config.wayland_window_background_blur = true
 config.window_background_opacity = 0.85
