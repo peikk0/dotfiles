@@ -61,7 +61,7 @@ vim.api.nvim_create_autocmd({ 'LspAttach' }, {
         end
 
         map({ 'n', 'x' }, '<Leader>a', function()
-            require('tiny-code-action').code_action()
+            require('tiny-code-action').code_action({})
         end, 'LSP code action')
         map('n', 'gd', function()
             Snacks.picker.lsp_definitions()
@@ -78,10 +78,10 @@ vim.api.nvim_create_autocmd({ 'LspAttach' }, {
         map('n', 'gy', function()
             Snacks.picker.lsp_type_definitions()
         end, 'LSP type definition')
-        map('n', 'gai', function()
+        map('n', '<Leader>ci', function()
             Snacks.picker.lsp_incoming_calls()
         end, 'LSP incoming calls')
-        map('n', 'gao', function()
+        map('n', '<Leader>co', function()
             Snacks.picker.lsp_outgoing_calls()
         end, 'LSP outgoing calls')
         map('n', '<Leader>ss', function()

@@ -18,5 +18,12 @@ return {
     opts = {
         preferred_picker = 'snacks',
         default_mode = 'build',
+        keymap = {
+            editor = {
+                -- <Leader>ot also starts the output toggles, so it would wait for the timeout
+                ['<leader>ot'] = false,
+                ['<leader>of'] = { 'toggle_focus', desc = 'Toggle focus' },
+            },
+        },
     },
 }
