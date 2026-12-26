@@ -89,6 +89,24 @@ fish:
         - .gitlab/ci.yml
         - fish/**/*.fish
 
+mise:
+  stage: test
+  image: archlinux:base-devel@sha256:754e5935939a70ad97ee24578ecab61bd0d04575d9d6ad0a4063bda57c825d36
+  variables:
+    # the repository is ~/.config, so mise reads its mise/ directory
+    XDG_CONFIG_HOME: $CI_PROJECT_DIR
+  script:
+    - pacman -Syu --noconfirm --needed mise
+    - mise install --yes
+  rules:
+    # scheduled pipelines always match `changes`, to catch broken upstream releases
+    - !!merge <<: *default-branch
+      changes: &mise-changes
+        - .gitlab/ci.yml
+        - mise/**/*
+    - !!merge <<: *merge-request
+      changes: *mise-changes
+
 stylua:
   extends: .alpine
   stage: test
