@@ -5,9 +5,4 @@
 mode = "exact"
 key_files = [
   "../../ssh/authorized_keys/0x8D1C3224FAB5BA48",
-  "../../ssh/authorized_keys/helheim",
-  "../../ssh/authorized_keys/muspelheim",
-  "../../ssh/authorized_keys/myrkheim",
-  "../../ssh/authorized_keys/niflheim",
-  "../../ssh/authorized_keys/vanaheim",
 ]

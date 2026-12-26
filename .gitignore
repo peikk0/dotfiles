@@ -30,3 +30,6 @@ gnupg/*
 !gnupg/gpg-agent.conf##template
 !gnupg/gpg.conf
 !gnupg/scdaemon.conf
+
+# ssh key pairs
+ssh/id_*
