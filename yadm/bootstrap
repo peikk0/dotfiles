@@ -8,15 +8,6 @@ msg() {
   printf "\e[34;1m[bootstrap] \e[36;1m%s\e[0m\n" "$@"
 }
 
-warn() {
-  printf "\e[34;1m[bootstrap] \e[33;1mWARNING: %s\e[0m\n" "$@" >&2
-}
-
-msg ' Creating necessary root-level dotfiles symlinks...'
-mkdir -pv "${HOME}/.ssh"
-ln -fsv .config/sh/profile "${HOME}/.profile"
-ln -fsv ../.config/ssh/config "${HOME}/.ssh/config"
-
 # yadm
 
 msg ' Updating yadm repository configuration...'
@@ -44,119 +35,24 @@ if [ "$(uname -s)" = 'Darwin' ]; then
     brew bundle --file "${brewfile}" --verbose
   fi
   unset brewfile brewfile_lock_json
-
-  if ! [ -L "${XDG_DATA_HOME}/terminfo/t/tmux-256color" ]; then
-    msg ' Installing modified Tmux terminfo file for OSX...'
-    mkdir -pv "${XDG_DATA_HOME}/terminfo/t"
-    ln -fsv t "${XDG_DATA_HOME}/terminfo/74"
-    ln -fsv "${XDG_CONFIG_HOME}/tmux/terminfo/tmux-256color" "${XDG_DATA_HOME}/terminfo/t/tmux-256color"
-  fi
 fi
 
 # ArchLinux
 
 if [ "$(uname -s)" = 'Linux' ]; then
   if [ -f /etc/arch-release ]; then
-    msg ' Installing ArchLinux packages...'
-
-    # mise first, then all the packages of mise/conf.d/packages.toml
+    # the other packages come with mise bootstrap, from mise/conf.d/packages.toml
+    msg ' Installing mise...'
     sudo pacman -Sy --needed mise
-    mise bootstrap packages apply --manager pacman
   fi
 fi
 
-# Toolchains
+# mise
 
 if command -v mise >/dev/null 2>&1; then
-  msg ' Installing mise tools...'
-  mise install
-  # put the tools on PATH for the steps below
-  eval "$(mise activate bash --shims)"
-fi
-
-report_version() {
-  icon="$1" name="$2"
-  shift 2
-  if command -v "$1" >/dev/null 2>&1; then
-    printf "\e[34;1m[bootstrap] \e[36;1m%s %s\e[0m %s\n" \
-      "${icon}" "${name}" "$("$@" 2>&1 | head -n1)"
-  else
-    warn "${icon} ${name}: $1 not found"
-  fi
-}
-
-msg ' Checking toolchain versions...'
-report_version '' 'Go' go version
-report_version '' 'Node' node --version
-report_version '' 'Python' python3 --version
-report_version '' 'Rust' rustc --version
-
-# Wezterm
-msg ' Installing modified Wezterm terminfo file...'
-tic -x -o "${XDG_DATA_HOME}/terminfo" "${XDG_CONFIG_HOME}/wezterm/wezterm.terminfo"
-
-# SSH
-
-msg ' Updating SSH authorized keys...'
-cat "${XDG_CONFIG_HOME}/ssh/authorized_keys"/* >"${HOME}/.ssh/authorized_keys"
-
-# Tmux
-
-if command -v tmux >/dev/null 2>&1; then
-  if ! [ -d "${XDG_DATA_HOME}/tmux/plugins/tpm" ]; then
-    msg ' Installing Tmux Plugin Manager...'
-    git clone --quiet --depth=1 https://github.com/tmux-plugins/tpm.git \
-      "${XDG_DATA_HOME}/tmux/plugins/tpm"
-  else
-    msg ' Ensuring Tmux Plugin Manager is up-to-date...'
-    git -C "${XDG_DATA_HOME}/tmux/plugins/tpm" pull --quiet
-  fi
-  msg ' Installing all Tmux plugins...'
-  "${XDG_DATA_HOME}/tmux/plugins/tpm/bin/install_plugins"
-  msg ' Updating all Tmux plugins...'
-  "${XDG_DATA_HOME}/tmux/plugins/tpm/bin/update_plugins" all
-fi
-
-# Vim
-
-if command -v vim >/dev/null 2>&1; then
-  if ! [ -f "${XDG_DATA_HOME}/vim/autoload/plug.vim" ]; then
-    msg ' Setting up vim-plug...'
-    curl -sfLo "${XDG_DATA_HOME}/vim/autoload/plug.vim" --create-dirs \
-      https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
-  else
-    msg ' Ensuring vim-plug is up-to-date...'
-    vim -es -N -u "${XDG_CONFIG_HOME}/vim/vimrc" -i NONE '+PlugUpgrade' '+qall'
-  fi
-
-  msg ' Updating all Vim plugins...'
-  vim -es -N -u "${XDG_CONFIG_HOME}/vim/vimrc" -i NONE '+PlugClean!' '+PlugUpdate' '+qall'
-fi
-
-# Yazi
-
-if command -v ya >/dev/null 2>&1; then
-  msg '  Installing Yazi packages...'
-  ya pkg list | grep -qF yazi-rs/plugins:git || ya pkg add yazi-rs/plugins:git
-  msg '  Updating all Yazi packages...'
-  ya pkg upgrade
-fi
-
-# Fish
-
-if command -v fish >/dev/null 2>&1; then
-  msg '  Installing fisher...'
-  fish -c 'curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher'
-  msg '  Installing/updating all fish plugins...'
-  fish -c 'fisher update'
-fi
-
-# Darkman
-
-if [ "$(uname -s)" = 'Linux' ]; then
-  msg ' Linking darkman scripts...'
-  mkdir -pv "${XDG_DATA_HOME:-${HOME}/.local/share}/darkman"
-  ln -fsv "${XDG_CONFIG_HOME}/darkman/scripts"/* "${XDG_DATA_HOME:-${HOME}/.local/share}/darkman/"
+  msg ' Running mise bootstrap...'
+  # packages, SSH keys, Git repositories, dotfiles and tools, see mise/conf.d
+  mise bootstrap --update
 fi
 
 # vim:filetype=sh:tabstop=2:shiftwidth=2:fdm=marker:

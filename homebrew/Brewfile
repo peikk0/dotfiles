@@ -16,6 +16,7 @@ brew 'eza'
 brew 'fd'
 brew 'ffmpeg-full', link: true
 brew 'fish'
+brew 'fisher'
 brew 'fx'
 brew 'fzf'
 brew 'gh'

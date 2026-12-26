@@ -1,0 +1,6 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Git checkouts, cloned and updated by `mise bootstrap`
+
+[bootstrap.repos]
+# Tmux Plugin Manager
+"~/.local/share/tmux/plugins/tpm" = { url = "https://github.com/tmux-plugins/tpm.git", depth = 1 }

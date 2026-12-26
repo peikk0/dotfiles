@@ -1,6 +1,39 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 
+# Links and hooks, applied by `mise bootstrap` or `mise dot apply`
+
 [settings.dotfiles]
 default_mode = "copy"
 
+# the files themselves are tracked by yadm, these link to them from where they are looked up
 [dotfiles]
+"~/.profile" = { source = "../../sh/profile", mode = "symlink" }
+"~/.ssh/config" = { source = "../../ssh/config", mode = "symlink" }
+
+# darkman runs the scripts from its data directory
+[dotfiles."~/.local/share/darkman/*.sh"]
+source = "../../darkman/scripts/*.sh"
+mode = "symlink"
+variants = [{ os = "linux" }]
+
+# modified tmux terminfo, macOS looks it up in the hexadecimal directory 74
+[dotfiles."~/.local/share/terminfo/t/tmux-256color"]
+source = "../../tmux/terminfo/tmux-256color"
+mode = "symlink"
+variants = [{ os = "macos" }]
+
+[dotfiles."~/.local/share/terminfo/74"]
+source = "~/.local/share/terminfo/t"
+mode = "symlink"
+depends = ["~/.local/share/terminfo/t/tmux-256color"]
+variants = [{ os = "macos" }]
+
+# what cannot be declared as a link, run after the links on every apply
+[bootstrap.hooks]
+post-dotfiles = [
+  # custom wezterm terminfo, compiled rather than linked
+  'tic -x -o "${XDG_DATA_HOME}/terminfo" "${XDG_CONFIG_HOME}/wezterm/wezterm.terminfo"',
+  # Yazi plugins, at their latest version
+  "ya pkg list | grep -qF yazi-rs/plugins:git || ya pkg add yazi-rs/plugins:git",
+  "ya pkg upgrade",
+]

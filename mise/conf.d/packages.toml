@@ -1,5 +1,5 @@
 #:schema https://mise.jdx.dev/schema/mise.json
-# System packages, installed by yadm/bootstrap
+# System packages, installed by `mise bootstrap`
 
 [bootstrap.packages]
 "pacman:7zip" = "latest"
@@ -14,6 +14,7 @@
 "pacman:fd" = "latest"
 "pacman:ffmpeg" = "latest"
 "pacman:fish" = "latest"
+"pacman:fisher" = "latest"
 "pacman:fzf" = "latest"
 "pacman:git" = "latest"
 "pacman:git-delta" = "latest"
