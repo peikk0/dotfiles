@@ -15,6 +15,7 @@ function M.setup(dap)
         '/Cellar/go@?[%d%.]*/[^/]+/libexec/src/', -- Homebrew
         '/opt/go@?[%d%.]*/libexec/src/', -- Homebrew, through the opt symlink
         '/%.?goenv/versions/[^/]+/src/', -- goenv
+        '/mise/installs/go/[^/]+/src/', -- mise
         '/golang%.org/toolchain@', -- downloaded by GOTOOLCHAIN=auto
     }
     dap.listeners.before.stackTrace['mark-subtle-frames'] = function(_, err, response)
