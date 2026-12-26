@@ -1,9 +1,6 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 # Language servers, linters, formatters and debuggers
 
-[settings.go]
-set_gobin = false  # keep `go install` binaries in $GOPATH/bin, across Go upgrades
-
 [tools]
 # runtimes for the npm:, pypi:, gem: and go: tools
 go = "latest"
