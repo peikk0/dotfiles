@@ -24,3 +24,9 @@ fish/conf.d/bin/git-forgit
 fish/conf.d/forgit.plugin.fish
 fish/fish_variables
 fish/functions/fisher.fish
+
+# gnupg
+gnupg/*
+!gnupg/gpg-agent.conf##template
+!gnupg/gpg.conf
+!gnupg/scdaemon.conf
