@@ -106,6 +106,10 @@ if command -qv bat
     set -gx MANROFFOPT -c
 end
 
+# Claude
+
+set -gx CLAUDE_CONFIG_DIR $XDG_CONFIG_HOME/claude
+
 # Docker
 
 set -gx DOCKER_CONFIG $XDG_CONFIG_HOME/docker
