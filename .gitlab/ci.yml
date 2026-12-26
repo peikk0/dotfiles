@@ -97,6 +97,7 @@ mise:
     XDG_CONFIG_HOME: $CI_PROJECT_DIR
   script:
     - pacman -Syu --noconfirm --needed mise
+    - mise bootstrap packages apply --manager pacman --yes
     - mise install --yes
   rules:
     # scheduled pipelines always match `changes`, to catch broken upstream releases

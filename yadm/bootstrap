@@ -59,55 +59,9 @@ if [ "$(uname -s)" = 'Linux' ]; then
   if [ -f /etc/arch-release ]; then
     msg ' Installing ArchLinux packages...'
 
-    # Install all the things
-    sudo pacman -Sy --needed \
-      7zip \
-      base-devel \
-      bat \
-      btop \
-      cmake \
-      curl \
-      direnv \
-      duf \
-      eza \
-      fd \
-      ffmpeg \
-      fish \
-      fzf \
-      git \
-      git-delta \
-      git-lfs \
-      gnupg \
-      go \
-      imagemagick \
-      jq \
-      less \
-      lesspipe \
-      libarchive \
-      mise \
-      neovim \
-      nodejs \
-      npm \
-      openssh \
-      poppler \
-      procs \
-      python \
-      python-pip \
-      python-virtualenv \
-      resvg \
-      ripgrep \
-      ruby \
-      rustup \
-      starship \
-      tmux \
-      vim \
-      wl-clipboard \
-      xh \
-      xz \
-      yadm \
-      yarn \
-      yazi \
-      zoxide
+    # mise first, then all the packages of mise/conf.d/packages.toml
+    sudo pacman -Sy --needed mise
+    mise bootstrap packages apply --manager pacman
   fi
 fi
 
