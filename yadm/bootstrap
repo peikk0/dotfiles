@@ -122,6 +122,8 @@ fi
 if command -v mise >/dev/null 2>&1; then
   msg ' Installing mise tools...'
   mise install
+  # put the tools on PATH for the steps below
+  eval "$(mise activate bash --shims)"
 fi
 
 report_version() {
