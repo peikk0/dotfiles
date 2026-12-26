@@ -1,68 +1,36 @@
-# -*- mode: ruby -*- vim:set ft=ruby:
+# frozen_string_literal: true
 
-# courtesy of tpope (http://github.com/tpope/tpope/blob/master/.pryrc)
-
-ENV['HOME'] ||= ENV['USERPROFILE'] || File.dirname(__FILE__)
-
-Pry.editor = ENV['VISUAL']
-Pry.config.history_file = File.expand_path('~/.local/state/ruby/history.rb')
+state_home = ENV.fetch('XDG_STATE_HOME', File.expand_path('~/.local/state'))
+Pry.config.history_file = File.join(state_home, 'ruby/history.rb')
 begin
   if defined?(Bundler)
-    FileUtils.mkdir_p('.bundle')
-    Pry.config.history_file_= Bundler.root.join('.bundle/history.rb')
+    bundle_dir = Bundler.root.join('.bundle')
+    FileUtils.mkdir_p(bundle_dir)
+    Pry.config.history_file = bundle_dir.join('history.rb').to_s
   end
-rescue
+rescue StandardError
+  # keep the global history file
 end
-
-Gem.path.each do |gemset|
-  $:.concat(Dir.glob("#{gemset}/gems/pry-*/lib"))
-end if defined?(Bundler)
-$:.uniq!
-
-Pry.load_plugins if Pry.config.should_load_plugins
-
-Pry.config.history_load = true
-Pry.config.history_save = true
 
 class NerdFont
-  DOTS_VERTICAL = "\uf6d8".freeze
-  POWERLINE_SEPARATOR = "\ue0b4".freeze
-  RUBY_LOGO = "\ue791".freeze
+  RUBY_LOGO = ''
 end
 
 Pry::Prompt.add(
-    :minimal,
-    'Minimalistic prompt with Ruby logo.',
-    %w[> |]
+  :flat,
+  'Flat prompt: coloured text without backgrounds.'
 ) do |context, nesting, pry_instance, sep|
-  if sep == '>'
-    format(
-      "%<ruby>s %<separator>s ",
-      ruby: Pry::Helpers::Text.red(NerdFont::RUBY_LOGO),
-      separator: Pry::Helpers::Text.green('❯'),
-    )
-  else
-    format(
-      "  %<separator>s ",
-      separator: Pry::Helpers::Text.blue(NerdFont::DOTS_VERTICAL),
-    )
-  end
-end
-
-Pry::Prompt.add(
-    :powerline,
-    'Powerline prompt.',
-) do |context, nesting, pry_instance, sep|
+  text = Pry::Helpers::Text
   [
-    Pry::Helpers::Text.cyan_on_black(" #{pry_instance.input_ring.size} "),
-    Pry::Helpers::Text.black_on_red(NerdFont::POWERLINE_SEPARATOR),
-    Pry::Helpers::Text.black_on_red(" #{NerdFont::RUBY_LOGO} #{RUBY_ENGINE} #{RUBY_VERSION} "),
-    Pry::Helpers::Text.red_on_cyan(NerdFont::POWERLINE_SEPARATOR),
-    Pry::Helpers::Text.black_on_cyan(" #{Pry.config.prompt_name} "),
-    Pry::Helpers::Text.cyan_on_blue(NerdFont::POWERLINE_SEPARATOR),
-    Pry::Helpers::Text.black_on_blue(" #{Pry.view_clip(context)}#{":#{nesting}" unless nesting.zero?} "),
-    (sep == '>' ? Pry::Helpers::Text.blue("#{NerdFont::POWERLINE_SEPARATOR} ") : '  '),
-  ].join('')
+    text.white(pry_instance.input_ring.size.to_s),
+    text.red("#{NerdFont::RUBY_LOGO} #{RUBY_ENGINE} #{RUBY_VERSION}"),
+    text.magenta(Pry.config.prompt_name),
+    text.blue("#{Pry.view_clip(context)}#{":#{nesting}" unless nesting.zero?}"),
+    (sep == '>' ? text.green(text.bold('❯')) : ' '),
+    ''
+  ].join(' ')
 end
 
-Pry.prompt = Pry::Prompt[:powerline]
+Pry.prompt = Pry::Prompt[:flat]
+
+# vim:ft=ruby:

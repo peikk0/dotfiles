@@ -29,6 +29,7 @@ trivy = "latest"
 uv = "latest"  # installs the pypi: tools
 yamlfmt = "latest"
 
+"gem:pry" = "latest"
 "gem:rubocop" = "latest"
 "gem:ruby-lsp" = "latest"
 
