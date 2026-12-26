@@ -40,6 +40,7 @@ return {
             'jq',
             'json',
             'jsonnet',
+            'kdl',
             'luadoc',
             'make',
             'python',
@@ -59,6 +60,12 @@ return {
     end,
     init = function()
         vim.treesitter.language.register('bash', 'sh')
+
+        -- restricts the injections of after/queries/toml to mise config files
+        vim.treesitter.query.add_predicate('is-mise?', function(_, _, source)
+            -- the source is a string, not a buffer, when parsing a string
+            return type(source) == 'number' and require('util.mise').is_config(source)
+        end, { force = true })
 
         vim.api.nvim_create_autocmd('FileType', {
             group = vim.api.nvim_create_augroup('tree-sitter-enable', { clear = true }),
