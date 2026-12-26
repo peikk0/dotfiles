@@ -166,6 +166,16 @@ export BLOCKSIZE
 
 # }}}
 
+# {{{ Gem
+
+# one directory per Ruby version
+for gem_bin in "${XDG_DATA_HOME}"/gem/ruby/*/bin; do
+  _path_prepend "${gem_bin}"
+done
+unset gem_bin
+
+# }}}
+
 # {{{ GnuPG
 
 GNUPGHOME="${XDG_CONFIG_HOME}/gnupg"

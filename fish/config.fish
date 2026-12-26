@@ -118,6 +118,12 @@ set -gx DOCKER_CONFIG $XDG_CONFIG_HOME/docker
 
 set -gx BLOCKSIZE K
 
+# Gem
+
+# one directory per Ruby version, none before the first user install
+set -l gem_bins $XDG_DATA_HOME/gem/ruby/*/bin
+set -q gem_bins[1]; and fish_add_path --move --path $gem_bins
+
 # GnuPG
 
 set -gx GNUPGHOME $XDG_CONFIG_HOME/gnupg
