@@ -1,0 +1,52 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Language servers, linters, formatters and debuggers
+
+[settings.go]
+set_gobin = false  # keep `go install` binaries in $GOPATH/bin, across Go upgrades
+
+[tools]
+# runtimes for the npm:, pypi:, gem: and go: tools
+go = "latest"
+node = "lts"
+python = "latest"
+ruby = "latest"
+
+checkmake = "latest"
+editorconfig-checker = "latest"
+hadolint = "latest"
+harper-ls = "latest"
+helm-ls = "latest"
+lua-language-server = "latest"
+marksman = "latest"
+prettier = "latest"
+ruff = "latest"
+shellcheck = "latest"
+shfmt = "latest"
+stylua = "latest"
+terraform-ls = "latest"
+tflint = "latest"
+tombi = "latest"
+tree-sitter = "latest"  # the CLI, for nvim-treesitter to build parsers
+trivy = "latest"
+uv = "latest"  # installs the pypi: tools
+yamlfmt = "latest"
+
+"gem:rubocop" = "latest"
+"gem:ruby-lsp" = "latest"
+
+"github:reteps/dockerfmt" = "latest"
+# the VSIX keeps the adapter here
+"github:vadimcn/codelldb" = { version = "latest", bin_path = "extension/adapter" }
+"github:clangd/clangd" = "latest"
+
+"go:github.com/hashicorp/hcl/v2/cmd/hclfmt" = "latest"
+
+"npm:bash-language-server" = "latest"
+"npm:dockerfile-language-server-nodejs" = "latest"
+"npm:fish-lsp" = "latest"
+"npm:@herb-tools/language-server" = "latest"
+"npm:vscode-langservers-extracted" = "latest"
+"npm:vim-language-server" = "latest"
+"npm:yaml-language-server" = "latest"
+
+"pypi:pyrefly" = "latest"

@@ -1,3 +1,5 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
 [settings.rust]
 cargo_home = "~/.local/share/cargo"
 rustup_home = "~/.local/share/rustup"

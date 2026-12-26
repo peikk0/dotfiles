@@ -14,7 +14,7 @@ local function locks_rubocop(root)
 end
 
 --- The bundle's RuboCop, which sees the plugins of the project, when its Gemfile has one.
---- Otherwise the one installed by Mason.
+--- Otherwise the one installed by mise.
 ---@param source integer|string buffer or path
 ---@return string command
 ---@return string[] args to put before those of RuboCop

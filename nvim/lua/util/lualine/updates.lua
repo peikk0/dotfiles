@@ -1,39 +1,38 @@
--- Pending treesitter parser, lazy.nvim and mason updates, counted for util.lualine.statusline
+-- Pending treesitter parser, lazy.nvim and mise updates, counted for util.lualine.statusline
 local M = {}
 
-local mason_count = 0
+local mise_count = 0
+local mise_checked = false
 
-local function count_mason()
-    local count = 0
-    for _, pkg in ipairs(require('mason-registry').get_installed_packages()) do
-        local ok, latest = pcall(pkg.get_latest_version, pkg)
-        if ok and latest ~= pkg:get_installed_version() and pkg:is_installable({ version = latest }) then
-            count = count + 1
-        end
-    end
-    mason_count = count
+-- from the home directory, so that only the global tools count, not those of a project
+local function count_mise()
+    mise_checked = true
+    vim.system(
+        { 'mise', 'outdated', '--json' },
+        { cwd = vim.env.HOME, text = true },
+        vim.schedule_wrap(function(out)
+            if out.code ~= 0 then
+                vim.notify(vim.trim(out.stderr), vim.log.levels.WARN, { title = 'mise outdated' })
+                return
+            end
+            mise_count = vim.tbl_count(vim.json.decode(out.stdout))
+        end)
+    )
 end
 
-local watching = false
-
---- Count outdated mason packages now, and again whenever the registry or the installed packages change
-local function watch_mason()
-    watching = true
-    local registry = require('mason-registry')
-    local recount = vim.schedule_wrap(count_mason)
-    registry:on('update:success', recount)
-    registry:on('package:install:success', recount)
-    registry:on('package:uninstall:success', recount)
-    -- only downloads the registry when the local copy is older than a day
-    registry.refresh(recount)
-end
-
+--- Outdated global mise tools, checked once, and again after M.upgrade_mise()
 ---@return integer
-function M.mason()
-    if not watching then
-        watch_mason()
+function M.mise()
+    if not mise_checked then
+        count_mise()
     end
-    return mason_count
+    return mise_count
+end
+
+--- Upgrade the global mise tools in a terminal, left open to show the result
+function M.upgrade_mise()
+    local terminal = Snacks.terminal.open({ 'mise', 'upgrade' }, { cwd = vim.env.HOME, auto_close = false })
+    terminal:on('TermClose', count_mise, { buf = true })
 end
 
 local parsers_count = 0

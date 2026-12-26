@@ -16,7 +16,6 @@ return {
             diffview = true,
             gitsigns = true,
             lsp_trouble = true,
-            mason = true,
             navic = { enabled = true, custom_bg = 'lualine' },
             neogit = true,
             neotest = true,

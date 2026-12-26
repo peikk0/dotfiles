@@ -1,0 +1,6 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[settings.dotfiles]
+default_mode = "copy"
+
+[dotfiles]

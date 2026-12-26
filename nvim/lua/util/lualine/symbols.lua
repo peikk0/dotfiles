@@ -33,6 +33,6 @@ M.tests = { label = '', passed = '', failed = '' }
 M.lsp = ''
 M.done = ''
 M.spinner = { '⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏' }
-M.updates = { parsers = M.treesitter, lazy = '󰒲', mason = '' }
+M.updates = { parsers = M.treesitter, lazy = '󰒲', mise = '' }
 
 return M

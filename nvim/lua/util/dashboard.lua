@@ -28,49 +28,18 @@ end
 ---@type snacks.dashboard.Config|{}
 return {
     enabled = true,
-    preset = {
-        -- default keys (from snacks), plus Mason before Quit
-        keys = {
-            { icon = ' ', key = 'f', desc = 'Find File', action = ":lua Snacks.dashboard.pick('files')" },
-            { icon = ' ', key = 'n', desc = 'New File', action = ':ene | startinsert' },
-            {
-                icon = ' ',
-                key = 'g',
-                desc = 'Find Text',
-                action = ":lua Snacks.dashboard.pick('live_grep')",
-            },
-            {
-                icon = ' ',
-                key = 'r',
-                desc = 'Recent Files',
-                action = ":lua Snacks.dashboard.pick('oldfiles')",
-            },
-            {
-                icon = ' ',
-                key = 'c',
-                desc = 'Config',
-                action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})",
-            },
-            {
-                icon = ' ',
-                key = 's',
-                desc = 'Restore Session',
-                -- not `section = 'session'`: that gives no feedback without a session
-                action = function()
+    -- the default keys, except that restoring a session says when there is none:
+    -- `section = 'session'` gives no feedback then
+    config = function(opts)
+        for _, item in ipairs(opts.preset.keys) do
+            if item.key == 's' then
+                item.section = nil
+                item.action = function()
                     require('util.session').restore()
-                end,
-            },
-            {
-                icon = '󰒲 ',
-                key = 'L',
-                desc = 'Lazy',
-                action = ':Lazy',
-                enabled = package.loaded.lazy ~= nil,
-            },
-            { icon = ' ', key = 'M', desc = 'Mason', action = ':Mason' },
-            { icon = ' ', key = 'q', desc = 'Quit', action = ':qa' },
-        },
-    },
+                end
+            end
+        end
+    end,
     sections = {
         header,
         { section = 'keys', gap = 1, padding = 1 },

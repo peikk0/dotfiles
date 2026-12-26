@@ -121,6 +121,11 @@ if command -v rustup >/dev/null 2>&1; then
   rustup component add rust-analyzer rustfmt
 fi
 
+if command -v mise >/dev/null 2>&1; then
+  msg ' Installing mise tools...'
+  mise install
+fi
+
 report_version() {
   icon="$1" name="$2"
   shift 2

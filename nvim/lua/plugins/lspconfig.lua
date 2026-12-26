@@ -1,8 +1,9 @@
 -- https://github.com/neovim/nvim-lspconfig
 return {
     'neovim/nvim-lspconfig',
-    -- loaded by mason-lspconfig; config (not init) so lsp/*.lua is on the runtimepath first
-    lazy = true,
+    -- after the UI is up (enabling also attaches to the buffers already open).
+    -- config (not init) so lsp/*.lua is on the runtimepath first
+    event = 'VeryLazy',
     config = function()
         -- helm-ls
         vim.lsp.config('helm_ls', {
@@ -14,7 +15,6 @@ return {
                 },
             },
         })
-        vim.lsp.enable('helm_ls')
 
         -- Kubernetes schema for plain manifests, recognised by their path
         -- (elsewhere, start the file with `# yaml-language-server: $schema=<url>`)
@@ -33,8 +33,6 @@ return {
                 },
             },
         })
-        vim.lsp.enable('yamlls')
-
         vim.lsp.config('jsonls', {
             settings = {
                 json = {
@@ -73,6 +71,33 @@ return {
                     },
                 },
             },
+        })
+
+        -- tombi formats TOML, mise files included
+        vim.lsp.config('mise', { init_options = { formatting = false } })
+
+        -- the servers are installed by mise (~/.config/mise/conf.d/tools.toml).
+        -- rust_analyzer is installed by rustup instead, and started by rustaceanvim
+        vim.lsp.enable({
+            'bashls',
+            'clangd',
+            'dockerls',
+            'fish_lsp',
+            'harper_ls',
+            'helm_ls',
+            'herb_ls',
+            'jsonls',
+            'lua_ls',
+            'marksman',
+            'mise',
+            'pyrefly',
+            'rubocop',
+            'ruby_lsp',
+            'ruff',
+            'terraformls',
+            'tombi',
+            'vimls',
+            'yamlls',
         })
     end,
 }

@@ -160,17 +160,36 @@ end
 -- Pending plugin and tool updates
 local function update_counts()
     return vim.tbl_map(function(item)
-        local name, command = item[1], item[2]
+        local name, update = item[1], item[2]
         return counter(function()
             return require('util.lualine.updates')[name]()
         end, {
             icon = symbols.updates[name],
             color = 'MyStatuslineUpdates',
             on_click = function()
-                vim.cmd[command]()
+                update()
             end,
         })
-    end, { { 'parsers', 'TSUpdate' }, { 'lazy', 'Lazy' }, { 'mason', 'Mason' } })
+    end, {
+        {
+            'parsers',
+            function()
+                vim.cmd.TSUpdate()
+            end,
+        },
+        {
+            'lazy',
+            function()
+                vim.cmd.Lazy()
+            end,
+        },
+        {
+            'mise',
+            function()
+                require('util.lualine.updates').upgrade_mise()
+            end,
+        },
+    })
 end
 
 -- The statusline is global: it describes the editor and the project of the focused window
