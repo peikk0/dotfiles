@@ -3,8 +3,7 @@ Configuration file for ipython.
 """
 
 from IPython.terminal.prompts import Prompts, Token
-from IPython.utils.PyColorize import linux_theme, theme_table
-from copy import deepcopy
+from IPython.utils.PyColorize import Theme, theme_table
 import os
 import re
 import select
@@ -79,10 +78,15 @@ c.TerminalIPythonApp.display_banner = False
 # Catppuccin theme, Latte on a light terminal, Mocha otherwise
 # https://github.com/catppuccin/python/issues/111#issuecomment-3114285378
 
-theme = deepcopy(linux_theme)
 catppuccin_theme = "catppuccin-latte" if terminal_is_light() else "catppuccin-mocha"
-theme.base = catppuccin_theme
-theme_table[catppuccin_theme] = theme
+linux_theme = theme_table["linux"]
+# theme_table is read-only and has no public way to register a theme
+theme_table._by_name[catppuccin_theme] = Theme(
+    catppuccin_theme,
+    catppuccin_theme,
+    linux_theme.extra_style,
+    symbols=linux_theme.symbols,
+)
 
 c.TerminalInteractiveShell.true_color = True
 c.TerminalInteractiveShell.colors = catppuccin_theme

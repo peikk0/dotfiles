@@ -1,0 +1,3 @@
+# installed into mise python by its postinstall, see conf.d/tools.toml
+ipython
+catppuccin[pygments]  # theme set in ipython_config.py
