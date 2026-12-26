@@ -196,8 +196,16 @@ set -gx VAULT_CONFIG $XDG_CONFIG_HOME/vault/config
 
 set -gx WGETRC $XDG_CONFIG_HOME/wget/wgetrc
 
+# Mise
+
+# after the PATH setup above, which would otherwise override it
+if command -qv mise
+    mise activate fish | source
+end
+
 # Local path
 
+# last, to stay ahead of the mise tools
 fish_add_path --move --path $HOME/.local/bin
 
 # }}}
