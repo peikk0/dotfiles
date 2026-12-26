@@ -269,8 +269,6 @@ RUSTUP_HOME="${XDG_DATA_HOME}/rustup"
 export CARGO_HOME RUSTUP_HOME
 
 # reverse order of fish_add_path, so cargo ends up first
-_path_prepend "${HOMEBREW_PREFIX:-}/opt/rustup/bin"
-_path_prepend /usr/lib/rustup/bin
 _path_prepend "${CARGO_HOME}/bin"
 
 # }}}

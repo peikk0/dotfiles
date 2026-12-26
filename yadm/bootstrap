@@ -67,12 +67,6 @@ fi
 
 # Toolchains
 
-if command -v rustup >/dev/null 2>&1; then
-  msg ' Setting up Rust toolchain...'
-  rustup default stable
-  rustup component add rust-analyzer rustfmt
-fi
-
 if command -v mise >/dev/null 2>&1; then
   msg ' Installing mise tools...'
   mise install

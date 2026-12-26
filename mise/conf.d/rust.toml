@@ -1,5 +1,11 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 
+[settings]
+idiomatic_version_file_enable_tools = ["rust"]  # rust-toolchain.toml of projects
+
 [settings.rust]
 cargo_home = "~/.local/share/cargo"
 rustup_home = "~/.local/share/rustup"
+
+[tools]
+rust = { version = "stable", components = "rust-analyzer,rustfmt" }

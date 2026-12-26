@@ -38,7 +38,6 @@
 "pacman:resvg" = "latest"
 "pacman:ripgrep" = "latest"
 "pacman:ruby" = "latest"
-"pacman:rustup" = "latest"
 "pacman:starship" = "latest"
 "pacman:tmux" = "latest"
 "pacman:vim" = "latest"
