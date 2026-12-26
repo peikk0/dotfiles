@@ -237,6 +237,7 @@ bindsym $mod+Shift+BackSpace exec dunstctl close-all
 # Rules
 for_window [class="^.*"] border pixel 0
 for_window [class="(?i)pinentry"] floating enable
+for_window [app_id="gcr-prompter"] floating enable
 for_window [class="(?i)mplayer"] floating enable
 for_window [class="mpv"] floating enable
 

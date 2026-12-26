@@ -5,8 +5,8 @@ pinentry-program /opt/homebrew/bin/pinentry-mac
 pinentry-program /usr/local/bin/pinentry-mac
 {% endif %}
 {% else %}
-pinentry-program /usr/bin/pinentry-gtk
-grab
+pinentry-program /usr/bin/pinentry-gnome3
+no-allow-external-cache
 {% endif %}
 default-cache-ttl 21600
 max-cache-ttl 86400
