@@ -45,6 +45,16 @@ return {
         -- Ruby: diagnostics come from the rubocop server and formatting from conform,
         -- so ruby-lsp does neither
         vim.lsp.config('ruby_lsp', {
+            -- ruby-lsp writes .ruby-lsp/ into its working directory, so give files
+            -- outside any project one under the cache directory
+            cmd = function(dispatchers, config)
+                local cwd = config.root_dir
+                if not cwd then
+                    cwd = vim.fn.stdpath('cache') .. '/ruby-lsp'
+                    vim.fn.mkdir(cwd, 'p')
+                end
+                return vim.lsp.rpc.start({ 'ruby-lsp' }, dispatchers, { cwd = cwd })
+            end,
             init_options = { formatter = 'none', linters = {} },
         })
         vim.lsp.config('rubocop', {
