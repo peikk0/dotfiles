@@ -2,6 +2,7 @@
 # System packages, installed by `mise bootstrap`
 
 [bootstrap.packages]
+# Archlinux
 "pacman:7zip" = "latest"
 "pacman:base-devel" = "latest"
 "pacman:bat" = "latest"
@@ -48,3 +49,103 @@
 "pacman:yarn" = "latest"
 "pacman:yazi" = "latest"
 "pacman:zoxide" = "latest"
+
+# macOS, `os` keeps these off Linux, where mise would install them with Linuxbrew
+"brew:awscli" = { os = "macos" }
+"brew:bat" = { os = "macos" }
+"brew:bat-extras" = { os = "macos" }
+"brew:btop" = { os = "macos" }
+"brew:cmake" = { os = "macos" }
+"brew:colima" = { os = "macos" }
+"brew:coreutils" = { os = "macos" }
+"brew:curl" = { os = "macos" }
+"brew:direnv" = { os = "macos" }
+"brew:docker" = { os = "macos" }
+"brew:docker-buildx" = { os = "macos" }
+"brew:duf" = { os = "macos" }
+"brew:eza" = { os = "macos" }
+"brew:fd" = { os = "macos" }
+# keg-only, added to PATH by the shell configs
+"brew:ffmpeg-full" = { os = "macos" }
+"brew:fish" = { os = "macos" }
+"brew:fisher" = { os = "macos" }
+"brew:fx" = { os = "macos" }
+"brew:fzf" = { os = "macos" }
+"brew:gh" = { os = "macos" }
+"brew:git" = { os = "macos" }
+"brew:git-delta" = { os = "macos" }
+"brew:git-lfs" = { os = "macos" }
+"brew:gitleaks" = { os = "macos" }
+"brew:glab" = { os = "macos" }
+"brew:gnupg" = { os = "macos" }
+"brew:go" = { os = "macos" }
+"brew:hexyl" = { os = "macos" }
+"brew:hub" = { os = "macos" }
+# keg-only, added to PATH by the shell configs
+"brew:imagemagick-full" = { os = "macos" }
+"brew:ipcalc" = { os = "macos" }
+"brew:jq" = { os = "macos" }
+"brew:k9s" = { os = "macos" }
+"brew:kind" = { os = "macos" }
+"brew:kubernetes-cli" = { os = "macos" }
+"brew:kubectx" = { os = "macos" }
+"brew:less" = { os = "macos" }
+"brew:lesspipe" = { os = "macos" }
+"brew:lftp" = { os = "macos" }
+"brew:libarchive" = { os = "macos" }
+"brew:lldb" = { os = "macos" }
+"brew:luarocks" = { os = "macos" }
+"brew:markdownlint-cli" = { os = "macos" }
+"brew:mas" = { os = "macos" }
+"brew:mise" = { os = "macos" }
+"brew:neovim" = { os = "macos" }
+"brew:node" = { os = "macos" }
+"brew:openssh" = { os = "macos" }
+"brew:pinentry" = { os = "macos" }
+"brew:pinentry-mac" = { os = "macos" }
+"brew:poppler" = { os = "macos" }
+"brew:procs" = { os = "macos" }
+"brew:pwgen" = { os = "macos" }
+"brew:python@3.15" = { os = "macos" }
+"brew:python-setuptools" = { os = "macos" }
+"brew:resvg" = { os = "macos" }
+"brew:ripgrep" = { os = "macos" }
+"brew:ruby" = { os = "macos" }
+"brew:sevenzip" = { os = "macos" }
+"brew:sipcalc" = { os = "macos" }
+"brew:starship" = { os = "macos" }
+"brew:tmux" = { os = "macos" }
+"brew:vim" = { os = "macos" }
+"brew:wget" = { os = "macos" }
+"brew:xh" = { os = "macos" }
+"brew:xz" = { os = "macos" }
+"brew:yadm" = { os = "macos" }
+"brew:yamllint" = { os = "macos" }
+"brew:yarn" = { os = "macos" }
+"brew:yazi" = { os = "macos" }
+"brew:ykman" = { os = "macos" }
+"brew:yq" = { os = "macos" }
+"brew:zoxide" = { os = "macos" }
+"brew-cask:1password" = { os = "macos" }
+"brew-cask:1password-cli" = { os = "macos" }
+"brew-cask:discord" = { os = "macos" }
+"brew-cask:font-monaspace" = { os = "macos" }
+"brew-cask:font-monaspice-nerd-font" = { os = "macos" }
+"brew-cask:font-noto-color-emoji" = { os = "macos" }
+"brew-cask:font-noto-emoji" = { os = "macos" }
+"brew-cask:font-noto-nerd-font" = { os = "macos" }
+"brew-cask:font-noto-sans" = { os = "macos" }
+"brew-cask:font-noto-sans-mono" = { os = "macos" }
+"brew-cask:font-noto-serif" = { os = "macos" }
+"brew-cask:google-chrome" = { os = "macos" }
+"brew-cask:little-snitch" = { os = "macos" }
+"brew-cask:logi-options+" = { os = "macos" }
+"brew-cask:nordvpn" = { os = "macos" }
+"brew-cask:obsidian" = { os = "macos" }
+"brew-cask:raycast" = { os = "macos" }
+"brew-cask:secretive" = { os = "macos" }
+"brew-cask:slack" = { os = "macos" }
+"brew-cask:spotify" = { os = "macos" }
+"brew-cask:vlc" = { os = "macos" }
+"brew-cask:wacom-tablet" = { os = "macos" }
+"brew-cask:wezterm@nightly" = { os = "macos" }

@@ -1,8 +1,7 @@
 # local configs
 dunst/dunstrc.d/theme.conf
 fish/local.fish
-homebrew/Brewfile.local
-homebrew/Brewfile.lock.json
+mise/config.local.toml
 nvim/lazy-lock.json
 sh/inc/*-local-*
 sway/wallpaper-dark

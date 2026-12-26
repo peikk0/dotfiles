@@ -44,6 +44,8 @@ if [ -x /opt/homebrew/bin/brew ] || [ -x /usr/local/bin/brew ]; then
   HOMEBREW_CELLAR="${HOMEBREW_PREFIX}/Cellar"
   HOMEBREW_REPOSITORY="${HOMEBREW_PREFIX}/Homebrew"
   PATH="${HOMEBREW_PREFIX}/bin:${HOMEBREW_PREFIX}/sbin${PATH+:$PATH}"
+  # keg-only formulae
+  PATH="${HOMEBREW_PREFIX}/opt/ffmpeg-full/bin:${HOMEBREW_PREFIX}/opt/imagemagick-full/bin:${PATH}"
   MANPATH="${HOMEBREW_PREFIX}/share/man${MANPATH+:$MANPATH}:"
   INFOPATH="${HOMEBREW_PREFIX}/share/info:${INFOPATH:-}"
   export HOMEBREW_PREFIX HOMEBREW_CELLAR HOMEBREW_REPOSITORY PATH MANPATH INFOPATH

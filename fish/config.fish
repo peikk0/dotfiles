@@ -40,6 +40,8 @@ if test -x /opt/homebrew/bin/brew || test -x /usr/local/bin/brew
     set -gx MANPATH $HOMEBREW_PREFIX/share/man $MANPATH
     set -gx INFOPATH $HOMEBREW_PREFIX/share/info $INFOPATH
     fish_add_path --move --path $HOMEBREW_PREFIX/bin $HOMEBREW_PREFIX/sbin
+    # keg-only formulae
+    fish_add_path --move --path $HOMEBREW_PREFIX/opt/{ffmpeg,imagemagick}-full/bin
 end
 
 # Locale
@@ -279,10 +281,6 @@ if status is-interactive
     end
     alias egrep='grep -E'
     alias fgrep='grep -F'
-
-    # homebrew
-
-    command -qv brew; and alias bb='brew bundle --file $XDG_CONFIG_HOME/homebrew/Brewfile'
 
     # kubectl
     command -qv kubectl; and abbr -a k kubectl

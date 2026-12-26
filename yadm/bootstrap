@@ -15,7 +15,7 @@ yadm gitconfig commit.gpgSign true
 yadm remote set-url origin https://gitlab.com/peikk0/dotfiles.git
 yadm remote set-url --push origin git@gitlab.com:peikk0/dotfiles.git
 
-msg ' Updating yadm alternates...'
+msg ' Updating yadm alternates...'
 if [ "$(uname -s)" = 'Linux' ]; then
   case "$(hostnamectl chassis 2>/dev/null)" in
     laptop | convertible) yadm config local.class laptop ;;
@@ -24,17 +24,14 @@ if [ "$(uname -s)" = 'Linux' ]; then
 fi
 yadm alt
 
-# Homebrew
+# macOS
 
 if [ "$(uname -s)" = 'Darwin' ]; then
-  brewfile="${XDG_CONFIG_HOME}/homebrew/Brewfile"
-  brewfile_lock_json="${brewfile}.lock.json"
-  # shellcheck disable=SC3013
-  if ! [ -f "${brewfile_lock_json}" ] || [ "${brewfile}" -nt "${brewfile_lock_json}" ]; then
-    msg ' Updating Homebrew bundle...'
-    brew bundle --file "${brewfile}" --verbose
+  # the other packages come with mise bootstrap, from mise/conf.d/packages.toml
+  if ! command -v mise >/dev/null 2>&1; then
+    msg ' Installing mise...'
+    brew install mise
   fi
-  unset brewfile brewfile_lock_json
 fi
 
 # ArchLinux
