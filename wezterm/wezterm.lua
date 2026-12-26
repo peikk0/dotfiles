@@ -7,7 +7,7 @@ local tabline = wezterm.plugin.require('https://github.com/michaelbrusegard/tabl
 -- wezterm reloads the config when the appearance changes. wezterm.gui is missing in the mux server.
 local system_appearance = wezterm.gui and wezterm.gui.get_appearance() or 'Dark'
 -- theme_mode is set with Leader D to override the system, nil follows it
-local appearance = wezterm.GLOBAL.theme_mode or system_appearance
+local appearance = tostring(wezterm.GLOBAL.theme_mode or system_appearance)
 local theme = require('theme')(appearance:find('Light') and 'Catppuccin Latte' or 'Catppuccin Mocha')
 
 -- Convert a '#RRGGBB' colour to an 'rgba(r,g,b,a)' string
@@ -103,6 +103,10 @@ wezterm.on('open-uri', function(window, pane, uri)
     end
 
     local url = wezterm.url.parse(uri)
+    if not url then
+        return
+    end
+
     local function short_name(host)
         return (host or ''):lower():match('^[^.]*')
     end
@@ -159,7 +163,7 @@ end)
 local appearance_subscribers = { fish = true, nvim = true, opencode = true, tmux = true, yazi = true }
 
 wezterm.on('window-config-reloaded', function(window)
-    local current = wezterm.GLOBAL.theme_mode or window:get_appearance()
+    local current = tostring(wezterm.GLOBAL.theme_mode or window:get_appearance())
     local key = 'appearance_' .. window:window_id()
     if wezterm.GLOBAL[key] == current then
         return
@@ -248,6 +252,8 @@ config.adjust_window_size_when_changing_font_size = false
 config.initial_cols = 160
 config.initial_rows = 48
 config.macos_window_background_blur = 25
+-- Missing from wezterm-types
+---@diagnostic disable-next-line: inject-field
 config.wayland_window_background_blur = true
 config.window_background_opacity = 0.85
 config.window_decorations = 'RESIZE'
