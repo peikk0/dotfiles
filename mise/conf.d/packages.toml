@@ -3,72 +3,72 @@
 
 [bootstrap.packages]
 # Archlinux
-"pacman:7zip" = "latest"
-"pacman:base-devel" = "latest"
-"pacman:bat" = "latest"
-"pacman:btop" = "latest"
-"pacman:cmake" = "latest"
-"pacman:curl" = "latest"
-"pacman:direnv" = "latest"
-"pacman:docker" = "latest"
-"pacman:docker-buildx" = "latest"
-"pacman:duf" = "latest"
-"pacman:eza" = "latest"
-"pacman:fd" = "latest"
-"pacman:ffmpeg" = "latest"
-"pacman:fish" = "latest"
-"pacman:fisher" = "latest"
-"pacman:fx" = "latest"
-"pacman:fzf" = "latest"
-"pacman:git" = "latest"
-"pacman:git-delta" = "latest"
-"pacman:git-lfs" = "latest"
-"pacman:github-cli" = "latest"
-"pacman:gitleaks" = "latest"
-"pacman:glab" = "latest"
-"pacman:gnupg" = "latest"
-"pacman:go-yq" = "latest"
-"pacman:hexyl" = "latest"
-"pacman:hub" = "latest"
-"pacman:imagemagick" = "latest"
-"pacman:ipcalc" = "latest"
-"pacman:jq" = "latest"
-"pacman:k9s" = "latest"
-"pacman:kind" = "latest"
-"pacman:kubectl" = "latest"
-"pacman:kubectx" = "latest"
-"pacman:ldns" = "latest"
-"pacman:less" = "latest"
-"pacman:lesspipe" = "latest"
-"pacman:libarchive" = "latest"
-"pacman:mise" = "latest"
-"pacman:neovim" = "latest"
-"pacman:openssh" = "latest"
-"pacman:pinentry" = "latest"
-"pacman:poppler" = "latest"
-"pacman:procs" = "latest"
-"pacman:pwgen" = "latest"
-"pacman:python" = "latest"
-"pacman:python-pip" = "latest"
-"pacman:python-setuptools" = "latest"
-"pacman:python-virtualenv" = "latest"
-"pacman:resvg" = "latest"
-"pacman:ripgrep" = "latest"
-"pacman:rsync" = "latest"
-"pacman:ruby" = "latest"
-"pacman:starship" = "latest"
-"pacman:tmux" = "latest"
-"pacman:unzip" = "latest"
-"pacman:vim" = "latest"
-"pacman:wget" = "latest"
-"pacman:whois" = "latest"
-"pacman:wl-clipboard" = "latest"
-"pacman:xh" = "latest"
-"pacman:xz" = "latest"
-"pacman:yadm" = "latest"
-"pacman:yazi" = "latest"
-"pacman:yubikey-manager" = "latest"
-"pacman:zoxide" = "latest"
+"pacman:7zip" = { os = "linux" }
+"pacman:base-devel" = { os = "linux" }
+"pacman:bat" = { os = "linux" }
+"pacman:btop" = { os = "linux" }
+"pacman:cmake" = { os = "linux" }
+"pacman:curl" = { os = "linux" }
+"pacman:direnv" = { os = "linux" }
+"pacman:docker" = { os = "linux" }
+"pacman:docker-buildx" = { os = "linux" }
+"pacman:duf" = { os = "linux" }
+"pacman:eza" = { os = "linux" }
+"pacman:fd" = { os = "linux" }
+"pacman:ffmpeg" = { os = "linux" }
+"pacman:fish" = { os = "linux" }
+"pacman:fisher" = { os = "linux" }
+"pacman:fx" = { os = "linux" }
+"pacman:fzf" = { os = "linux" }
+"pacman:git" = { os = "linux" }
+"pacman:git-delta" = { os = "linux" }
+"pacman:git-lfs" = { os = "linux" }
+"pacman:github-cli" = { os = "linux" }
+"pacman:gitleaks" = { os = "linux" }
+"pacman:glab" = { os = "linux" }
+"pacman:gnupg" = { os = "linux" }
+"pacman:go-yq" = { os = "linux" }
+"pacman:hexyl" = { os = "linux" }
+"pacman:hub" = { os = "linux" }
+"pacman:imagemagick" = { os = "linux" }
+"pacman:ipcalc" = { os = "linux" }
+"pacman:jq" = { os = "linux" }
+"pacman:k9s" = { os = "linux" }
+"pacman:kind" = { os = "linux" }
+"pacman:kubectl" = { os = "linux" }
+"pacman:kubectx" = { os = "linux" }
+"pacman:ldns" = { os = "linux" }
+"pacman:less" = { os = "linux" }
+"pacman:lesspipe" = { os = "linux" }
+"pacman:libarchive" = { os = "linux" }
+"pacman:mise" = { os = "linux" }
+"pacman:neovim" = { os = "linux" }
+"pacman:openssh" = { os = "linux" }
+"pacman:pinentry" = { os = "linux" }
+"pacman:poppler" = { os = "linux" }
+"pacman:procs" = { os = "linux" }
+"pacman:pwgen" = { os = "linux" }
+"pacman:python" = { os = "linux" }
+"pacman:python-pip" = { os = "linux" }
+"pacman:python-setuptools" = { os = "linux" }
+"pacman:python-virtualenv" = { os = "linux" }
+"pacman:resvg" = { os = "linux" }
+"pacman:ripgrep" = { os = "linux" }
+"pacman:rsync" = { os = "linux" }
+"pacman:ruby" = { os = "linux" }
+"pacman:starship" = { os = "linux" }
+"pacman:tmux" = { os = "linux" }
+"pacman:unzip" = { os = "linux" }
+"pacman:vim" = { os = "linux" }
+"pacman:wget" = { os = "linux" }
+"pacman:whois" = { os = "linux" }
+"pacman:wl-clipboard" = { os = "linux" }
+"pacman:xh" = { os = "linux" }
+"pacman:xz" = { os = "linux" }
+"pacman:yadm" = { os = "linux" }
+"pacman:yazi" = { os = "linux" }
+"pacman:yubikey-manager" = { os = "linux" }
+"pacman:zoxide" = { os = "linux" }
 
 # macOS, `os` keeps these off Linux, where mise would install them with Linuxbrew
 "brew:bat" = { os = "macos" }
