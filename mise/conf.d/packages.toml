@@ -10,50 +10,68 @@
 "pacman:cmake" = "latest"
 "pacman:curl" = "latest"
 "pacman:direnv" = "latest"
+"pacman:docker" = "latest"
+"pacman:docker-buildx" = "latest"
 "pacman:duf" = "latest"
 "pacman:eza" = "latest"
 "pacman:fd" = "latest"
 "pacman:ffmpeg" = "latest"
 "pacman:fish" = "latest"
 "pacman:fisher" = "latest"
+"pacman:fx" = "latest"
 "pacman:fzf" = "latest"
 "pacman:git" = "latest"
 "pacman:git-delta" = "latest"
 "pacman:git-lfs" = "latest"
+"pacman:github-cli" = "latest"
+"pacman:gitleaks" = "latest"
+"pacman:glab" = "latest"
 "pacman:gnupg" = "latest"
-"pacman:go" = "latest"
+"pacman:go-yq" = "latest"
+"pacman:hexyl" = "latest"
+"pacman:hub" = "latest"
 "pacman:imagemagick" = "latest"
+"pacman:ipcalc" = "latest"
 "pacman:jq" = "latest"
+"pacman:k9s" = "latest"
+"pacman:kind" = "latest"
+"pacman:kubectl" = "latest"
+"pacman:kubectx" = "latest"
+"pacman:ldns" = "latest"
 "pacman:less" = "latest"
 "pacman:lesspipe" = "latest"
 "pacman:libarchive" = "latest"
 "pacman:mise" = "latest"
 "pacman:neovim" = "latest"
-"pacman:nodejs" = "latest"
-"pacman:npm" = "latest"
 "pacman:openssh" = "latest"
+"pacman:pinentry" = "latest"
 "pacman:poppler" = "latest"
 "pacman:procs" = "latest"
+"pacman:pwgen" = "latest"
 "pacman:python" = "latest"
 "pacman:python-pip" = "latest"
+"pacman:python-setuptools" = "latest"
 "pacman:python-virtualenv" = "latest"
 "pacman:resvg" = "latest"
 "pacman:ripgrep" = "latest"
+"pacman:rsync" = "latest"
 "pacman:ruby" = "latest"
 "pacman:starship" = "latest"
 "pacman:tmux" = "latest"
+"pacman:unzip" = "latest"
 "pacman:vim" = "latest"
+"pacman:wget" = "latest"
+"pacman:whois" = "latest"
+"pacman:wl-clipboard" = "latest"
 "pacman:xh" = "latest"
 "pacman:xz" = "latest"
 "pacman:yadm" = "latest"
-"pacman:yarn" = "latest"
 "pacman:yazi" = "latest"
+"pacman:yubikey-manager" = "latest"
 "pacman:zoxide" = "latest"
 
 # macOS, `os` keeps these off Linux, where mise would install them with Linuxbrew
-"brew:awscli" = { os = "macos" }
 "brew:bat" = { os = "macos" }
-"brew:bat-extras" = { os = "macos" }
 "brew:btop" = { os = "macos" }
 "brew:cmake" = { os = "macos" }
 "brew:colima" = { os = "macos" }
@@ -78,7 +96,6 @@
 "brew:gitleaks" = { os = "macos" }
 "brew:glab" = { os = "macos" }
 "brew:gnupg" = { os = "macos" }
-"brew:go" = { os = "macos" }
 "brew:hexyl" = { os = "macos" }
 "brew:hub" = { os = "macos" }
 # keg-only, added to PATH by the shell configs
@@ -89,17 +106,12 @@
 "brew:kind" = { os = "macos" }
 "brew:kubernetes-cli" = { os = "macos" }
 "brew:kubectx" = { os = "macos" }
+"brew:ldns" = { os = "macos" }
 "brew:less" = { os = "macos" }
 "brew:lesspipe" = { os = "macos" }
-"brew:lftp" = { os = "macos" }
 "brew:libarchive" = { os = "macos" }
-"brew:lldb" = { os = "macos" }
-"brew:luarocks" = { os = "macos" }
-"brew:markdownlint-cli" = { os = "macos" }
-"brew:mas" = { os = "macos" }
 "brew:mise" = { os = "macos" }
 "brew:neovim" = { os = "macos" }
-"brew:node" = { os = "macos" }
 "brew:openssh" = { os = "macos" }
 "brew:pinentry" = { os = "macos" }
 "brew:pinentry-mac" = { os = "macos" }
@@ -110,18 +122,20 @@
 "brew:python-setuptools" = { os = "macos" }
 "brew:resvg" = { os = "macos" }
 "brew:ripgrep" = { os = "macos" }
+"brew:rsync" = { os = "macos" }
 "brew:ruby" = { os = "macos" }
 "brew:sevenzip" = { os = "macos" }
 "brew:sipcalc" = { os = "macos" }
 "brew:starship" = { os = "macos" }
 "brew:tmux" = { os = "macos" }
+"brew:unzip" = { os = "macos" }
 "brew:vim" = { os = "macos" }
+"brew:virtualenv" = { os = "macos" }
 "brew:wget" = { os = "macos" }
+"brew:whois" = { os = "macos" }
 "brew:xh" = { os = "macos" }
 "brew:xz" = { os = "macos" }
 "brew:yadm" = { os = "macos" }
-"brew:yamllint" = { os = "macos" }
-"brew:yarn" = { os = "macos" }
 "brew:yazi" = { os = "macos" }
 "brew:ykman" = { os = "macos" }
 "brew:yq" = { os = "macos" }
