@@ -96,12 +96,10 @@ if [ "$(uname -s)" = 'Linux' ]; then
       python-virtualenv \
       resvg \
       ripgrep \
+      ruby \
       rustup \
-      shellcheck \
-      shfmt \
       starship \
       tmux \
-      tree-sitter-cli \
       vim \
       wl-clipboard \
       xh \
