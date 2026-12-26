@@ -16,18 +16,6 @@ source = "../../darkman/scripts/*.sh"
 mode = "symlink"
 variants = [{ os = "linux" }]
 
-# modified tmux terminfo, macOS looks it up in the hexadecimal directory 74
-[dotfiles."~/.local/share/terminfo/t/tmux-256color"]
-source = "../../tmux/terminfo/tmux-256color"
-mode = "symlink"
-variants = [{ os = "macos" }]
-
-[dotfiles."~/.local/share/terminfo/74"]
-source = "~/.local/share/terminfo/t"
-mode = "symlink"
-depends = ["~/.local/share/terminfo/t/tmux-256color"]
-variants = [{ os = "macos" }]
-
 # what cannot be declared as a link, run after the links on every apply
 [bootstrap.hooks]
 post-dotfiles = [
