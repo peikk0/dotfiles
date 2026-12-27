@@ -143,6 +143,21 @@ json:
         - "**/*.json"
         - "**/*.jsonc"
 
+tombi:
+  extends: .alpine
+  stage: test
+  script:
+    - apk add uv
+    - find . -name '*.toml' | sort > toml-files.txt
+    - xargs uvx tombi lint < toml-files.txt
+    - xargs uvx tombi format --check < toml-files.txt
+  rules:
+    - *default-branch
+    - !!merge <<: *merge-request
+      changes:
+        - .gitlab/ci.yml
+        - "**/*.toml"
+
 yamllint:
   extends: .alpine
   stage: test
