@@ -43,7 +43,13 @@
 "pacman:libarchive" = { os = "linux" }
 "pacman:mise" = { os = "linux" }
 "pacman:neovim" = { os = "linux" }
+"pacman:noto-fonts" = { os = "linux" }
+"pacman:noto-fonts-cjk" = { os = "linux" }
+"pacman:noto-fonts-emoji" = { os = "linux" }
+"pacman:noto-fonts-extra" = { os = "linux" }
 "pacman:openssh" = { os = "linux" }
+"pacman:otf-monaspace" = { os = "linux" }
+"pacman:otf-monaspace-nerd" = { os = "linux" }
 "pacman:pinentry" = { os = "linux" }
 "pacman:poppler" = { os = "linux" }
 "pacman:procs" = { os = "linux" }
@@ -58,6 +64,7 @@
 "pacman:ruby" = { os = "linux" }
 "pacman:starship" = { os = "linux" }
 "pacman:tmux" = { os = "linux" }
+"pacman:ttf-noto-nerd" = { os = "linux" }
 "pacman:unzip" = { os = "linux" }
 "pacman:vim" = { os = "linux" }
 "pacman:wget" = { os = "linux" }
