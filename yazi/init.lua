@@ -20,11 +20,11 @@ function Tabs:redraw()
 		local number = string.format(" %d│", i)
 		local icon = icons.directory .. " "
 		local room = math.max(max - ui.width(number) - ui.width(icon) - 1, 1)
-		lines[i] = ui.Line {
+		lines[i] = ui.Line({
 			ui.Span(number):style(text),
 			ui.Span(icon):style(th.mgr.cwd),
 			ui.Span(ui.truncate(cx.tabs[i].name, { max = room }) .. " "):style(text),
-		}
+		})
 		self._offsets[i], pos = pos, pos + lines[i]:width()
 	end
 
