@@ -115,7 +115,7 @@ stylua:
     - apk add stylua
     - |
       status=0
-      for d in nvim wezterm; do
+      for d in nvim wezterm yazi; do
         (cd "${d}" && stylua --check .) || status=1
       done
       exit "${status}"
@@ -128,6 +128,7 @@ stylua:
         - nvim/.stylua.toml
         - wezterm/**/*.lua
         - wezterm/.stylua.toml
+        - yazi/**/*.lua
 
 json:
   extends: .alpine
