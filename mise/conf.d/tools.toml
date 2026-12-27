@@ -57,3 +57,5 @@ yamlfmt = "latest"
 "npm:yaml-language-server" = "latest"
 
 "pypi:pyrefly" = "latest"
+# vint imports pkg_resources, which setuptools 81 and later drop
+"pypi:vim-vint" = { version = "latest", with = ["setuptools<81"] }
