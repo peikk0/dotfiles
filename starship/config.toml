@@ -88,7 +88,7 @@ truncation_symbol = "…/"
 
 [git_branch]
 format = "[$symbol$branch]($style)([  $remote_branch](fg:sapphire))[ ]($style)"
-style = "fg:teal"
+style = "fg:sky"
 symbol = " "
 
 [git_commit]

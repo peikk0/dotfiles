@@ -26,12 +26,12 @@
     # terminal palette names and indices (see wezterm/theme.lua), so that they follow its light or dark scheme
     ui = auto
 [color "branch"]
-    current = "cyan bold"
-    local = "cyan"
+    current = "21 bold"  # sky
+    local = "21"  # sky
     remote = "22"  # sapphire
 [color "decorate"]
     HEAD = "green"
-    branch = "cyan"
+    branch = "21"  # sky
     grafted = "yellow"
     remoteBranch = "22"  # sapphire
     stash = "23"  # lavender

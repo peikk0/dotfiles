@@ -15,7 +15,7 @@ fish_color_end 04a5e5  # sky: separators: ; & and pipes
 fish_color_comment 7c7f93 --italics  # overlay2: comments
 fish_color_error d20f39  # red: syntax errors
 fish_color_gray 9ca0b0  # overlay0: muted text
-fish_color_selection --background=ccd0da  # surface0: selected text in vi visual mode
+fish_color_selection --background=bcc0cc  # surface1: selected text in vi visual mode
 fish_color_search_match --background=ccd0da  # surface0: history search matches
 fish_color_option e64553  # maroon: options, such as -n
 fish_color_operator ea76cb  # pink: variables and expansions, such as $ * ~
@@ -45,7 +45,7 @@ fish_color_end 89dceb  # sky: separators: ; & and pipes
 fish_color_comment 9399b2 --italics  # overlay2: comments
 fish_color_error f38ba8  # red: syntax errors
 fish_color_gray 6c7086  # overlay0: muted text
-fish_color_selection --background=313244  # surface0: selected text in vi visual mode
+fish_color_selection --background=45475a  # surface1: selected text in vi visual mode
 fish_color_search_match --background=313244  # surface0: history search matches
 fish_color_option eba0ac  # maroon: options, such as -n
 fish_color_operator f5c2e7  # pink: variables and expansions, such as $ * ~
@@ -75,7 +75,7 @@ fish_color_end 89dceb  # sky: separators: ; & and pipes
 fish_color_comment 9399b2 --italics  # overlay2: comments
 fish_color_error f38ba8  # red: syntax errors
 fish_color_gray 6c7086  # overlay0: muted text
-fish_color_selection --background=313244  # surface0: selected text in vi visual mode
+fish_color_selection --background=45475a  # surface1: selected text in vi visual mode
 fish_color_search_match --background=313244  # surface0: history search matches
 fish_color_option eba0ac  # maroon: options, such as -n
 fish_color_operator f5c2e7  # pink: variables and expansions, such as $ * ~

@@ -124,6 +124,7 @@ if has('terminfo') || has('nvim')
           \ ['MyBarSecondary', l:sapphire, 'NONE'],
           \ ['MyBarText', l:sky, 'NONE'],
           \ ['MyBarFileInfo', l:teal, 'NONE'],
+          \ ['MyBarPosition', l:blue, 'NONE'],
           \ ['MyBarWarning', l:peach, 'NONE'],
           \ ['MyBarError', l:red, 'NONE'],
           \ ['MyBarInactive', l:overlay1, 'NONE'],

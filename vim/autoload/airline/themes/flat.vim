@@ -1,5 +1,5 @@
 " Flat theme for airline: no section backgrounds.
-" Mode and position take the mode colour, the other sections keep their own.
+" The mode takes the mode colour, the other sections keep their own.
 " Colours are highlight groups, set by the colorscheme config in vimrc.
 
 let g:airline#themes#flat#palette = {}
@@ -9,10 +9,9 @@ function! s:hl(group) abort
 endfunction
 
 function! s:mode(group) abort
-  let l:edge = s:hl(a:group)
   let l:map = airline#themes#generate_color_map(
-        \ l:edge, s:hl('MyBarSecondary'), s:hl('MyBarText'),
-        \ s:hl('MyBarText'), s:hl('MyBarFileInfo'), l:edge)
+        \ s:hl(a:group), s:hl('MyBarSecondary'), s:hl('MyBarText'),
+        \ s:hl('MyBarFileInfo'), s:hl('MyBarText'), s:hl('MyBarPosition'))
   let l:map.airline_warning = s:hl('MyBarWarning')
   let l:map.airline_error = s:hl('MyBarError')
   let l:map.airline_term = s:hl('MyBarText')
