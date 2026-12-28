@@ -23,6 +23,7 @@ These are the dotfiles of `~/.config/`, managed with [yadm](https://yadm.io/). W
 ## Testing
 
 - Run changed configs with `.agents/sandbox COMMAND`, never directly: they would read and change the live files.
+- The sandbox is Linux only. On macOS, do not run configs: run the static checks, and leave live testing to the user.
 - It runs against a throwaway copy of the clone, with the installed tools and plugins, and no network or secrets.
 - It generates the yadm alternates and templates, and applies the mise dotfiles links and hooks. Test another class with `--class laptop`.
 - Do not download what is already installed. Use `--net` only to fetch a new or updated plugin: it is kept in `~/.cache/dotfiles-sandbox/`.
