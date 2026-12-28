@@ -50,6 +50,11 @@
     // Local Git work
     { "action": "shell", "resource": "git add *", "effect": "allow" },
     { "action": "shell", "resource": "git commit *", "effect": "allow" },
+    {
+      "action": "shell",
+      "resource": "git merge --squash *",
+      "effect": "allow",
+    },
     { "action": "shell", "resource": "git switch *", "effect": "allow" },
     { "action": "shell", "resource": "git push *", "effect": "deny" },
   ],

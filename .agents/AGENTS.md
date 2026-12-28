@@ -12,9 +12,11 @@ These are the dotfiles of `~/.config/`, managed with [yadm](https://yadm.io/). W
 ## Workflow
 
 - Never write to the live `~/.config/`, and never run `yadm` on it.
-- Commit on `agent/<topic>` branches based on `main`, unsigned. Never commit to `main`, and never push.
+- Commit on `agent/<topic>` branches based on `main`, with a plain `git commit`. Never push.
+- Only commit to `main` when the user asks you to squash a branch onto it: `git merge --squash BRANCH`, then `git commit -S`, as commits on `main` are signed. If signing fails, stop and tell the user.
+- Never pass `git -c`: it changes what you commit with, and the permission rules do not match it.
 - Commit messages follow Conventional Commits, `type(scope): subject`, with the tool as scope: `feat(vim): …`.
-- I fetch the branch from the clone to test it live, then squash, sign and push it myself.
+- The user fetches from the clone to test live, and does all the pushing.
 - Configs can reload live: every commit must leave them working.
 - Run commands from the root of the clone, without `cd` or `git -C`, so that the permission rules in `.opencode/` match them. That directory is not tracked: in a new clone, copy `.agents/opencode.example.jsonc` to `.opencode/opencode.jsonc`, and add `.opencode/` to `.git/info/exclude`.
 
@@ -34,9 +36,9 @@ These are the dotfiles of `~/.config/`, managed with [yadm](https://yadm.io/). W
 ## Configuration
 
 - Configurations must work on both Arch Linux and macOS, where applicable.
-- I run the latest version of every tool: no support or fallbacks for older ones.
+- The user runs the latest version of every tool: no support or fallbacks for older ones.
 - Follow the XDG Base Directory specification wherever the application allows. Otherwise, keep the file here and link it in `mise/conf.d/dotfiles.toml`. Links there need `mode = "symlink"`.
-- Edit yadm templates and alternates (files with a `##` suffix), never the files generated from them. The sandbox generates them: `yadm alt` on the live files is my job.
+- Edit yadm templates and alternates (files with a `##` suffix), never the files generated from them. The sandbox generates them: running `yadm alt` on the live files is the user's job.
 - Write real glyphs, not `\u` escapes, and check that they survived the edit.
 
 ## Environment variables
