@@ -1,0 +1,218 @@
+#!/usr/bin/env bash
+# Run a command against a throwaway copy of this repository, mounted as
+# ~/.config in an empty home, away from the live one. Linux only.
+#
+# Usage: .agents/sandbox [--net] [--gpu] [--class NAME] COMMAND [ARG...]
+#
+# --net gives network access, and keeps what gets written to the plugin
+# directories and ya's clones in the cache, for later runs. One at a time.
+# --gpu gives access to the GPU, to run Sway headless.
+# --class sets the yadm class, to test other alternates. Defaults to the host's.
+# Files written to /tmp/out, such as screenshots, are kept in the cache, in out/.
+set -euo pipefail
+
+term=${TERM:-dumb}
+[[ $term == dumb ]] && term=xterm-256color
+
+net=false
+gpu=false
+# where `yadm config local.class` is stored, read without running yadm
+yadm_config=${XDG_DATA_HOME:-$HOME/.local/share}/yadm/repo.git/config
+class=$(git config -f "$yadm_config" local.class || true)
+
+usage() {
+  echo "usage: ${0##*/} [--net] [--gpu] [--class NAME] COMMAND [ARG...]" >&2
+  exit 2
+}
+while [[ ${1-} == -* ]]; do
+  case $1 in
+    --net) net=true ;;
+    --gpu) gpu=true ;;
+    --class)
+      (($# > 1)) || usage
+      class=$2
+      shift
+      ;;
+    --)
+      shift
+      break
+      ;;
+    *) usage ;;
+  esac
+  shift
+done
+(($# > 0)) || usage
+
+repo=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)
+cache=${XDG_CACHE_HOME:-$HOME/.cache}/dotfiles-sandbox
+live=$HOME/.config
+uid=$(id -u)
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+# tracked and new files, as they are in the working tree
+mkdir "$tmp/config"
+git -C "$repo" ls-files -coz --exclude-standard |
+  while IFS= read -rd '' f; do
+    # tracked files may have been deleted
+    if [[ -e $repo/$f || -L $repo/$f ]]; then
+      printf '%s\0' "$f"
+    fi
+  done |
+  tar -C "$repo" --null -T - -cf - |
+  tar -C "$tmp/config" -xf -
+
+# copy a file of the live configuration, which the repository does not have
+copy_live() {
+  if [[ -e $live/$1 && ! -e $tmp/config/$1 ]]; then
+    mkdir -p "$tmp/config/$(dirname "$1")"
+    cp -a "$live/$1" "$tmp/config/$(dirname "$1")"
+  fi
+}
+
+# the plugin locks, and the plugins installed by ya and fisher
+for f in nvim/lazy-lock.json yazi/package.toml yazi/plugins fish/fisher_records; do
+  copy_live "$f"
+done
+if [[ -e $live/fish/fisher_records ]]; then
+  # fisher records each file of a plugin as file=~/.config/fish/...
+  while read -r f; do
+    f=${f#file=}
+    f=${f/#\~/$HOME}
+    if [[ $f == "$live"/* ]]; then
+      copy_live "${f#"$live"/}"
+    else
+      echo "${0##*/}: not copied, outside $live: $f" >&2
+    fi
+  done < <(grep -o 'file=[^[:space:]]*' "$live/fish/fisher_records")
+fi
+
+# without its caches, lazy.nvim would rebuild them from scratch
+mkdir "$tmp/lazy-state"
+if [[ -d $HOME/.local/state/nvim/lazy ]]; then
+  cp -a "$HOME/.local/state/nvim/lazy/." "$tmp/lazy-state"
+fi
+
+mkdir -p "$cache/out"
+
+args=(
+  --unshare-all --die-with-parent --new-session
+  --ro-bind /usr /usr
+  --ro-bind /etc /etc
+  --symlink usr/bin /bin
+  --symlink usr/bin /sbin
+  --symlink usr/lib /lib
+  --symlink usr/lib /lib64
+  # root is not mapped, and ssh rejects configuration files owned by others
+  --tmpfs /etc/ssh/ssh_config.d
+  --ro-bind-try /opt /opt
+  --ro-bind-try /sys /sys
+  --ro-bind-try /var/cache/fontconfig /var/cache/fontconfig
+  --proc /proc
+  --dev /dev
+  --tmpfs /tmp
+  --bind "$cache/out" /tmp/out
+  --perms 0700 --tmpfs "/run/user/$uid"
+  --tmpfs "$HOME"
+  --bind "$tmp/config" "$HOME/.config"
+  --ro-bind-try "$HOME/.local/share/rustup" "$HOME/.local/share/rustup"
+  --ro-bind-try "$HOME/.local/share/cargo/bin" "$HOME/.local/share/cargo/bin"
+  --bind "$tmp/lazy-state" "$HOME/.local/state/nvim/lazy"
+  --ro-bind-try "$HOME/.local/share/fonts" "$HOME/.local/share/fonts"
+)
+
+# Installed tools: mise's, and the Go ones go.nvim installs in GOPATH. Some,
+# such as lua-language-server, write to their install directory. The Go build
+# cache spares compiling the standard library on every run.
+for d in .local/share/mise .local/share/go .cache/go-build; do
+  src=$HOME/$d
+  if [[ -d $src ]]; then
+    args+=(--overlay-src "$src" --tmp-overlay "$src")
+  fi
+done
+
+# Live plugins and ya's clones are a read-only layer, with the cached changes
+# on top. Two writers would corrupt the cache.
+if $net; then
+  exec {lock}>"$cache/lock"
+  flock -n "$lock" || {
+    echo "${0##*/}: another --net run is using the cache" >&2
+    exit 1
+  }
+fi
+for d in .local/share/{nvim/lazy,nvim/site,vim,tmux/plugins,wezterm/plugins} \
+  .cache/yazi/packages; do
+  src=$HOME/$d
+  dest=$src
+  name=${d#.local/share/}
+  name=${name#.cache/}
+  upper=$cache/${name//\//-}/upper
+  work=$cache/${name//\//-}/work
+  [[ -d $src ]] || continue
+  if $net; then
+    # overlayfs wants it empty, and an interrupted run leaves files behind
+    if [[ -d $work ]]; then
+      chmod -R u+rwx "$work"
+      rm -rf "$work"
+    fi
+    mkdir -p "$upper" "$work"
+    args+=(--overlay-src "$src" --overlay "$upper" "$work" "$dest")
+  else
+    args+=(--overlay-src "$src")
+    [[ -d $upper ]] && args+=(--overlay-src "$upper")
+    args+=(--tmp-overlay "$dest")
+  fi
+done
+
+if $net; then
+  args+=(--share-net --ro-bind-try /run/systemd/resolve /run/systemd/resolve)
+fi
+
+args+=(
+  --clearenv
+  --setenv HOME "$HOME"
+  --setenv USER "$(id -un)"
+  --setenv LANG "${LANG:-C.UTF-8}"
+  --setenv TERM "$term"
+  --setenv SHELL /usr/bin/fish
+  --setenv XDG_CONFIG_HOME "$HOME/.config"
+  --setenv XDG_CACHE_HOME "$HOME/.cache"
+  --setenv XDG_DATA_HOME "$HOME/.local/share"
+  --setenv XDG_STATE_HOME "$HOME/.local/state"
+  --setenv RUSTUP_HOME "$HOME/.local/share/rustup"
+  --setenv CARGO_HOME "$HOME/.local/share/cargo"
+  --setenv XDG_RUNTIME_DIR "/run/user/$uid"
+  --setenv TERMINFO_DIRS "$HOME/.local/share/terminfo:/usr/local/share/terminfo:/usr/share/terminfo"
+  --setenv GOPATH "$HOME/.local/share/go"
+  --setenv PATH "$HOME/.local/share/go/bin:$HOME/.local/share/mise/shims:/usr/local/bin:/usr/bin"
+  --chdir "$HOME/.config"
+)
+
+if $gpu; then
+  # the NVIDIA driver also needs its own devices
+  for node in /dev/dri/renderD* /dev/nvidiactl /dev/nvidia[0-9]*; do
+    [[ -e $node ]] || continue
+    args+=(--dev-bind "$node" "$node")
+  done
+  args+=(--setenv WLR_BACKENDS headless --setenv WLR_LIBINPUT_NO_DEVICES 1)
+fi
+
+# Generate the alternates and templates with a scratch yadm repository, then
+# let mise link the dotfiles and run its hooks, as on a real machine. The
+# plugins are already copied: `ya` is stubbed out for the hooks, so that no run
+# fetches from upstream unasked.
+# shellcheck disable=SC2016 # expanded inside the sandbox
+setup='class=$1
+  shift
+  yadm init -w "$HOME/.config" >/dev/null
+  if [ -n "$class" ]; then yadm config local.class "$class"; fi
+  yadm add -A >/dev/null
+  yadm alt >/dev/null
+  mkdir /tmp/stubs
+  ln -s /usr/bin/true /tmp/stubs/ya
+  PATH=/tmp/stubs:$PATH mise --quiet dotfiles apply --yes
+  rm -r /tmp/stubs
+  exec "$@"'
+
+bwrap "${args[@]}" sh -ec "$setup" sandbox "$class" "$@"
