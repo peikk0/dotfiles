@@ -15,3 +15,8 @@ padding = { open = "█", close = "█" }
 [status]
 sep_left = { open = "", close = "" }
 sep_right = { open = "", close = "" }
+
+# The plugin defaults differ from the git status colours of Starship and Neovim
+[git]
+untracked = { fg = "21" }   # sky
+updated = { fg = "red" }    # conflicts
