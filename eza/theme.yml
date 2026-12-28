@@ -60,15 +60,15 @@ links:
 git:
   new: { foreground: "2" }
   modified: { foreground: "3" }
-  deleted: { foreground: "20" }
-  renamed: { foreground: "6" }
+  deleted: { foreground: "1" }
+  renamed: { foreground: "19" }
   typechange: { foreground: "5" }
   ignored: { foreground: "26" }
-  conflicted: { foreground: "16" }
+  conflicted: { foreground: "1" }
 
 git_repo:
-  branch_main: { foreground: "15" }
-  branch_other: { foreground: "19" }
+  branch_main: { foreground: "21" }
+  branch_other: { foreground: "21" }
   git_clean: { foreground: "2" }
   git_dirty: { foreground: "20" }
 
