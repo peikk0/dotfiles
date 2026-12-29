@@ -1,0 +1,145 @@
+---
+# Set up with `pre-commit install --install-hooks`, see README.md. CI has its own jobs, in .gitlab/ci.yml: keep the
+# linters and formatters of both in step.
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: fix-byte-order-marker
+      - id: detect-private-key
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+      - id: check-symlinks
+      - id: destroyed-symlinks
+      - id: check-xml
+      - id: check-ast
+      - id: debug-statements
+
+  # installed tools, as in the shell and the editor, and the scripts of .pre-commit
+  - repo: local
+    hooks:
+      # Secrets
+      - id: gitleaks
+        name: Detect hardcoded secrets
+        language: system
+        entry: mise exec gitleaks -- gitleaks git --pre-commit --redact --staged --verbose
+        pass_filenames: false
+
+      # Shell
+      - id: shfmt
+        name: shfmt
+        language: system
+        entry: mise exec shfmt -- shfmt --write -i 2 -ci
+        types: [shell]
+
+      - id: shellcheck
+        name: shellcheck
+        language: system
+        entry: mise exec shellcheck -- shellcheck --external-sources --source-path=SCRIPTDIR
+        types: [shell]
+        require_serial: true
+
+      # fish
+      - id: fish-indent
+        name: fish_indent
+        language: system
+        entry: fish_indent --write
+        files: ^fish/.*\.fish$
+
+      - id: fish-syntax
+        name: fish --no-execute
+        language: system
+        # one file at a time: fish only checks the first
+        entry: sh -c 's=0; for f; do fish --no-execute "$f" || s=1; done; exit $s' --
+        files: ^fish/.*\.fish$
+
+      # Lua and Vim
+      - id: stylua
+        name: stylua
+        language: system
+        entry: mise exec stylua -- stylua --search-parent-directories
+        types: [lua]
+        files: ^(nvim|wezterm|yazi)/
+
+      - id: selene
+        name: selene
+        language: system
+        # it reads selene.toml from the current directory only
+        entry: >-
+          mise exec aqua:Kampfkarren/selene -- sh -c
+          's=0; for f; do (cd "${f%%/*}" && selene -q "${f#*/}") || s=1; done; exit $s' --
+        files: ^(nvim|wezterm|yazi)/.*\.lua$
+
+      - id: vint
+        name: vint
+        language: system
+        entry: mise exec pypi:vim-vint -- vint --color --warning
+        files: ^vim/(vimrc|[^/]*\.vim)$
+
+      # Data formats
+      - id: tombi-format
+        name: tombi-format
+        language: system
+        entry: mise exec tombi -- tombi format
+        types: [toml]
+
+      - id: tombi-lint
+        name: tombi-lint
+        language: system
+        entry: mise exec tombi -- tombi lint
+        types: [toml]
+
+      - id: yamllint
+        name: yamllint
+        language: system
+        entry: mise exec yamllint -- yamllint --strict
+        types: [yaml]
+
+      - id: prettier
+        name: prettier
+        language: system
+        entry: mise exec prettier -- prettier --write
+        files: \.jsonc?$
+
+      # Checks of this repository, in .pre-commit/
+      - id: mise-names
+        name: new mise packages and tools exist
+        language: system
+        entry: .pre-commit/check_mise_names.py
+        files: ^(mise|\.pre-commit)/
+        pass_filenames: false
+
+      - id: package-os
+        name: mise packages have their os
+        language: system
+        entry: .pre-commit/check_package_os.py
+        files: ^(mise/conf\.d/packages\.toml|\.pre-commit/check_package_os\.py)$
+        pass_filenames: false
+
+      - id: keymaps
+        name: keymaps have a desc
+        language: system
+        entry: nvim --clean -l .pre-commit/check_keymaps.lua
+        files: ^(\.pre-commit|nvim)/
+        pass_filenames: false
+
+  - repo: https://github.com/renovatebot/pre-commit-hooks
+    rev: 45.57.0
+    hooks:
+      - id: renovate-config-validator
+
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.5.0
+    hooks:
+      - id: conventional-pre-commit
+        args: [--force-scope]

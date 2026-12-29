@@ -19,3 +19,19 @@ My `~/.config/` directory, for Arch Linux and macOS, managed with [yadm](https:/
 ```sh
 yadm clone https://gitlab.com/peikk0/dotfiles.git -w ~/.config --bootstrap
 ```
+
+## Development
+
+Commits are checked by [pre-commit](https://pre-commit.com/), which `mise` installs. In a clone, set it up with:
+
+```sh
+pre-commit install --install-hooks
+```
+
+To check the commits made with `yadm` too:
+
+```sh
+yadm enter pre-commit install --install-hooks
+```
+
+It stashes unstaged changes while it runs.

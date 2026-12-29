@@ -24,7 +24,6 @@
 "pacman:git-delta" = { os = "linux" }
 "pacman:git-lfs" = { os = "linux" }
 "pacman:github-cli" = { os = "linux" }
-"pacman:gitleaks" = { os = "linux" }
 "pacman:glab" = { os = "linux" }
 "pacman:gnupg" = { os = "linux" }
 "pacman:go-yq" = { os = "linux" }
@@ -100,7 +99,6 @@
 "brew:git" = { os = "macos" }
 "brew:git-delta" = { os = "macos" }
 "brew:git-lfs" = { os = "macos" }
-"brew:gitleaks" = { os = "macos" }
 "brew:glab" = { os = "macos" }
 "brew:gnupg" = { os = "macos" }
 "brew:hexyl" = { os = "macos" }

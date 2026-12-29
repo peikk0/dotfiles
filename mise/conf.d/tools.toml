@@ -14,6 +14,7 @@ bun = "latest"
 checkmake = "latest"
 editorconfig-checker = "latest"
 gcloud = "latest"
+gitleaks = "latest"
 hadolint = "latest"
 harper-ls = "latest"
 helm = "latest"
@@ -58,6 +59,7 @@ yamlfmt = "latest"
 "npm:vim-language-server" = "latest"
 "npm:yaml-language-server" = "latest"
 
+"pypi:pre-commit" = "latest"
 "pypi:pyrefly" = "latest"
 # vint imports pkg_resources, which setuptools 81 and later drop
 "pypi:vim-vint" = { version = "latest", with = ["setuptools<81"] }
