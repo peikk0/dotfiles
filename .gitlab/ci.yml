@@ -96,7 +96,7 @@ mise:
     # the repository is ~/.config, so mise reads its mise/ directory
     XDG_CONFIG_HOME: $CI_PROJECT_DIR
   script:
-    - pacman -Syu --noconfirm --needed mise
+    - pacman -Syu --noconfirm --needed mise gcc-libs
     - mise bootstrap packages apply --manager pacman --yes
     - mise install --yes
   rules:
