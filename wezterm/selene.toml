@@ -1,0 +1,6 @@
+std = "selene-std"
+
+[lints]
+# `\x1b` is valid: WezTerm runs Lua 5.4, which selene does not know
+bad_string_escape = "allow"
+mixed_table = "allow"

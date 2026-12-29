@@ -9,6 +9,16 @@
     ":maintainLockFilesWeekly",
     ":semanticCommits"
   ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "CI variables under a `# renovate:` comment, with their checksum if any",
+      "managerFilePatterns": [".gitlab/ci.yml"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: versioning=(?<versioning>\\S+))?\\s+\\w+_VERSION: \"?(?<currentValue>[^\"\\s]+)\"?(?:\\s+\\w+_SHA256: \"?(?<currentDigest>[a-f0-9]{64}))?"
+      ]
+    }
+  ],
   "gitlabci": {
     "managerFilePatterns": [".gitlab/ci.yml"]
   },

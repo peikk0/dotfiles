@@ -1,0 +1,8 @@
+---
+# Neovim, for selene
+base: lua51
+globals:
+  Snacks:
+    any: true
+  vim:
+    any: true

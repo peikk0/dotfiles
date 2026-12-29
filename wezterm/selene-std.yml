@@ -1,0 +1,6 @@
+---
+# WezTerm's Lua 5.4, for selene
+base: lua51
+globals:
+  table.unpack:
+    any: true

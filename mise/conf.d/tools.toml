@@ -37,6 +37,7 @@ uv = "latest"  # installs the pypi: tools
 yamllint = "latest"
 yamlfmt = "latest"
 
+"aqua:Kampfkarren/selene" = "latest"
 "gem:pry" = "latest"
 "gem:rubocop" = "latest"
 "gem:ruby-lsp" = "latest"

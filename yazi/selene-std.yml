@@ -1,0 +1,22 @@
+---
+# the globals of Yazi, for selene
+base: lua51
+globals:
+  Command:
+    any: true
+  Header:
+    any: true
+  Status:
+    any: true
+  Tabs:
+    any: true
+  cx:
+    any: true
+  rt:
+    any: true
+  th:
+    any: true
+  ui:
+    any: true
+  ya:
+    any: true

@@ -1,0 +1,4 @@
+std = "selene-std"
+
+[lints]
+mixed_table = "allow"  # plugin specs are written that way
