@@ -1,5 +1,7 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  // Not at the root, so not found automatically
+  "instructions": [".agents/AGENTS.md"],
   // Copy to .opencode/opencode.jsonc, see AGENTS.md. For this clone only, on top
   // of the global rules. Last matching rule wins.
   "permissions": [
