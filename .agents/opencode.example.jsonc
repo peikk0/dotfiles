@@ -12,6 +12,15 @@
     // Commit messages are written there, and are harmless
     { "action": "edit", "resource": ".git/COMMIT_EDITMSG", "effect": "allow" },
     { "action": "edit", "resource": ".opencode/*", "effect": "ask" },
+    // Run unconfined by the Git hooks
+    {
+      "action": "edit",
+      "resource": ".pre-commit-config.yaml",
+      "effect": "ask",
+    },
+    { "action": "edit", "resource": ".pre-commit/*", "effect": "ask" },
+    // Never the live files
+    { "action": "edit", "resource": "~/.config/*", "effect": "deny" },
 
     // Sandbox, offline
     { "action": "shell", "resource": ".agents/sandbox *", "effect": "allow" },
@@ -54,10 +63,23 @@
     { "action": "shell", "resource": "git commit *", "effect": "allow" },
     {
       "action": "shell",
-      "resource": "git merge --squash *",
+      "resource": "git merge --ff-only *",
       "effect": "allow",
     },
     { "action": "shell", "resource": "git switch *", "effect": "allow" },
     { "action": "shell", "resource": "git push *", "effect": "deny" },
+    // These change what gets committed, or skip the hooks
+    { "action": "shell", "resource": "git -c *", "effect": "deny" },
+    { "action": "shell", "resource": "git config *", "effect": "ask" },
+    {
+      "action": "shell",
+      "resource": "git commit *--no-verify*",
+      "effect": "deny",
+    },
+    { "action": "shell", "resource": "git commit -n *", "effect": "deny" },
+    { "action": "shell", "resource": "git commit * -n *", "effect": "deny" },
+    { "action": "shell", "resource": "SKIP=*", "effect": "deny" },
+    // The live dotfiles are the user's
+    { "action": "shell", "resource": "yadm *", "effect": "deny" },
   ],
 }

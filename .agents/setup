@@ -1,0 +1,15 @@
+#!/bin/sh
+# Set up a clone for agents to work in. Safe to run again.
+set -eu
+cd "$(dirname -- "$0")/.."
+
+pre-commit install --install-hooks
+
+mkdir -p .opencode
+if [ ! -e .opencode/opencode.jsonc ]; then
+  cp .agents/opencode.example.jsonc .opencode/opencode.jsonc
+elif ! cmp -s .agents/opencode.example.jsonc .opencode/opencode.jsonc; then
+  echo "setup: .opencode/opencode.jsonc differs from the example, merge by hand" >&2
+fi
+exclude=$(git rev-parse --git-path info/exclude)
+grep -qxF .opencode/ "$exclude" 2>/dev/null || echo .opencode/ >>"$exclude"
