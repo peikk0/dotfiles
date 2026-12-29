@@ -9,6 +9,9 @@
 # --gpu gives access to the GPU, to run Sway headless.
 # --class sets the yadm class, to test other alternates. Defaults to the host's.
 # Files written to /tmp/out, such as screenshots, are kept in the cache, in out/.
+#
+# What a tool needs goes in sandbox.d/TOOL.sh, sourced here, on the host. It only
+# calls the helpers below, with paths relative to the home directory.
 set -euo pipefail
 
 term=${TERM:-dumb}
@@ -63,7 +66,15 @@ git -C "$repo" ls-files -coz --exclude-standard |
   tar -C "$repo" --null -T - -cf - |
   tar -C "$tmp/config" -xf -
 
-# copy a file of the live configuration, which the repository does not have
+ro_dirs=()
+scratch_dirs=()
+plugin_dirs=()
+env_args=()
+extra_path=
+stubs=()
+
+# copy a file of the live configuration, which the repository does not have,
+# relative to ~/.config
 copy_live() {
   if [[ -e $live/$1 && ! -e $tmp/config/$1 ]]; then
     mkdir -p "$tmp/config/$(dirname "$1")"
@@ -71,28 +82,27 @@ copy_live() {
   fi
 }
 
-# the plugin locks, and the plugins installed by ya and fisher
-for f in nvim/lazy-lock.json yazi/package.toml yazi/plugins fish/fisher_records; do
-  copy_live "$f"
-done
-if [[ -e $live/fish/fisher_records ]]; then
-  # fisher records each file of a plugin as file=~/.config/fish/...
-  while read -r f; do
-    f=${f#file=}
-    f=${f/#\~/$HOME}
-    if [[ $f == "$live"/* ]]; then
-      copy_live "${f#"$live"/}"
-    else
-      echo "${0##*/}: not copied, outside $live: $f" >&2
-    fi
-  done < <(grep -o 'file=[^[:space:]]*' "$live/fish/fisher_records")
-fi
+# mounted read-only
+ro_dir() { ro_dirs+=("$HOME/$1"); }
+# writable, and thrown away
+scratch_dir() { scratch_dirs+=("$HOME/$1"); }
+# as scratch_dir, but what a --net run writes is kept in the cache
+plugin_dir() { plugin_dirs+=("$HOME/$1"); }
+setenv() { env_args+=(--setenv "$1" "$2"); }
+# prepended to PATH, in the order of the calls
+path_add() { extra_path+=$HOME/$1:; }
+# do nothing instead of running this command in the mise hooks
+stub() { stubs+=("$1"); }
+gpu_enabled() { $gpu; }
 
-# without its caches, lazy.nvim would rebuild them from scratch
-mkdir "$tmp/lazy-state"
-if [[ -d $HOME/.local/state/nvim/lazy ]]; then
-  cp -a "$HOME/.local/state/nvim/lazy/." "$tmp/lazy-state"
-fi
+for f in "$repo"/.agents/sandbox.d/*.sh; do
+  # shellcheck source=/dev/null
+  source "$f"
+done
+
+# mise installs most tools. Some, such as lua-language-server, write to their
+# install directory.
+scratch_dir .local/share/mise
 
 mkdir -p "$cache/out"
 
@@ -116,19 +126,14 @@ args=(
   --perms 0700 --tmpfs "/run/user/$uid"
   --tmpfs "$HOME"
   --bind "$tmp/config" "$HOME/.config"
-  --ro-bind-try "$HOME/.local/share/rustup" "$HOME/.local/share/rustup"
-  --ro-bind-try "$HOME/.local/share/cargo/bin" "$HOME/.local/share/cargo/bin"
-  --bind "$tmp/lazy-state" "$HOME/.local/state/nvim/lazy"
-  --ro-bind-try "$HOME/.local/share/fonts" "$HOME/.local/share/fonts"
 )
 
-# Installed tools: mise's, and the Go ones go.nvim installs in GOPATH. Some,
-# such as lua-language-server, write to their install directory. The Go build
-# cache spares compiling the standard library on every run.
-for d in .local/share/mise .local/share/go .cache/go-build; do
-  src=$HOME/$d
-  if [[ -d $src ]]; then
-    args+=(--overlay-src "$src" --tmp-overlay "$src")
+for d in "${ro_dirs[@]}"; do
+  args+=(--ro-bind-try "$d" "$d")
+done
+for d in "${scratch_dirs[@]}"; do
+  if [[ -d $d ]]; then
+    args+=(--overlay-src "$d" --tmp-overlay "$d")
   fi
 done
 
@@ -141,11 +146,10 @@ if $net; then
     exit 1
   }
 fi
-for d in .local/share/{nvim/lazy,nvim/site,vim,tmux/plugins,wezterm/plugins} \
-  .cache/yazi/packages; do
-  src=$HOME/$d
+for src in "${plugin_dirs[@]}"; do
   dest=$src
-  name=${d#.local/share/}
+  name=${src#"$HOME"/}
+  name=${name#.local/share/}
   name=${name#.cache/}
   upper=$cache/${name//\//-}/upper
   work=$cache/${name//\//-}/work
@@ -175,17 +179,13 @@ args+=(
   --setenv USER "$(id -un)"
   --setenv LANG "${LANG:-C.UTF-8}"
   --setenv TERM "$term"
-  --setenv SHELL /usr/bin/fish
   --setenv XDG_CONFIG_HOME "$HOME/.config"
   --setenv XDG_CACHE_HOME "$HOME/.cache"
   --setenv XDG_DATA_HOME "$HOME/.local/share"
   --setenv XDG_STATE_HOME "$HOME/.local/state"
-  --setenv RUSTUP_HOME "$HOME/.local/share/rustup"
-  --setenv CARGO_HOME "$HOME/.local/share/cargo"
   --setenv XDG_RUNTIME_DIR "/run/user/$uid"
-  --setenv TERMINFO_DIRS "$HOME/.local/share/terminfo:/usr/local/share/terminfo:/usr/share/terminfo"
-  --setenv GOPATH "$HOME/.local/share/go"
-  --setenv PATH "$HOME/.local/share/go/bin:$HOME/.local/share/mise/shims:/usr/local/bin:/usr/bin"
+  --setenv PATH "$extra_path$HOME/.local/share/mise/shims:/usr/local/bin:/usr/bin"
+  "${env_args[@]}"
   --chdir "$HOME/.config"
 )
 
@@ -195,24 +195,22 @@ if $gpu; then
     [[ -e $node ]] || continue
     args+=(--dev-bind "$node" "$node")
   done
-  args+=(--setenv WLR_BACKENDS headless --setenv WLR_LIBINPUT_NO_DEVICES 1)
 fi
 
 # Generate the alternates and templates with a scratch yadm repository, then
-# let mise link the dotfiles and run its hooks, as on a real machine. The
-# plugins are already copied: `ya` is stubbed out for the hooks, so that no run
-# fetches from upstream unasked.
+# let mise link the dotfiles and run its hooks, as on a real machine, with the
+# stubbed commands doing nothing.
 # shellcheck disable=SC2016 # expanded inside the sandbox
-setup='class=$1
-  shift
+setup='class=$1 stubs=$2
+  shift 2
   yadm init -w "$HOME/.config" >/dev/null
   if [ -n "$class" ]; then yadm config local.class "$class"; fi
   yadm add -A >/dev/null
   yadm alt >/dev/null
   mkdir /tmp/stubs
-  ln -s /usr/bin/true /tmp/stubs/ya
+  for s in $stubs; do ln -s /usr/bin/true "/tmp/stubs/$s"; done
   PATH=/tmp/stubs:$PATH mise --quiet dotfiles apply --yes
   rm -r /tmp/stubs
   exec "$@"'
 
-bwrap "${args[@]}" sh -ec "$setup" sandbox "$class" "$@"
+bwrap "${args[@]}" sh -ec "$setup" sandbox "$class" "${stubs[*]}" "$@"

@@ -8,6 +8,7 @@
     { "action": "edit", "resource": "/*", "effect": "ask" },
     // These would let allowed commands run unconfined, or widen these rules
     { "action": "edit", "resource": ".agents/sandbox", "effect": "ask" },
+    { "action": "edit", "resource": ".agents/sandbox.d/*", "effect": "ask" },
     { "action": "edit", "resource": ".git/*", "effect": "ask" },
     // Commit messages are written there, and are harmless
     { "action": "edit", "resource": ".git/COMMIT_EDITMSG", "effect": "allow" },
