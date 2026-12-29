@@ -10,6 +10,7 @@ python = { version = "latest", depends = ["uv"], postinstall = 'uv pip install -
 ruby = "latest"
 
 aws-cli = "latest"
+bun = "latest"
 checkmake = "latest"
 editorconfig-checker = "latest"
 gcloud = "latest"

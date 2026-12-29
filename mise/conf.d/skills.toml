@@ -1,0 +1,10 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Agent skills: cloned by `mise bootstrap`, updated with `--update`, and linked
+# to where OpenCode looks them up by a hook in dotfiles.toml
+
+[bootstrap.repos]
+"~/.local/share/agent-skills/awesome-copilot" = { url = "https://github.com/github/awesome-copilot.git", depth = 1 }
+"~/.local/share/agent-skills/caveman" = { url = "https://github.com/JuliusBrussee/caveman.git", depth = 1 }
+"~/.local/share/agent-skills/humanizer" = { url = "https://github.com/blader/humanizer.git", depth = 1 }
+"~/.local/share/agent-skills/iso-24495" = { url = "https://github.com/GaZmagik/iso-24495.git", depth = 1 }
+"~/.local/share/agent-skills/mattpocock-skills" = { url = "https://github.com/mattpocock/skills.git", depth = 1 }
