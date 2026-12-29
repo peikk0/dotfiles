@@ -41,7 +41,10 @@ post-dotfiles = [
     iso-24495/skills/iso-24495-5 \
     iso-24495/skills/iso-24495-code \
     iso-24495/skills/iso-24495-text-audit \
-    mattpocock-skills/skills/productivity/teach; do
+    mattpocock-skills/skills/productivity/grill-me \
+    mattpocock-skills/skills/productivity/grilling \
+    mattpocock-skills/skills/productivity/teach \
+    mattpocock-skills/skills/productivity/writing-for-agents; do
     ln -sfn "$HOME/.local/share/agent-skills/$skill" "${XDG_CONFIG_HOME}/opencode/skills/${skill##*/}"
   done
   ''',
