@@ -147,13 +147,6 @@ fi
 
 # }}}
 
-# {{{ Claude
-
-CLAUDE_CONFIG_DIR="${XDG_CONFIG_HOME}/claude"
-export CLAUDE_CONFIG_DIR
-
-# }}}
-
 # {{{ Docker
 
 DOCKER_CONFIG="${XDG_CONFIG_HOME}/docker"
