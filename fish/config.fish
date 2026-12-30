@@ -186,8 +186,7 @@ fish_add_path --move --path $CARGO_HOME/bin
 
 set -gx ENV $XDG_CONFIG_HOME/sh/profile
 
-# Terraform
-set -gx CHECKPOINT_DISABLE true
+# Terraform and OpenTofu
 set -gx TF_CLI_CONFIG_FILE $XDG_CONFIG_HOME/terraform/terraformrc
 
 # TFLint

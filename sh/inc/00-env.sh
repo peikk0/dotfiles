@@ -275,11 +275,10 @@ export ENV
 
 # }}}
 
-# {{{ Terraform
+# {{{ Terraform and OpenTofu
 
-CHECKPOINT_DISABLE=true
 TF_CLI_CONFIG_FILE="${XDG_CONFIG_HOME}/terraform/terraformrc"
-export CHECKPOINT_DISABLE TF_CLI_CONFIG_FILE
+export TF_CLI_CONFIG_FILE
 
 # }}}
 

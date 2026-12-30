@@ -19,6 +19,8 @@ variants = [{ os = "linux" }]
 # what cannot be declared as a link, run after the links on every apply
 [bootstrap.hooks]
 post-dotfiles = [
+  # Terraform and OpenTofu require the provider cache directory to exist
+  'mkdir -p "${XDG_CACHE_HOME}/terraform/plugins"',
   # custom wezterm terminfo, compiled rather than linked
   'tic -x -o "${XDG_DATA_HOME}/terminfo" "${XDG_CONFIG_HOME}/wezterm/wezterm.terminfo"',
   # Yazi plugins, at their latest version
