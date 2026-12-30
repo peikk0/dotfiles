@@ -6,7 +6,7 @@ return {
         'saghen/blink.lib',
     },
     build = function()
-        require('blink.pairs').build():pwait()
+        require('blink.pairs').build():wait()
     end,
     ---@module 'blink.pairs'
     ---@type blink.pairs.Config
