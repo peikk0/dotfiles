@@ -35,18 +35,19 @@ tombi = "latest"
 tree-sitter = "latest"  # the CLI, for nvim-treesitter to build parsers
 trivy = "latest"
 uv = "latest"  # installs the pypi: tools
-yamllint = "latest"
 yamlfmt = "latest"
+yamllint = "latest"
 
 "aqua:Kampfkarren/selene" = "latest"
 "gem:pry" = "latest"
 "gem:rubocop" = "latest"
 "gem:ruby-lsp" = "latest"
 
+"github:clangd/clangd" = "latest"
+"github:opentofu/tofu-ls" = "latest"
 "github:reteps/dockerfmt" = "latest"
 # the VSIX keeps the adapter here
 "github:vadimcn/codelldb" = { version = "latest", bin_path = "extension/adapter" }
-"github:clangd/clangd" = "latest"
 
 "go:github.com/hashicorp/hcl/v2/cmd/hclfmt" = "latest"
 
@@ -55,8 +56,8 @@ yamlfmt = "latest"
 "npm:fish-lsp" = "latest"
 "npm:@herb-tools/language-server" = "latest"
 "npm:markdownlint-cli" = "latest"
-"npm:vscode-langservers-extracted" = "latest"
 "npm:vim-language-server" = "latest"
+"npm:vscode-langservers-extracted" = "latest"
 "npm:yaml-language-server" = "latest"
 
 "pypi:pre-commit" = "latest"

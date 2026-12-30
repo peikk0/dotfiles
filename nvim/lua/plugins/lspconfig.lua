@@ -86,6 +86,10 @@ return {
         -- tombi formats TOML, mise files included
         vim.lsp.config('mise', { init_options = { formatting = false } })
 
+        local terraform = require('util.terraform')
+        vim.lsp.config('terraformls', { root_dir = terraform.root_dir({ tofu = false }) })
+        vim.lsp.config('tofu_ls', { root_dir = terraform.root_dir({ tofu = true }) })
+
         -- the servers are installed by mise (~/.config/mise/conf.d/tools.toml).
         -- rust_analyzer is installed by rustup instead, and started by rustaceanvim
         vim.lsp.enable({
@@ -105,6 +109,7 @@ return {
             'ruby_lsp',
             'ruff',
             'terraformls',
+            'tofu_ls',
             'tombi',
             'vimls',
             'yamlls',

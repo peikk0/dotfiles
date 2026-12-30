@@ -40,13 +40,8 @@ return {
             ruby = { 'rubocop' },
             rust = { 'rustfmt' },
             sh = { 'shfmt' },
-            terraform = function(bufnr)
-                if vim.endswith(vim.api.nvim_buf_get_name(bufnr), '.tofu') then
-                    return { 'tofu_fmt' }
-                end
-                return { 'terraform_fmt' }
-            end,
-            ['terraform-vars'] = { 'terraform_fmt' },
+            terraform = require('util.terraform').formatters,
+            ['terraform-vars'] = require('util.terraform').formatters,
             yaml = { 'yamlfmt' },
         },
         format_on_save = function(bufnr)
