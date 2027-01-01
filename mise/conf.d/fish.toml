@@ -1,0 +1,4 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[tools]
+"npm:fish-lsp" = "latest"

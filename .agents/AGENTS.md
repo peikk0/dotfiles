@@ -81,7 +81,7 @@ These are guidelines, not hard rules.
 
 - `yadm/bootstrap` sets up a new machine.
 - `mise` installs both system packages (pacman, Homebrew) and its own tools.
-- System packages go in `mise/conf.d/packages.toml` (both `pacman:` and `brew:`), tools in `mise/conf.d/tools.toml`.
+- System packages go in `mise/conf.d/packages.toml` (both `pacman:` and `brew:`). Group development tools by language, format or purpose in `mise/conf.d/`.
 - Install development tools (language servers, linters, formatters, debuggers) as `mise` tools, to keep them current and switch versions per project. Everything else is usually a system package.
 
 ## Platform-specific directories

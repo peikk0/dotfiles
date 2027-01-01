@@ -1,0 +1,7 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[tools]
+"npm:vim-language-server" = "latest"
+
+# vint imports pkg_resources, which setuptools 81 and later drop
+"pypi:vim-vint" = { version = "latest", with = ["setuptools<81"] }

@@ -1,0 +1,9 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[tools]
+ruby = "latest"
+
+"gem:pry" = "latest"
+"gem:rubocop" = "latest"
+"gem:ruby-lsp" = "latest"
+"npm:@herb-tools/language-server" = "latest"

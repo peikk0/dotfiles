@@ -1,0 +1,6 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[tools]
+harper-ls = "latest"
+marksman = "latest"
+"npm:markdownlint-cli" = "latest"

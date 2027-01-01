@@ -1,0 +1,11 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[tools]
+opentofu = "latest"
+terraform = "latest"
+terraform-docs = "latest"
+terraform-ls = "latest"
+tflint = "latest"
+
+"github:opentofu/tofu-ls" = "latest"
+"go:github.com/hashicorp/hcl/v2/cmd/hclfmt" = "latest"

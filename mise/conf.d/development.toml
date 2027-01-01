@@ -1,0 +1,10 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[tools]
+editorconfig-checker = "latest"
+pre-commit = "latest"
+prettier = "latest"
+tree-sitter = "latest"  # the CLI, for nvim-treesitter to build parsers
+
+# the VSIX keeps the adapter here
+"github:vadimcn/codelldb" = { version = "latest", bin_path = "extension/adapter" }

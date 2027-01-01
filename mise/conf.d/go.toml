@@ -2,3 +2,6 @@
 
 [settings.go]
 set_gobin = false  # keep `go install` binaries in $GOPATH/bin, across Go upgrades
+
+[tools]
+go = "latest"

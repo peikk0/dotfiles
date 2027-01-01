@@ -1,0 +1,6 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[tools]
+hadolint = "latest"
+"github:reteps/dockerfmt" = "latest"
+"npm:dockerfile-language-server-nodejs" = "latest"

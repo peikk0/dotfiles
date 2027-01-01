@@ -1,0 +1,5 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[tools]
+aws-cli = "latest"
+gcloud = "latest"

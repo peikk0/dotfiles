@@ -1,0 +1,6 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[tools]
+shellcheck = "latest"
+shfmt = "latest"
+"npm:bash-language-server" = "latest"

@@ -1,0 +1,16 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[tools]
+ruff = "latest"
+uv = "latest"  # installs the pypi: tools
+"pypi:pyrefly" = "latest"
+
+[tools.python]
+version = "latest"
+depends = ["uv"]
+# Install these requirements into Python itself so they can be imported directly.
+postinstall = """
+uv pip install \
+  --python "$MISE_TOOL_INSTALL_PATH/bin/python" \
+  -r "${XDG_CONFIG_HOME:-$HOME/.config}/mise/python-requirements.txt"\
+"""
