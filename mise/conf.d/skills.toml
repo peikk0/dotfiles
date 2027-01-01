@@ -1,10 +1,44 @@
 #:schema https://mise.jdx.dev/schema/mise.json
-# Agent skills: cloned by `mise bootstrap`, updated with `--update`, and linked
-# to where OpenCode looks them up by a hook in dotfiles.toml
+# Agent skills managed by mise
 
-[bootstrap.repos]
-"~/.local/share/agent-skills/awesome-copilot" = { url = "https://github.com/github/awesome-copilot.git", depth = 1 }
-"~/.local/share/agent-skills/caveman" = { url = "https://github.com/JuliusBrussee/caveman.git", depth = 1 }
-"~/.local/share/agent-skills/humanizer" = { url = "https://github.com/blader/humanizer.git", depth = 1 }
-"~/.local/share/agent-skills/iso-24495" = { url = "https://github.com/GaZmagik/iso-24495.git", depth = 1 }
-"~/.local/share/agent-skills/mattpocock-skills" = { url = "https://github.com/mattpocock/skills.git", depth = 1 }
+[settings.skills]
+global_dirs = [".config/opencode/skills"]
+auto_sync = true
+prune = true
+
+[skills]
+# https://github.com/github/awesome-copilot
+git-commit = { source = "github:github/awesome-copilot" }
+
+# https://github.com/JuliusBrussee/caveman
+caveman = { source = "github:JuliusBrussee/caveman" }
+megacave = { source = "github:JuliusBrussee/caveman" }
+ultracave = { source = "github:JuliusBrussee/caveman" }
+
+# https://github.com/blader/humanizer
+humanizer = { source = "github:blader/humanizer", path = "." }
+
+# https://github.com/GaZmagik/iso-24495
+iso-24495-1 = { source = "github:GaZmagik/iso-24495" }
+iso-24495-2 = { source = "github:GaZmagik/iso-24495" }
+iso-24495-3 = { source = "github:GaZmagik/iso-24495" }
+iso-24495-4 = { source = "github:GaZmagik/iso-24495" }
+iso-24495-5 = { source = "github:GaZmagik/iso-24495" }
+iso-24495-code = { source = "github:GaZmagik/iso-24495" }
+iso-24495-text-audit = { source = "github:GaZmagik/iso-24495" }
+
+# https://github.com/mattpocock/skills
+grill-me = { source = "github:mattpocock/skills", path = "skills/productivity/grill-me" }
+grilling = { source = "github:mattpocock/skills", path = "skills/productivity/grilling" }
+teach = { source = "github:mattpocock/skills", path = "skills/productivity/teach" }
+writing-for-agents = { source = "github:mattpocock/skills", path = "skills/productivity/writing-for-agents" }
+
+# https://github.com/obsidianmd/obsidian-skills
+json-canvas = { source = "github:obsidianmd/obsidian-skills", path = "plugins/obsidian/skills/json-canvas" }
+obsidian-bases = { source = "github:obsidianmd/obsidian-skills", path = "plugins/obsidian/skills/obsidian-bases" }
+obsidian-cli = { source = "github:obsidianmd/obsidian-skills", path = "plugins/obsidian/skills/obsidian-cli" }
+obsidian-headless = { source = "github:obsidianmd/obsidian-skills", path = "plugins/obsidian/skills/obsidian-headless" }
+obsidian-markdown = { source = "github:obsidianmd/obsidian-skills", path = "plugins/obsidian/skills/obsidian-markdown" }
+
+# https://gitlab.com/gitlab-org/cli
+glab = { source = "git::https://gitlab.com/gitlab-org/cli.git", path = "internal/commands/skills/bundled/assets/glab" }
