@@ -7,10 +7,12 @@ return {
         'nvim-treesitter/nvim-treesitter',
     },
     ft = { 'go', 'gomod' },
-    build = function()
-        require('go.install').update_all()
-    end,
     opts = {
+        -- Let mise manage gopls and bypass go.nvim's automatic installer.
+        gopls_cmd = { 'gopls' },
+        lsp_codelens = false,
+        lsp_keymaps = false,
+
         -- a table is merged into go.nvim's gopls settings
         lsp_cfg = {
             settings = {
@@ -27,9 +29,7 @@ return {
                 },
             },
         },
-        lsp_codelens = false,
-        gopls_cmd = { 'gopls' },
-        lsp_keymaps = false,
+
         go_input = function()
             return vim.ui.input
         end,

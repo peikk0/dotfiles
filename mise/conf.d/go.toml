@@ -5,3 +5,29 @@ set_gobin = false  # keep `go install` binaries in $GOPATH/bin, across Go upgrad
 
 [tools]
 go = "latest"
+
+# go.nvim tool list:
+# Installation docs: https://github.com/ray-x/go.nvim/blob/master/doc/usage.md#go-binaries-install-and-update
+# Installer: https://github.com/ray-x/go.nvim/blob/master/lua/go/install.lua
+ginkgo = "latest"
+gofumpt = "latest"
+golangci-lint = "latest"
+gotestsum = "latest"
+richgo = "latest"
+
+"go:github.com/abenz1267/gomvp" = "latest"
+"go:github.com/abice/go-enum" = "latest"
+"go:github.com/cweill/gotests/gotests" = "latest"
+"go:github.com/davidrjenni/reftools/cmd/fillswitch" = "latest"
+"go:github.com/fatih/gomodifytags" = "latest"
+"go:github.com/go-delve/delve/cmd/dlv" = "latest"
+"go:github.com/josharian/impl" = "latest"
+"go:github.com/koron/iferr" = "latest"
+"go:github.com/tmc/json-to-struct" = "latest"
+"go:github.com/twpayne/go-jsonstruct/v3/cmd/gojsonstruct" = "latest"
+"go:go.uber.org/mock/mockgen" = "latest"
+"go:golang.org/x/tools/cmd/callgraph" = "latest"
+"go:golang.org/x/tools/cmd/goimports" = "latest"
+"go:golang.org/x/tools/cmd/gonew" = "latest"
+"go:golang.org/x/tools/gopls" = "latest"
+"go:golang.org/x/vuln/cmd/govulncheck" = "latest"
